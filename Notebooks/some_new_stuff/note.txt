@@ -1,0 +1,1 @@
+I told AI the graphs/models to make, but I have not yet fully checked its code, just the outputs. I did some differenced models, some single airport model selection, and some overall airport model selection where each airport had its own intercept and cos/sin coefficients, but other parameters shared.
