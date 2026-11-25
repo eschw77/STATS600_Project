@@ -21,6 +21,12 @@ This installs the pinned packages into the project library (`renv/library`, whic
 ignores) and registers the **R (STATS600 renv)** Jupyter kernel. Select that kernel
 when you open the notebooks in `Notebooks/`.
 
+Use the R version recorded in `renv.lock` (4.6.x) if you can. With an older R, CRAN has no
+prebuilt binaries for some pinned packages, so they compile from source. On macOS, data.table
+can then fail with `symbol not found ... ___kmpc_dispatch_deinit` (an OpenMP mismatch between
+Xcode's compiler and R's bundled libomp). `setup.R` detects this and rebuilds data.table without
+OpenMP, so you can just rerun it.
+
 To add a package:
 
 1. Add it to the `Imports:` list in `DESCRIPTION`.

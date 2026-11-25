@@ -1,0 +1,99 @@
+airport,lat,lon,name,region,type,matched_by
+ABQ,35.039976,-106.608925,Albuquerque International Sunport,US-NM,large_airport,ICAO code
+AIY,39.360001,-74.4561,Atlantic City Municipal Bader Field,US-NJ,closed,keywords
+ALB,42.748299,-73.801697,Albany International Airport,US-NY,large_airport,ICAO code
+AMA,35.217857,-101.706444,Rick Husband Amarillo International Airport,US-TX,medium_airport,ICAO code
+ATL,33.6367,-84.428101,Hartsfield Jackson Atlanta International Airport,US-GA,large_airport,ICAO code
+AUS,30.197535,-97.662015,Austin Bergstrom International Airport,US-TX,large_airport,ICAO code
+BFL,35.433601,-119.056999,Meadows Field,US-CA,medium_airport,ICAO code
+BHM,33.562877,-86.750712,Birmingham-Shuttlesworth International Airport,US-AL,large_airport,ICAO code
+BIS,46.772734,-100.746874,Bismarck Municipal Airport,US-ND,medium_airport,ICAO code
+BMG,39.145999908447266,-86.61669921875,Monroe County Airport,US-IN,medium_airport,ICAO code
+BNA,36.1245,-86.6782,Nashville International Airport,US-TN,large_airport,ICAO code
+BOS,42.36197,-71.0079,Boston Logan International Airport,US-MA,large_airport,ICAO code
+BTR,30.533199,-91.149597,Baton Rouge Metropolitan Airport,US-LA,medium_airport,ICAO code
+BUF,42.940498,-78.732201,Buffalo Niagara International Airport,US-NY,large_airport,ICAO code
+BWI,39.1754,-76.668297,Baltimore/Washington International Thurgood Marshall Airport,US-MD,large_airport,ICAO code
+BZN,45.778853,-111.153711,Bozeman Yellowstone International Airport,US-MT,medium_airport,ICAO code
+CHA,35.035301,-85.203796,Chattanooga Metropolitan Airport (Lovell Field),US-TN,medium_airport,ICAO code
+CHS,32.896159,-80.038151,Charleston International Airport,US-SC,large_airport,ICAO code
+CLE,41.411701,-81.8498,Cleveland Hopkins International Airport,US-OH,large_airport,ICAO code
+CLL,30.5886,-96.3638,Easterwood Field,US-TX,medium_airport,ICAO code
+CLT,35.2140007019043,-80.94309997558594,Charlotte Douglas International Airport,US-NC,large_airport,ICAO code
+CMI,40.039819,-88.276249000000007,University of Illinois Willard Airport,US-IL,medium_airport,ICAO code
+COS,38.805801,-104.700996,City of Colorado Springs Municipal Airport,US-CO,large_airport,ICAO code
+CRW,38.3731,-81.593201,Yeager Airport,US-WV,medium_airport,ICAO code
+CVG,39.048801,-84.667801,Cincinnati Northern Kentucky International Airport,US-KY,large_airport,ICAO code
+DEN,39.860027,-104.673792,Denver International Airport,US-CO,large_airport,ICAO code
+DFW,32.896801,-97.038002,Dallas Fort Worth International Airport,US-TX,large_airport,ICAO code
+DLH,46.841873,-92.198746,Duluth International Airport,US-MN,medium_airport,ICAO code
+DSM,41.534027,-93.656719,Des Moines International Airport,US-IA,large_airport,ICAO code
+DTW,42.21377,-83.353786,Detroit Metropolitan Wayne County Airport,US-MI,large_airport,ICAO code
+EKO,40.82490158081055,-115.79199981689452,Elko Regional Airport,US-NV,medium_airport,ICAO code
+ELP,31.809908,-106.375607,El Paso International Airport,US-TX,large_airport,ICAO code
+EUG,44.124599,-123.211998,Eugene Airport,US-OR,medium_airport,ICAO code
+EYW,24.556119,-81.759579,Key West International Airport,US-FL,medium_airport,ICAO code
+FAR,46.9207,-96.815804,Hector International Airport,US-ND,medium_airport,ICAO code
+FLG,35.139757,-111.669826,Flagstaff Pulliam Airport,US-AZ,medium_airport,ICAO code
+FLL,26.072599,-80.152702,Fort Lauderdale Hollywood International Airport,US-FL,large_airport,ICAO code
+FNT,42.969294,-83.743355,Bishop International Airport,US-MI,medium_airport,ICAO code
+FOE,38.950901,-95.663597,Topeka Regional Airport,US-KS,medium_airport,ICAO code
+FSD,43.585463,-96.741152,Sioux Falls Regional Airport,US-SD,medium_airport,ICAO code
+GEG,47.6199,-117.533997,Spokane International Airport,US-WA,large_airport,ICAO code
+GJT,39.126663,-108.529387,Grand Junction Regional Airport,US-CO,medium_airport,ICAO code
+GNV,29.6900997162,-82.2717971802,Gainesville Regional Airport,US-FL,medium_airport,ICAO code
+GRB,44.483459,-88.130805,Austin Straubel International Airport,US-WI,medium_airport,ICAO code
+GRR,42.880798,-85.522797,Gerald R. Ford International Airport,US-MI,large_airport,ICAO code
+HFD,41.736698150635,-72.649398803711,Hartford Brainard Airport,US-CT,medium_airport,ICAO code
+HOU,29.645336,-95.276812,William P. Hobby Airport,US-TX,large_airport,ICAO code
+IAD,38.9445,-77.455803,Washington Dulles International Airport,US-VA,large_airport,ICAO code
+ILG,39.678699,-75.606499,Wilmington Airport,US-DE,medium_airport,ICAO code
+IND,39.7173,-86.294403,Indianapolis International Airport,US-IN,large_airport,ICAO code
+LAN,42.777582,-84.585721,Capital Region International Airport,US-MI,medium_airport,ICAO code
+LAS,36.083361,-115.151817,Harry Reid International Airport,US-NV,large_airport,ICAO code
+LAX,33.942501,-118.407997,Los Angeles International Airport,US-CA,large_airport,ICAO code
+LCK,39.813801,-82.927803,Rickenbacker International Airport,US-OH,medium_airport,ICAO code
+LGA,40.777199,-73.872597,LaGuardia Airport,US-NY,large_airport,ICAO code
+LIT,34.729222,-92.223591,Bill & Hillary Clinton National Airport/Adams Field,US-AR,medium_airport,ICAO code
+LNK,40.844882,-96.76178,Lincoln Airport,US-NE,medium_airport,ICAO code
+MAF,31.942499,-102.202003,Midland International Air and Space Port,US-TX,medium_airport,ICAO code
+MCI,39.301699,-94.713893,Kansas City International Airport,US-MO,large_airport,ICAO code
+MCO,28.429399490356445,-81.30899810791016,Orlando International Airport,US-FL,large_airport,ICAO code
+MEM,35.043845,-89.97634,Frederick W. Smith International Airport,US-TN,large_airport,ICAO code
+MIA,25.796011,-80.289751,Miami International Airport,US-FL,large_airport,ICAO code
+MKE,42.947201,-87.896599,General Mitchell International Airport,US-WI,large_airport,ICAO code
+MOB,30.6912,-88.242798,Mobile Regional Airport,US-AL,medium_airport,ICAO code
+MOT,48.25801,-101.279123,Minot International Airport,US-ND,medium_airport,ICAO code
+MSN,43.1399,-89.337502,Dane County Regional Truax Field,US-WI,medium_airport,ICAO code
+MSP,44.880081,-93.221741,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,US-MN,large_airport,ICAO code
+MYR,33.679699,-78.928299,Myrtle Beach International Airport,US-SC,large_airport,ICAO code
+OAK,37.720085,-122.221184,Oakland San Francisco Bay Airport,US-CA,large_airport,ICAO code
+OKC,35.393388,-97.598248,OKC Will Rogers World Airport,US-OK,large_airport,ICAO code
+OLM,46.969399,-122.903,Olympia Regional Airport,US-WA,medium_airport,ICAO code
+OMA,41.3032,-95.894096,Eppley Airfield,US-NE,large_airport,ICAO code
+ORD,41.9786,-87.9048,Chicago O'Hare International Airport,US-IL,large_airport,ICAO code
+PDX,45.588699,-122.598,Portland International Airport,US-OR,large_airport,ICAO code
+PHL,39.871899,-75.241096,Philadelphia International Airport,US-PA,large_airport,ICAO code
+PHX,33.435302,-112.005905,Phoenix Sky Harbor International Airport,US-AZ,large_airport,ICAO code
+PIT,40.491501,-80.232903,Pittsburgh International Airport,US-PA,large_airport,ICAO code
+PVD,41.725038,-71.425668,Rhode Island T. F. Green International Airport,US-RI,large_airport,ICAO code
+RAP,44.0452995300293,-103.05699920654295,Rapid City Regional Airport,US-SD,medium_airport,ICAO code
+RDU,35.878659,-78.7873,Raleigh-Durham International Airport,US-NC,large_airport,ICAO code
+RFD,42.1954,-89.097198,Chicago Rockford International Airport,US-IL,medium_airport,ICAO code
+RIC,37.505199,-77.319702,Richmond International Airport,US-VA,large_airport,ICAO code
+RNO,39.4991,-119.767998,Reno Tahoe International Airport,US-NV,large_airport,ICAO code
+SAN,32.733601,-117.190002,San Diego International Airport,US-CA,large_airport,ICAO code
+SAT,29.533701,-98.469803,San Antonio International Airport,US-TX,large_airport,ICAO code
+SAV,32.126591,-81.19998,Savannah Hilton Head International Airport,US-GA,large_airport,ICAO code
+SDF,38.1706,-85.735076,Louisville Muhammad Ali International Airport,US-KY,large_airport,ICAO code
+SEA,47.447943,-122.310276,Seattle–Tacoma International Airport,US-WA,large_airport,ICAO code
+SFO,37.619806,-122.374821,San Francisco International Airport,US-CA,large_airport,ICAO code
+SLC,40.78886,-111.979866,Salt Lake City International Airport,US-UT,large_airport,ICAO code
+STL,38.748697,-90.370003,St. Louis Lambert International Airport,US-MO,large_airport,ICAO code
+SUX,42.397605,-96.382237,Sioux Gateway Airport / Brigadier General Bud Day Field,US-IA,medium_airport,ICAO code
+TLH,30.401209,-84.35433,Tallahassee International Airport,US-FL,medium_airport,ICAO code
+TTN,40.276699,-74.813499,Trenton Mercer Airport,US-NJ,medium_airport,ICAO code
+TUL,36.197084,-95.886225,Tulsa International Airport,US-OK,large_airport,ICAO code
+TUS,32.115004,-110.938053,Tucson International Airport,US-AZ,large_airport,ICAO code
+TVC,44.741402,-85.582199,Cherry Capital Airport,US-MI,medium_airport,ICAO code
+UNV,40.849374,-77.84852,State College Regional Airport,US-PA,medium_airport,ICAO code
