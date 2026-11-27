@@ -1,0 +1,91 @@
+airports,model,h,MSE,skill
+All 98 airports,seasonal only,1,68.47465822117174,0
+All 98 airports,seasonal only,2,66.85574227404223,0
+All 98 airports,seasonal only,3,65.50076634809845,0
+All 98 airports,seasonal only,4,60.93194921039345,0
+All 98 airports,seasonal only,5,60.33023308451943,0
+All 98 airports,LASSO departure (means),1,27.23545548097606,0.6022549628067351
+All 98 airports,LASSO departure (means),2,49.564056618019805,0.258641742172926
+All 98 airports,LASSO departure (means),3,57.37215167795486,0.12409953536947549
+All 98 airports,LASSO departure (means),4,56.02825724440365,0.08047817326601059
+All 98 airports,LASSO departure (means),5,57.597132785941525,0.045302332824555425
+All 98 airports,Ridge departure (means),1,27.324978353047293,0.6009475758931403
+All 98 airports,Ridge departure (means),2,49.76012148373328,0.2557090865917524
+All 98 airports,Ridge departure (means),3,57.772112235874424,0.11799333875195794
+All 98 airports,Ridge departure (means),4,55.95878885490425,0.081618271201488235
+All 98 airports,Ridge departure (means),5,57.459540545616115,0.047582984386644545
+All 98 airports,LASSO departure + network (means),1,20.023637735242847,0.7075759375013322
+All 98 airports,LASSO departure + network (means),2,35.65356800085273,0.4667089648828
+All 98 airports,LASSO departure + network (means),3,47.18326679716993,0.2796532097591298
+All 98 airports,LASSO departure + network (means),4,51.92897165377326,0.1477546291114631
+All 98 airports,LASSO departure + network (means),5,55.16734033097946,0.0855772054834768
+All 98 airports,Ridge departure + network (means),1,20.124111490665832,0.7061086245123653
+All 98 airports,Ridge departure + network (means),2,35.95135358093429,0.4622548137515339
+All 98 airports,Ridge departure + network (means),3,47.440158167138684,0.27573124999756715
+All 98 airports,Ridge departure + network (means),4,52.28334123732966,0.14193880361845634
+All 98 airports,Ridge departure + network (means),5,55.54406864525275,0.07933276890479635
+All 98 airports,LASSO departure (none),1,26.16537187926257,0.6178824026437787
+All 98 airports,LASSO departure (none),2,49.41285127877774,0.26090340787431454
+All 98 airports,LASSO departure (none),3,57.34107822346218,0.12457393370441305
+All 98 airports,LASSO departure (none),4,56.147356515712325,0.07852354563876307
+All 98 airports,LASSO departure (none),5,57.766963374565144,0.042487316539342346
+All 98 airports,Ridge departure (none),1,26.50289398115639,0.6129532491341163
+All 98 airports,Ridge departure (none),2,49.59358324247211,0.258200095375688
+All 98 airports,Ridge departure (none),3,57.63027896052888,0.12015870693393904
+All 98 airports,Ridge departure (none),4,56.095736980011644,0.07937071262372919
+All 98 airports,Ridge departure (none),5,57.510840043447104,0.046732672773243
+All 98 airports,LASSO departure + network (none),1,19.65126610399713,0.7130140315483731
+All 98 airports,LASSO departure + network (none),2,35.76290952199933,0.46507348051859365
+All 98 airports,LASSO departure + network (none),3,47.291747736785815,0.2779970315849787
+All 98 airports,LASSO departure + network (none),4,52.07232861048468,0.1454018903829445
+All 98 airports,LASSO departure + network (none),5,55.200338478379216,0.08503024675793158
+All 98 airports,Ridge departure + network (none),1,19.86968881408427,0.7098241987582387
+All 98 airports,Ridge departure + network (none),2,36.084631840838455,0.46026129374306757
+All 98 airports,Ridge departure + network (none),3,47.79346765516268,0.2703372751218175
+All 98 airports,Ridge departure + network (none),4,52.623336370361024,0.1363588880333273
+All 98 airports,Ridge departure + network (none),5,55.659682633167,0.07741641648904685
+15 target airports,seasonal only,1,60.434817106436775,0
+15 target airports,seasonal only,2,61.12089671530086,0
+15 target airports,seasonal only,3,58.07548492351511,0
+15 target airports,seasonal only,4,51.61518588723348,0
+15 target airports,seasonal only,5,51.81660647022895,0
+15 target airports,LASSO departure (means),1,23.8899166654808,0.6046994462909305
+15 target airports,LASSO departure (means),2,44.48304128298246,0.2722122273470068
+15 target airports,LASSO departure (means),3,50.081986501292114,0.13763980503564222
+15 target airports,LASSO departure (means),4,47.41059989656031,0.08146025086220077
+15 target airports,LASSO departure (means),5,49.736260151351026,0.0401482547891896
+15 target airports,Ridge departure (means),1,23.92454679515309,0.6041264300838772
+15 target airports,Ridge departure (means),2,44.52758365049746,0.27148346893689257
+15 target airports,Ridge departure (means),3,50.401386713010886,0.13214006255153865
+15 target airports,Ridge departure (means),4,47.39124944125652,0.08183514935323932
+15 target airports,Ridge departure (means),5,49.70569473433055,0.040738131647258924
+15 target airports,LASSO departure + network (means),1,18.55681523814309,0.6929449591042669
+15 target airports,LASSO departure + network (means),2,33.270347970081055,0.455663287712331
+15 target airports,LASSO departure + network (means),3,41.7298748611745,0.28145456011030523
+15 target airports,LASSO departure + network (means),4,44.35179728040191,0.1407219306097297
+15 target airports,LASSO departure + network (means),5,47.471664295251415,0.08385231050346575
+15 target airports,Ridge departure + network (means),1,18.60632783703667,0.6921256863528267
+15 target airports,Ridge departure + network (means),2,33.423932989775864,0.45315048067008157
+15 target airports,Ridge departure + network (means),3,42.042658933045814,0.27606874073603316
+15 target airports,Ridge departure + network (means),4,44.95605836376523,0.1290148898817648
+15 target airports,Ridge departure + network (means),5,48.364161344591096,0.06662815959631474
+15 target airports,LASSO departure (none),1,23.34654980714115,0.6136904035628402
+15 target airports,LASSO departure (none),2,44.246451371499816,0.27608307879384786
+15 target airports,LASSO departure (none),3,49.81654441157899,0.14221044426599405
+15 target airports,LASSO departure (none),4,47.27275529443651,0.08413087191595359
+15 target airports,LASSO departure (none),5,49.596587719695,0.04284376962836134
+15 target airports,Ridge departure (none),1,23.47550099072564,0.6115566801603621
+15 target airports,Ridge departure (none),2,44.09507111097047,0.27855981373500005
+15 target airports,Ridge departure (none),3,49.994271196388446,0.13915017219003079
+15 target airports,Ridge departure (none),4,47.32590216019321,0.08310119693090523
+15 target airports,Ridge departure (none),5,49.62678073815306,0.042261079627706755
+15 target airports,LASSO departure + network (none),1,18.410794864645226,0.6953611221786202
+15 target airports,LASSO departure + network (none),2,33.26723244978816,0.45571426079126676
+15 target airports,LASSO departure + network (none),3,41.515448653604444,0.28514675842517867
+15 target airports,LASSO departure + network (none),4,44.33549224139096,0.14103782676956478
+15 target airports,LASSO departure + network (none),5,47.48013340367844,0.08368886659997732
+15 target airports,Ridge departure + network (none),1,18.52564549839744,0.6934607170934199
+15 target airports,Ridge departure + network (none),2,33.45367056971256,0.45266394363389884
+15 target airports,Ridge departure + network (none),3,42.13143982301641,0.2745400253049435
+15 target airports,Ridge departure + network (none),4,45.0099822369051,0.1279701610444478
+15 target airports,Ridge departure + network (none),5,48.419322318786186,0.06556361720435433
