@@ -1,0 +1,39 @@
+# Makefile for the Python foundation of the weather-temperature-forecasting
+# project (Spencer's workspace). Run all targets from Notebooks/SPENCER/.
+#
+# Environment: a project-local virtualenv under .venv/ keeps Python deps out of
+# any system/renv install. `make setup` creates it and installs pinned deps.
+#
+# Target naming is designed to extend as later goals add models, e.g. add
+# `model-nn`, `model-lasso`, `model-front`, `model-shrinkage` that each run the
+# harness on a new model, reusing `check` and `selftest` here.
+
+PYTHON ?= python3
+VENV := .venv
+VENV_PY := $(VENV)/bin/python
+PIP := $(VENV)/bin/pip
+
+.DEFAULT_GOAL := help
+
+.PHONY: help setup check selftest clean
+
+help: ## Show available targets
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "} {printf "  %-12s %s\n", $$1, $$2}'
+
+setup: $(VENV)/.installed ## Create the local venv and install pinned deps
+
+$(VENV)/.installed: requirements.txt
+	$(PYTHON) -m venv $(VENV)
+	$(PIP) install --upgrade pip
+	$(PIP) install -r requirements.txt
+	@touch $(VENV)/.installed
+
+check: setup ## Run the data round-trip check (357896 rows, 98 airports, dates, 32 cols)
+	$(VENV_PY) data_loader.py
+
+selftest: setup ## Run the harness self-test (both metrics, target-15 + random-15, robustness)
+	$(VENV_PY) selftest.py
+
+clean: ## Remove the local venv and Python caches
+	rm -rf $(VENV) __pycache__ */__pycache__
