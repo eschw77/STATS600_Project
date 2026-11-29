@@ -15,7 +15,7 @@ PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup check selftest clean
+.PHONY: help setup check selftest model-nn model-nn-new model-nn-rstyle clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -34,6 +34,15 @@ check: setup ## Run the data round-trip check (357896 rows, 98 airports, dates, 
 
 selftest: setup ## Run the harness self-test (both metrics, target-15 + random-15, robustness)
 	$(VENV_PY) selftest.py
+
+model-nn: setup ## NN: FAST OLD metric, raw + anomalies (target-15 + random-15)
+	$(VENV_PY) nn_model.py
+
+model-nn-new: setup ## NN: OLD metric + NEW quartile (offset=0 fast iteration path)
+	$(VENV_PY) nn_model.py --new
+
+model-nn-rstyle: setup ## NN: R-style per-lead MSE (2013-14, days 16-20); writes outputs/nearest_neighbors/
+	$(VENV_PY) nn_model.py --rstyle
 
 clean: ## Remove the local venv and Python caches
 	rm -rf $(VENV) __pycache__ */__pycache__

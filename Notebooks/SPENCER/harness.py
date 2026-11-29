@@ -284,11 +284,18 @@ def evaluate_new(
     df: pd.DataFrame,
     airport_set: str,
     airports: tuple[str, ...],
+    offsets: tuple[int, ...] = tuple(OFFSETS),
 ) -> NewMetricResult:
+    """Score the NEW metric over the given offsets.
+
+    ``offsets`` defaults to all of OFFSETS (0,5,10,15). Pass ``(0,)`` for a fast
+    iteration pass that scores only the standard days-1-15 mask (10 folds), in
+    which case the offset upper quartile equals the standard one.
+    """
     per_year_standard: dict[int, float] = {}
     per_fold_offset: dict[str, float] = {}
     for held in YEARS:
-        for offset in OFFSETS:
+        for offset in offsets:
             # 2005 has no prior year, so its offset variants are dropped.
             if offset > 0 and held == YEARS[0]:
                 continue
@@ -315,6 +322,92 @@ def evaluate_new(
         per_fold_mse_offset=per_fold_offset,
         upper_quartile_standard=uq_standard,
         upper_quartile_offset=uq_offset,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Quick R-style NEW-metric scoring (matches ModelFitting/LassoModel exactly)
+# ---------------------------------------------------------------------------
+@dataclass
+class RStyleResult:
+    """Per-lead MSE under the R test convention, directly comparable to the
+    ModelFitting.ipynb / LassoModel.ipynb tables."""
+
+    airport_set: str
+    test_years: tuple[int, ...]
+    per_lead_mse: dict[int, float]  # lead h (day 15+h) -> pooled MSE
+    overall_mse: float
+
+
+def evaluate_r_style(
+    model: ForecastModel,
+    df: pd.DataFrame,
+    airport_set: str,
+    airports: tuple[str, ...],
+    test_years: tuple[int, ...] = (2013, 2014),
+) -> RStyleResult:
+    """Score the way the R scripts did: a single fixed holdout (default
+    2013-2014), origins on the 15th of every month, forecasting days 16-20
+    (leads 1-5). The model trains on all NON-test years. Reports pooled MSE per
+    lead so numbers line up with the R per-lead tables.
+
+    This is NOT leave-one-year-out; it reproduces the R evaluation for a
+    like-for-like comparison, and it only ever runs the standard day-1-15 mask.
+    """
+    sub = df[df["airport"].isin(airports)]
+    other_years = sub[~sub["date"].dt.year.isin(test_years)]
+
+    # As in _fold_mse: the model may see all non-test years in full, PLUS the
+    # days-1-15 info window of each test month (never the forecast days). The
+    # info windows must be in the fit panel so the model can read the query
+    # trajectory for a test-year origin; withholding them leaves the query
+    # window empty and the model falls back to the global mean.
+    info_rows = []
+    task_rows = []
+    for year in test_years:
+        for month in range(1, 13):
+            info_start = pd.Timestamp(year=year, month=month, day=1)
+            info_end = pd.Timestamp(year=year, month=month, day=INFO_DAYS)
+            info_rows.append(
+                sub[(sub["date"] >= info_start) & (sub["date"] <= info_end)]
+            )
+            fc = sub[
+                (sub["date"] > info_end)
+                & (sub["date"] <= info_end + pd.Timedelta(days=FORECAST_DAYS))
+            ]
+            fc = fc[fc[TARGET_COLUMN].notna()]
+            for _, r in fc.iterrows():
+                task_rows.append(
+                    {
+                        "airport": r["airport"],
+                        "origin_date": info_end,
+                        "target_date": r["date"],
+                        "horizon": int((r["date"] - info_end).days),
+                        TARGET_COLUMN: r[TARGET_COLUMN],
+                    }
+                )
+
+    train_panel = pd.concat([other_years] + info_rows, ignore_index=True)
+    ctx = FitContext(
+        metric="new",
+        airport_set=airport_set,
+        airports=airports,
+        fold="rstyle_" + "_".join(map(str, test_years)),
+        extra={"r_style": True, "exclude_years": tuple(test_years)},
+    )
+    model.fit(train_panel, ctx)
+    tasks = pd.DataFrame(task_rows)
+    preds = np.asarray(model.predict(tasks, ctx), dtype=float)
+    err = tasks[TARGET_COLUMN].to_numpy(dtype=float) - preds
+    tasks = tasks.assign(sq=err ** 2)
+    per_lead = {
+        int(h): float(g["sq"].mean()) for h, g in tasks.groupby("horizon")
+    }
+    return RStyleResult(
+        airport_set=airport_set,
+        test_years=test_years,
+        per_lead_mse=per_lead,
+        overall_mse=float(tasks["sq"].mean()),
     )
 
 
@@ -382,6 +475,7 @@ def evaluate(
     seeds: tuple[int, ...] = DEFAULT_RANDOM_SEEDS,
     run_old: bool = True,
     run_new: bool = True,
+    new_offsets: tuple[int, ...] = tuple(OFFSETS),
 ) -> HarnessResult:
     """Score a model on both metrics across the target-15 and random subsets.
 
@@ -397,7 +491,9 @@ def evaluate(
         if run_old:
             result.old[label] = evaluate_old(model, df, label, airports)
         if run_new:
-            result.new[label] = evaluate_new(model, df, label, airports)
+            result.new[label] = evaluate_new(
+                model, df, label, airports, offsets=new_offsets
+            )
 
     if run_old:
         result.robustness += _robustness_for_metric(model, "old", subsets)
