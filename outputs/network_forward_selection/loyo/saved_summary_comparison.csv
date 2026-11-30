@@ -1,6 +1,91 @@
 "model","horizon","forecast_day","MSE","n","source","scope","exact_keys_verified"
-"network_forward_EBIC",1,16,12.2278324068621,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
-"network_forward_EBIC",2,17,26.6994241338979,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
-"network_forward_EBIC",3,18,36.1842106378021,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
-"network_forward_EBIC",4,19,40.4772166829393,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
-"network_forward_EBIC",5,20,42.5380439554138,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
+"network_forward_EBIC",1,16,19.4674935140146,5388,"/Users/benmay/STATS600_Project/outputs/network_forward_selection/loyo/predictions.csv","loyo tmax,tmean,tmin new model",FALSE
+"network_forward_EBIC",2,17,34.8022686863053,5388,"/Users/benmay/STATS600_Project/outputs/network_forward_selection/loyo/predictions.csv","loyo tmax,tmean,tmin new model",FALSE
+"network_forward_EBIC",3,18,42.3274216905133,5388,"/Users/benmay/STATS600_Project/outputs/network_forward_selection/loyo/predictions.csv","loyo tmax,tmean,tmin new model",FALSE
+"network_forward_EBIC",4,19,45.6111326202538,5388,"/Users/benmay/STATS600_Project/outputs/network_forward_selection/loyo/predictions.csv","loyo tmax,tmean,tmin new model",FALSE
+"network_forward_EBIC",5,20,48.6876245698996,5388,"/Users/benmay/STATS600_Project/outputs/network_forward_selection/loyo/predictions.csv","loyo tmax,tmean,tmin new model",FALSE
+"seasonal only",1,16,60.4348171064368,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",2,17,61.1208967153009,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",3,18,58.0754849235151,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",4,19,51.6151858872335,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",5,20,51.816606470229,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",1,16,23.8899166654808,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",2,17,44.4830412829825,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",3,18,50.0819865012921,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",4,19,47.4105998965603,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",5,20,49.736260151351,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (means)",1,16,23.9245467951531,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (means)",2,17,44.5275836504975,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (means)",3,18,50.4013867130109,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (means)",4,19,47.3912494412565,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (means)",5,20,49.7056947343305,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (means)",1,16,18.5568152381431,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (means)",2,17,33.2703479700811,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (means)",3,18,41.7298748611745,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (means)",4,19,44.3517972804019,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (means)",5,20,47.4716642952514,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (means)",1,16,18.6063278370367,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (means)",2,17,33.4239329897759,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (means)",3,18,42.0426589330458,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (means)",4,19,44.9560583637652,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (means)",5,20,48.3641613445911,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",1,16,23.3465498071412,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",2,17,44.2464513714998,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",3,18,49.816544411579,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",4,19,47.2727552944365,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",5,20,49.596587719695,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (none)",1,16,23.4755009907256,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (none)",2,17,44.0950711109705,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (none)",3,18,49.9942711963884,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (none)",4,19,47.3259021601932,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure (none)",5,20,49.6267807381531,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (none)",1,16,18.4107948646452,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (none)",2,17,33.2672324497882,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (none)",3,18,41.5154486536044,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (none)",4,19,44.335492241391,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure + network (none)",5,20,47.4801334036784,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (none)",1,16,18.5256454983974,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (none)",2,17,33.4536705697126,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (none)",3,18,42.1314398230164,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (none)",4,19,45.0099822369051,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"Ridge departure + network (none)",5,20,48.4193223187862,NA,"/Users/benmay/STATS600_Project/outputs/lasso_departure/network_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",1,16,60.4348171064368,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",2,17,61.1208967153009,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",3,18,58.0754849235151,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",4,19,51.6151858872335,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",5,20,51.816606470229,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (means)",1,16,23.9400749366464,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (means)",2,17,44.4297594318221,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (means)",3,18,50.0108875764392,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (means)",4,19,47.6360070674697,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (means)",5,20,50.2433771934387,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",1,16,23.8899166654808,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",2,17,44.4830412829825,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",3,18,50.0819865012921,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",4,19,47.4105998965603,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (means)",5,20,49.736260151351,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (none)",1,16,23.4421730704632,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (none)",2,17,44.1413685056469,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (none)",3,18,49.8316419448683,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (none)",4,19,47.5193870589605,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO raw (none)",5,20,50.253696221731,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",1,16,23.3465498071412,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",2,17,44.2464513714998,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",3,18,49.816544411579,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",4,19,47.2727552944365,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO departure (none)",5,20,49.596587719695,5388,"/Users/benmay/STATS600_Project/outputs/lasso_departure/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",1,16,60.5455679987135,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",2,17,61.2100211921449,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",3,18,58.1236299292448,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",4,19,51.6988007918551,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"seasonal only",5,20,51.985125948212,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO means (pooled)",1,16,23.9437526070349,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO means (pooled)",2,17,44.3531351623166,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO means (pooled)",3,18,50.0109984305699,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO means (pooled)",4,19,47.5859290069608,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO means (pooled)",5,20,50.1448375847654,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO none (pooled)",1,16,23.4411303127087,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO none (pooled)",2,17,44.1323065711248,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO none (pooled)",3,18,49.8003870287736,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO none (pooled)",4,19,47.4885257448906,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
+"LASSO none (pooled)",5,20,50.1638296779218,5388,"/Users/benmay/STATS600_Project/outputs/lasso_model/loyo_error_by_day.csv","LOYO 2005-2014; tmax,tmean,tmin pooled; saved aggregate",FALSE
