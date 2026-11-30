@@ -1,0 +1,31 @@
+#!/bin/bash
+# Submit the full-network LASSO fits to Great Lakes: a stage-1 array (one task per airport) and a stage-2 collect job
+# that starts only when every array task has succeeded.
+#
+# Usage, on a login node, from anywhere inside the repository:
+#   bash Notebooks/EVAN/slurm/submit_full_network.sh <slurm account> [array spec, default all airports]
+# Examples:
+#   bash Notebooks/EVAN/slurm/submit_full_network.sh YOUR_ACCOUNT          # all airports
+#   bash Notebooks/EVAN/slurm/submit_full_network.sh YOUR_ACCOUNT 1-2      # a two-airport trial run
+# R_MODULE selects the R module (default: the site default "R"); e.g. R_MODULE=R/4.5.0 bash ...
+
+set -eo pipefail
+account="${1:?usage: submit_full_network.sh <slurm account> [array spec]}"
+cd "$(git rev-parse --show-toplevel)"
+mkdir -p logs
+module load "${R_MODULE:-R}"
+n=$(Rscript --no-init-file -e 'e <- new.env(); load("data/weather_clean_collin_none.rda", envir = e); cat(length(e$airports))')
+array="${2:-1-$n}"
+export R_MODULE
+
+fit=$(sbatch --parsable --account="$account" --array="$array%40" --export=ALL Notebooks/EVAN/slurm/fit_full_network.sbatch)
+echo "stage 1: job $fit, array $array of $n airports (at most 40 at once)"
+if [[ -z "$2" ]]; then
+  collect=$(sbatch --parsable --account="$account" --dependency=afterok:"$fit" --export=ALL \
+            Notebooks/EVAN/slurm/collect_full_network.sbatch)
+  echo "stage 2: job $collect, starts when every stage-1 task has succeeded"
+else
+  echo "stage 2 not submitted for a partial array; when all airports are done, run:"
+  echo "  sbatch --account=$account Notebooks/EVAN/slurm/collect_full_network.sbatch"
+fi
+echo "logs: $PWD/logs/   progress: squeue -u \$USER"

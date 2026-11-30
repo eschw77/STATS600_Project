@@ -2,7 +2,7 @@
 
 Background
 ----------
-The best model in the repo so far is the R LASSO in ``Notebooks/LassoModel.ipynb``
+The best model in the repo so far is the R LASSO in ``Notebooks/EVAN/LassoModel.ipynb``
 (``means`` data set): one LASSO per airport x target x lead, each trained ONLY on
 that airport's own daily origins. This module ports that pipeline to Python and
 builds two variants so the before/after comparison is self-contained:
