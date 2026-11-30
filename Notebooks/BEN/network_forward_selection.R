@@ -8,6 +8,10 @@ network_target_airports <- c('ABQ', 'ATL', 'BOS', 'DEN', 'DFW', 'DLH', 'DTW',
 # days 1-15 of the month: the full information window the task permits.
 network_lags <- 1:15
 
+# Candidate inputs come only from these airports: the 15 target airports, so a
+# forecast uses no data from any other station.
+network_source_airports <- network_target_airports
+
 network_season <- function(dates) {
   angle <- 2 * pi * as.numeric(as.Date(dates) - as.Date('2005-01-01')) / 365.25
   cbind('(Intercept)' = 1, annual_sin = sin(angle), annual_cos = cos(angle))
@@ -296,8 +300,11 @@ run_network_forward_selection <- function(project_dir = '.', protocol = c('rstyl
     all(targets %in% c('tmax', 'tmean', 'tmin')), max_terms >= 0)
   data <- new.env(parent = emptyenv())
   load(file.path(project_dir, 'data', 'weather_clean.rda'), envir = data)
-  panel <- network_daily_panel(data$weather_cleaned)
-  stopifnot(all(network_target_airports %in% panel$airports))
+  weather <- data$weather_cleaned
+  weather <- weather[as.character(weather$airport) %in% network_source_airports, ]
+  panel <- network_daily_panel(weather)
+  stopifnot(all(network_target_airports %in% panel$airports),
+    setequal(panel$airports, network_source_airports))
   years <- sort(unique(as.integer(format(panel$dates, '%Y'))))
   if (protocol == 'rstyle') stopifnot(all(test_years %in% years))
   folds <- if (protocol == 'rstyle') list(test_years) else as.list(years)
