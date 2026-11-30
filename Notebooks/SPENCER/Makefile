@@ -15,7 +15,7 @@ PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup check selftest model-nn model-nn-new model-nn-rstyle model-lasso model-lasso-rstyle clean
+.PHONY: help setup check selftest model-nn model-nn-new model-nn-rstyle model-lasso model-lasso-new model-lasso-new-offsets model-lasso-old model-lasso-rstyle run-lasso-rstyle submit-lasso clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -44,11 +44,26 @@ model-nn-new: setup ## NN: OLD metric + NEW quartile (offset=0 fast iteration pa
 model-nn-rstyle: setup ## NN: R-style per-lead MSE (2013-14, days 16-20); writes outputs/nearest_neighbors/
 	$(VENV_PY) nn_model.py --rstyle
 
-model-lasso: setup ## LASSO: quick R-style eval, per-airport vs widened (target-15)
+model-lasso: setup ## LASSO: quick R-style eval, per-airport vs widened, 3 targets (target-15)
 	$(VENV_PY) lasso_model.py
 
-model-lasso-rstyle: setup ## LASSO: R-style per-lead MSE, per-airport vs widened; writes outputs/lasso_pooled/
+model-lasso-new: setup ## LASSO: NEW-metric UQ MSE, 3 targets (offset=0 fast path); writes outputs/lasso_pooled/
+	$(VENV_PY) lasso_model.py --new
+
+model-lasso-new-offsets: setup ## LASSO: NEW-metric UQ MSE, 3 targets, full offsets (0,5,10,15)
+	$(VENV_PY) lasso_model.py --new --full-offsets
+
+model-lasso-old: setup ## LASSO: OLD 10-fold leave-one-year-out MSE (tmean); writes outputs/lasso_pooled/
+	$(VENV_PY) lasso_model.py --old
+
+model-lasso-rstyle: setup ## LASSO: R-style per-lead MSE, per-airport vs widened, 3 targets; writes outputs/lasso_pooled/
 	$(VENV_PY) lasso_model.py --rstyle
+
+run-lasso-rstyle: setup ## LASSO: run run_lasso.slurm locally (plain bash) for the R-style tables
+	bash run_lasso.slurm rstyle
+
+submit-lasso: ## LASSO: submit the SLURM batch job (fit+cache+score 3 targets on a cluster)
+	sbatch run_lasso.slurm
 
 clean: ## Remove the local venv and Python caches
 	rm -rf $(VENV) __pycache__ */__pycache__

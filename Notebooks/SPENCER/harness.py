@@ -53,6 +53,18 @@ from model_interface import FitContext, ForecastModel
 
 YEARS = list(range(2005, 2015))
 OFFSETS = [0, 5, 10, 15]  # 0 == standard mask; 5/10/15 shift into prior year.
+
+
+def _model_target(model: ForecastModel) -> str:
+    """The response column a model forecasts.
+
+    Defaults to the project ``TARGET_COLUMN`` (tmean). A model that forecasts a
+    different target (tmax/tmin) exposes it via a ``target`` attribute; the NEW
+    and R-style scorers read it so they compare predictions against the right
+    column of the base panel. This keeps the tmean default and the selftest
+    (whose baselines have no ``target`` attribute) untouched.
+    """
+    return getattr(model, "target", TARGET_COLUMN)
 INFO_DAYS = 15            # days 1-15 are the information set
 FORECAST_DAYS = 5         # days 16-20 are forecast (immediately after info)
 DEFAULT_RANDOM_SEEDS = (0, 1, 2)
@@ -235,6 +247,7 @@ def _fold_mse(
     month. The forecast windows (the next 5 days) are predicted and never given
     to the model. This strictly enforces no-future-leakage for the new metric.
     """
+    target = _model_target(model)
     sub = df[df["airport"].isin(airports)]
     other_years = sub[sub["date"].dt.year != held]
 
@@ -244,7 +257,7 @@ def _fold_mse(
         info_mask = (sub["date"] >= info_start) & (sub["date"] <= info_end)
         info_rows.append(sub[info_mask])
         fc = sub[(sub["date"] >= fc_start) & (sub["date"] <= fc_end)]
-        fc = fc[fc[TARGET_COLUMN].notna()]
+        fc = fc[fc[target].notna()]
         if fc.empty:
             continue
         for ap in airports:
@@ -258,7 +271,7 @@ def _fold_mse(
                         "origin_date": info_end,
                         "target_date": r["date"],
                         "horizon": int((r["date"] - info_end).days),
-                        TARGET_COLUMN: r[TARGET_COLUMN],
+                        target: r[target],
                     }
                 )
     if not task_rows:
@@ -275,7 +288,7 @@ def _fold_mse(
     )
     model.fit(train_panel, ctx)
     preds = np.asarray(model.predict(tasks, ctx), dtype=float)
-    err = tasks[TARGET_COLUMN].to_numpy(dtype=float) - preds
+    err = tasks[target].to_numpy(dtype=float) - preds
     return float(np.mean(err ** 2))
 
 
@@ -354,6 +367,7 @@ def evaluate_r_style(
     This is NOT leave-one-year-out; it reproduces the R evaluation for a
     like-for-like comparison, and it only ever runs the standard day-1-15 mask.
     """
+    target = _model_target(model)
     sub = df[df["airport"].isin(airports)]
     other_years = sub[~sub["date"].dt.year.isin(test_years)]
 
@@ -375,7 +389,7 @@ def evaluate_r_style(
                 (sub["date"] > info_end)
                 & (sub["date"] <= info_end + pd.Timedelta(days=FORECAST_DAYS))
             ]
-            fc = fc[fc[TARGET_COLUMN].notna()]
+            fc = fc[fc[target].notna()]
             for _, r in fc.iterrows():
                 task_rows.append(
                     {
@@ -383,7 +397,7 @@ def evaluate_r_style(
                         "origin_date": info_end,
                         "target_date": r["date"],
                         "horizon": int((r["date"] - info_end).days),
-                        TARGET_COLUMN: r[TARGET_COLUMN],
+                        target: r[target],
                     }
                 )
 
@@ -398,7 +412,7 @@ def evaluate_r_style(
     model.fit(train_panel, ctx)
     tasks = pd.DataFrame(task_rows)
     preds = np.asarray(model.predict(tasks, ctx), dtype=float)
-    err = tasks[TARGET_COLUMN].to_numpy(dtype=float) - preds
+    err = tasks[target].to_numpy(dtype=float) - preds
     tasks = tasks.assign(sq=err ** 2)
     per_lead = {
         int(h): float(g["sq"].mean()) for h, g in tasks.groupby("horizon")
