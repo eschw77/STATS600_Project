@@ -15,7 +15,7 @@ PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup check selftest model-nn model-nn-new model-nn-rstyle clean
+.PHONY: help setup check selftest model-nn model-nn-new model-nn-rstyle model-lasso model-lasso-rstyle clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -43,6 +43,12 @@ model-nn-new: setup ## NN: OLD metric + NEW quartile (offset=0 fast iteration pa
 
 model-nn-rstyle: setup ## NN: R-style per-lead MSE (2013-14, days 16-20); writes outputs/nearest_neighbors/
 	$(VENV_PY) nn_model.py --rstyle
+
+model-lasso: setup ## LASSO: quick R-style eval, per-airport vs widened (target-15)
+	$(VENV_PY) lasso_model.py
+
+model-lasso-rstyle: setup ## LASSO: R-style per-lead MSE, per-airport vs widened; writes outputs/lasso_pooled/
+	$(VENV_PY) lasso_model.py --rstyle
 
 clean: ## Remove the local venv and Python caches
 	rm -rf $(VENV) __pycache__ */__pycache__

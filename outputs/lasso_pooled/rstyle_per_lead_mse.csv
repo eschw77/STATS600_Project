@@ -1,0 +1,13 @@
+model,airport_set,lead,forecast_day,mse
+per_airport,target15,1,16,34.467720217156874
+per_airport,target15,2,17,46.795104271380275
+per_airport,target15,3,18,44.8588866896872
+per_airport,target15,4,19,39.887017104636726
+per_airport,target15,5,20,41.63233560054876
+per_airport,target15,all,all,41.52821277668197
+widened,target15,1,16,22.047836544321704
+widened,target15,2,17,31.758392426343207
+widened,target15,3,18,42.527945434245545
+widened,target15,4,19,34.540875773825846
+widened,target15,5,20,35.06874641596109
+widened,target15,all,all,33.18875931893948
