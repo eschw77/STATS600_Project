@@ -1,3 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Persisted LASSO fits (one joblib file per fold) and batch-job logs.
+outputs/lasso_cache/
+outputs/logs/

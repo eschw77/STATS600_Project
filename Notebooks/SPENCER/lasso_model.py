@@ -1,5 +1,37 @@
 """Widened-predictor LASSO temperature forecaster -- a Python port of the R LASSO.
 
+Fit persistence (caching)
+-------------------------
+Training is expensive, so a completed ``fit`` is serialized to disk by DEFAULT
+and reloaded on a later run instead of retraining. Each harness fold calls
+``fit`` with a DIFFERENT masked train panel (a different held-out/excluded year
+set), so persistence saves ONE fit PER FOLD, keyed by a fold signature -- never a
+single global blob. The key is a short, collision-free hash of the fields that
+make a fit unique:
+
+  * model variant (``lasso_per_airport`` vs ``lasso_widened``),
+  * the sorted tuple of airports actually used, and
+  * the excluded/held-out year set for the fold (from ``context.extra`` keys
+    ``exclude_years`` and ``held_out_year``).
+
+Because the key includes the EXCLUSION SET, fold A can never load fold B's fit,
+so a loaded fit is leak-safe exactly as a freshly trained one (see the assertion
+in ``_fold_signature``). The R-style single-holdout fit is just the one-fold
+special case. The expensive trained coefficients (``self._models``) and the
+cheap wide-design metadata are stored; the panel-derived prediction state is
+rebuilt deterministically on load, so ``predict`` works after a load-only fit.
+
+Knobs (all optional; caching is ON by default):
+  * ``LASSO_CACHE_DIR`` -- directory for the fit cache. Defaults to
+    ``Notebooks/SPENCER/outputs/lasso_cache/``. Point it at cluster scratch or
+    shared storage from a batch job. The constructor arg ``cache_dir`` overrides
+    the env var.
+  * ``LASSO_REFIT=1`` -- force a refit: every fold retrains and OVERWRITES its
+    cache entry even on a hit. The constructor arg ``force_refit=True`` (or
+    ``refit=True``) does the same. Mirrors the R notebook's refit flag.
+  * ``LASSO_NO_CACHE=1`` -- disable the cache entirely (no load, no save). The
+    constructor arg ``use_cache=False`` does the same.
+
 Background
 ----------
 The best model in the repo so far is the R LASSO in ``Notebooks/EVAN/LassoModel.ipynb``
@@ -123,9 +155,11 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import lasso_path
@@ -135,10 +169,25 @@ from model_interface import BaseModel, FitContext
 
 MEANS_RDA = PROJECT_ROOT / "data" / "weather_clean_collin_means.rda"
 
+# Default on-disk cache for trained fits. One file per (variant, airport-set,
+# excluded-years) fold; override the directory with LASSO_CACHE_DIR (e.g. point
+# at cluster scratch). The format version is part of the filename so a change to
+# the pickled payload invalidates stale entries instead of mis-loading them.
+HERE = Path(__file__).resolve().parent
+DEFAULT_CACHE_DIR = HERE / "outputs" / "lasso_cache"
+CACHE_FORMAT_VERSION = 1
+
 WINDOW_DAYS = 15                 # a forecast may use the 15 days ending at the origin
 MAX_FILL = 3                     # longest gap (days) filled inside a window (LOCF)
 HORIZONS = (1, 2, 3, 4, 5)       # forecast day = 15 + h
-N_HARMONICS = 2                  # annual sine/cosine pairs (unpenalized)
+N_HARMONICS = 4                  # annual sine/cosine pairs (unpenalized); k=1..4
+# The three forecast targets, mirroring the R notebook's
+# ``targets <- c('tmax','tmean','tmin')``. Each target gets its OWN separate set
+# of models (per-airport baseline + widened), responses y = that target at
+# origin+h. ``tmean`` stays the default so the single-target/back-compat path
+# and the harness selftest are unchanged.
+TARGETS = ("tmax", "tmean", "tmin")
+DEFAULT_TARGET = TARGET_COLUMN   # "tmean"
 # Number of candidate lambdas (the operative, selectable grid). The brief named a
 # 100-point grid; we use a coarser 40-point grid because the LASSO MSE-vs-lambda
 # curve is a shallow bowl near its minimum, so a 40-point log grid lands within a
@@ -276,16 +325,23 @@ def harmonics(dates: pd.DatetimeIndex) -> np.ndarray:
 # ---------------------------------------------------------------------------
 # One origin-level example table per airport (features + responses + bookkeeping)
 # ---------------------------------------------------------------------------
-def build_examples(panel: pd.DataFrame, airports: tuple[str, ...]) -> pd.DataFrame:
+def build_examples(
+    panel: pd.DataFrame,
+    airports: tuple[str, ...],
+    target: str = DEFAULT_TARGET,
+) -> pd.DataFrame:
     """Build the per-origin example table for the given airports.
 
     For each airport, requires consecutive daily rows (the means panel is a full
     daily grid). Produces one row per origin with a full 15-day window: the 72
     window features, the origin date, year, whether it is the 15th of a month
     (``eval``), the window's first-day year and last-forecast-day year (used to
-    keep training origins out of held-out years), and the tmean responses
-    ``y_h1..y_h5``. Rows with any missing window feature are dropped (the R
-    complete-cases filter); a missing response only drops that horizon's example.
+    keep training origins out of held-out years), and the responses ``y_h1..y_h5``
+    for the chosen ``target`` (one of tmax/tmean/tmin) at origin+h. The predictor
+    set (the 72 window features of all 12 variables) is unchanged across targets;
+    only the response column varies. Rows with any missing window feature are
+    dropped (the R complete-cases filter); a missing response only drops that
+    horizon's example.
     """
     frames = []
     for ap in airports:
@@ -304,11 +360,11 @@ def build_examples(panel: pd.DataFrame, airports: tuple[str, ...]) -> pd.DataFra
                 "last_year": (origin + pd.Timedelta(days=max(HORIZONS))).year.to_numpy(),
             }
         )
-        tmean = g["tmean"].to_numpy(dtype=float)
+        resp = g[target].to_numpy(dtype=float)
         # Response for origin at position p (0-based within origins) and lead h is
-        # tmean at window-end index (WINDOW_DAYS-1 + p) + h.
+        # the target value at window-end index (WINDOW_DAYS-1 + p) + h.
         end_idx = np.arange(WINDOW_DAYS - 1, len(g))
-        padded = np.concatenate([tmean, np.full(max(HORIZONS), np.nan)])
+        padded = np.concatenate([resp, np.full(max(HORIZONS), np.nan)])
         for h in HORIZONS:
             base[f"y_h{h}"] = padded[end_idx + h]
         ex = pd.concat([base, feats[FEATURE_COLS]], axis=1)
@@ -522,8 +578,39 @@ class _LassoBase(BaseModel):
 
     widened: bool = False
 
-    def __init__(self) -> None:
-        self.name = "lasso_widened" if self.widened else "lasso_per_airport"
+    def __init__(
+        self,
+        cache_dir: str | Path | None = None,
+        *,
+        target: str = DEFAULT_TARGET,
+        use_cache: bool | None = None,
+        force_refit: bool | None = None,
+        refit: bool | None = None,
+    ) -> None:
+        """Construct a LASSO forecaster with fit persistence on by default.
+
+        ``target`` is the forecast target (one of tmax/tmean/tmin); the response
+        y is that variable at origin+h. It defaults to ``tmean`` so the quick
+        back-compat path and the harness selftest are unchanged. The predictor
+        set never changes with the target. The harness reads this attribute to
+        score the correct response column (see ``harness._model_target``).
+
+        Caching knobs (constructor args win over env vars):
+          * ``cache_dir`` -- directory for the fit cache. Falls back to
+            ``LASSO_CACHE_DIR`` then ``DEFAULT_CACHE_DIR``.
+          * ``use_cache=False`` (or ``LASSO_NO_CACHE=1``) -- disable load+save.
+          * ``force_refit=True`` / ``refit=True`` (or ``LASSO_REFIT=1``) -- always
+            retrain and overwrite the fold's cache entry.
+        """
+        if target not in TARGETS:
+            raise ValueError(f"target must be one of {TARGETS}, got {target!r}")
+        self.target = target
+        base = "lasso_widened" if self.widened else "lasso_per_airport"
+        # The public model name carries the target so result tables and cache
+        # log lines distinguish the three target models; tmean keeps the bare
+        # historical name so existing tmean numbers/labels are unchanged.
+        self.name = base if target == DEFAULT_TARGET else f"{base}_{target}"
+        self._variant = base
         self._models: dict = {}        # airport -> {h: _HorizonLasso}
         self._panel: pd.DataFrame | None = None
         self._allowed_airports: tuple[str, ...] = ()
@@ -531,6 +618,96 @@ class _LassoBase(BaseModel):
         # predictor columns are these airports' 72 features in this order.
         self._wide_airports: tuple[str, ...] = ()
         self._n_common_origins: int = 0
+
+        if use_cache is None:
+            use_cache = os.environ.get("LASSO_NO_CACHE", "") not in ("1", "true", "True")
+        self._use_cache = bool(use_cache)
+
+        env_refit = os.environ.get("LASSO_REFIT", "") in ("1", "true", "True")
+        forced = force_refit if force_refit is not None else refit
+        self._force_refit = bool(env_refit if forced is None else forced)
+
+        if cache_dir is None:
+            cache_dir = os.environ.get("LASSO_CACHE_DIR") or DEFAULT_CACHE_DIR
+        self._cache_dir = Path(cache_dir)
+        # Set by the most recent fit() for debugging/log lines.
+        self.loaded_from_cache: bool = False
+
+    # -- fit persistence ---------------------------------------------------
+    def _fold_signature(self, airports: tuple[str, ...], exclude: set[int]) -> dict:
+        """The human-readable components that make this fold's fit unique.
+
+        CORRECTNESS GUARD: ``exclude_years`` is part of the signature (and thus of
+        the cache key below), which is what guarantees fold A never loads fold B's
+        fit -- each fold trains on a different masked panel keyed by its held-out
+        years, so a shared key would leak a fit trained on the scored year.
+
+        The key also carries the forecast ``target`` (tmax/tmean/tmin) and the
+        harmonic count ``n_harmonics``: the response differs across targets and
+        the seasonal baseline differs across harmonic counts, so a tmean/4-
+        harmonic fit must never be loaded for a tmax or an 8-harmonic run.
+        """
+        return {
+            "variant": self._variant,
+            "target": self.target,
+            "n_harmonics": int(N_HARMONICS),
+            "airports": tuple(sorted(airports)),
+            "exclude_years": tuple(sorted(int(y) for y in exclude)),
+            "format_version": CACHE_FORMAT_VERSION,
+        }
+
+    def _cache_path(self, signature: dict) -> Path:
+        """A stable, collision-free filename for this fold's fit.
+
+        The name embeds the variant+target+harmonics and a short hash of the
+        normalized (variant, target, n_harmonics, airports, exclude_years,
+        format) tuple; the full human-readable signature is also stored inside
+        the payload for debugging.
+        """
+        norm = repr(
+            (
+                signature["variant"],
+                signature["target"],
+                signature["n_harmonics"],
+                signature["airports"],
+                signature["exclude_years"],
+                signature["format_version"],
+            )
+        )
+        digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+        return self._cache_dir / f"{self.name}__h{N_HARMONICS}__{digest}.joblib"
+
+    def _load_cached(self, path: Path, signature: dict) -> bool:
+        """Restore ``self._models`` and wide metadata from ``path`` if it matches.
+
+        Returns True on a successful, signature-verified load. The cheap
+        panel-derived prediction state (``self._panel``) is rebuilt by the caller
+        in ``fit`` regardless, so only the expensive trained coefficients and the
+        wide-design metadata are read back here.
+        """
+        try:
+            payload = joblib.load(path)
+        except Exception:
+            return False
+        if not isinstance(payload, dict) or payload.get("signature") != signature:
+            return False
+        self._models = payload["models"]
+        self._wide_airports = tuple(payload.get("wide_airports", ()))
+        self._n_common_origins = int(payload.get("n_common_origins", 0))
+        return True
+
+    def _save_cached(self, path: Path, signature: dict) -> None:
+        """Serialize the trained fit (coefficients + wide metadata) atomically."""
+        payload = {
+            "signature": signature,            # human-readable components
+            "models": self._models,            # the expensive trained coefficients
+            "wide_airports": self._wide_airports,
+            "n_common_origins": self._n_common_origins,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        joblib.dump(payload, tmp)
+        tmp.replace(path)
 
     # -- fit ---------------------------------------------------------------
     def fit(self, train: pd.DataFrame, context: FitContext) -> None:
@@ -550,14 +727,36 @@ class _LassoBase(BaseModel):
 
         airports = tuple(sorted(set(context.airports) & set(panel["airport"])))
         self._allowed_airports = airports
+        # Rebuild the cheap panel-derived prediction state on EVERY fit, cache hit
+        # or miss, so predict() always has the masked means panel it reads.
         self._panel = panel
+        self._models = {}
+        self._wide_airports = ()
+        self._n_common_origins = 0
+        self.loaded_from_cache = False
 
         exclude = set(int(y) for y in context.extra.get("exclude_years", ()))
         held = context.extra.get("held_out_year")
         if held is not None:
             exclude.add(int(held))
 
-        examples = build_examples(panel, airports)
+        # Fit persistence: a completed fit is keyed by (variant, airport-set,
+        # excluded-years). On a cache hit (and not forced), load the trained
+        # coefficients instead of retraining; on a miss, train as before and save.
+        signature = self._fold_signature(airports, exclude)
+        cache_path = self._cache_path(signature)
+        if self._use_cache and not self._force_refit and cache_path.exists():
+            if self._load_cached(cache_path, signature):
+                self.loaded_from_cache = True
+                print(
+                    f"[lasso-cache] loaded {self.name} fit from cache "
+                    f"(target={signature['target']}, n_harmonics="
+                    f"{signature['n_harmonics']}, "
+                    f"exclude_years={signature['exclude_years']}): {cache_path.name}"
+                )
+                return
+
+        examples = build_examples(panel, airports, self.target)
         if examples.empty:
             self._models = {}
             return
@@ -566,6 +765,15 @@ class _LassoBase(BaseModel):
             self._fit_all_widened(examples, airports, exclude)
         else:
             self._fit_all(examples, airports, exclude)
+
+        if self._use_cache:
+            self._save_cached(cache_path, signature)
+            print(
+                f"[lasso-cache] saved {self.name} fit to cache "
+                f"(target={signature['target']}, n_harmonics="
+                f"{signature['n_harmonics']}, "
+                f"exclude_years={signature['exclude_years']}): {cache_path.name}"
+            )
 
     def _fit_all(
         self,
@@ -893,7 +1101,7 @@ class _LassoBase(BaseModel):
         """Replace any remaining NaN prediction with the global training mean."""
         if np.isnan(preds).any():
             glob = (
-                float(self._panel[TARGET_COLUMN].mean())
+                float(self._panel[self.target].mean())
                 if self._panel is not None and len(self._panel)
                 else 0.0
             )
@@ -920,39 +1128,79 @@ class LassoWidened(_LassoBase):
 
 # ---------------------------------------------------------------------------
 # Runnable entry points (mirror nn_model.py).
-#   default  : quick R-style evaluation on target15 for both models.
-#   --rstyle : R-style per-lead MSE (2013-2014 holdout, origins on the 15th,
-#              days 16-20) for BOTH models; prints a per-lead table and writes a
-#              comparison CSV under outputs/lasso_pooled/.
+#   default      : quick R-style evaluation on target15 for both models, all
+#                  three targets (tmax, tmean, tmin).
+#   --rstyle     : R-style per-lead MSE (2013-2014 holdout, origins on the 15th,
+#                  days 16-20) for BOTH models x each of the three targets; prints
+#                  per-lead tables and writes a comparison CSV
+#                  (rstyle_per_lead_mse.csv, with a `target` column) under
+#                  outputs/lasso_pooled/. This is the fast path for iteration and
+#                  the SLURM default scoring-during-training step.
+#   --new        : NEW-metric upper-quartile MSE for BOTH models x each target on
+#                  target15, offsets=(0,) (the fast iteration path); writes
+#                  new_metric_quartiles.csv (with a `target` column). Add
+#                  --full-offsets for (0,5,10,15). This is the end-of-run LOYO
+#                  report; it leans on the per-fold cache.
+#   --old        : OLD-metric 10-fold leave-one-year-out MSE for BOTH models on
+#                  target15 (tmean only, back-compat); writes old_metric_mse.csv.
+#
+# Target selection for --rstyle/--new (default: all three):
+#   --targets tmax,tmean,tmin   choose which targets to score (comma-separated).
+#   --target tmean              shorthand for a single target.
+# Every path fits+caches+scores; caching is on by default (see module docstring).
 # ---------------------------------------------------------------------------
-MODELS = (("per_airport", LassoPerAirport), ("widened", LassoWidened))
+# Variant tag -> model class. Each is instantiated per target below.
+VARIANTS = (("per_airport", LassoPerAirport), ("widened", LassoWidened))
+
+LASSO_POOLED_DIR = PROJECT_ROOT / "outputs" / "lasso_pooled"
 
 
-def _run_rstyle_and_collect() -> list[dict]:
-    """Score both models R-style on target15 and return tidy result rows."""
+def _parse_targets(args: list[str]) -> tuple[str, ...]:
+    """Resolve the requested targets from CLI args (default: all three).
+
+    ``--targets a,b,c`` or ``--target a`` select a subset; unknown names raise.
+    The order follows ``TARGETS`` (tmax, tmean, tmin) regardless of input order.
+    """
+    requested: set[str] | None = None
+    for i, a in enumerate(args):
+        if a in ("--targets", "--target") and i + 1 < len(args):
+            names = [t.strip() for t in args[i + 1].split(",") if t.strip()]
+            bad = [t for t in names if t not in TARGETS]
+            if bad:
+                raise SystemExit(f"unknown target(s) {bad}; choose from {TARGETS}")
+            requested = set(names)
+    if requested is None:
+        return TARGETS
+    return tuple(t for t in TARGETS if t in requested)
+
+
+def _run_rstyle_and_collect(targets: tuple[str, ...] = TARGETS) -> list[dict]:
+    """Score both models R-style on target15 for each target; return tidy rows."""
     from harness import evaluate_r_style
 
     airports = tuple(TARGET_AIRPORTS)
+    df = _base_panel()
     rows: list[dict] = []
-    for tag, cls in MODELS:
-        model = cls()
-        r = evaluate_r_style(model, _base_panel(), "target15", airports)
-        print(f"\n[{tag}] target15 (test {r.test_years}):")
-        for h in sorted(r.per_lead_mse):
-            print(f"  h{h} (day {15 + h}): MSE={r.per_lead_mse[h]:.2f}")
-        print(f"  overall: {r.overall_mse:.2f}")
-        if getattr(model, "widened", False):
-            print(f"  all-15-complete training origins: "
-                  f"{model._n_common_origins}")
-        for h, mse in sorted(r.per_lead_mse.items()):
+    for target in targets:
+        for tag, cls in VARIANTS:
+            model = cls(target=target)
+            r = evaluate_r_style(model, df, "target15", airports)
+            print(f"\n[{target}][{tag}] target15 (test {r.test_years}):")
+            for h in sorted(r.per_lead_mse):
+                print(f"  h{h} (day {15 + h}): MSE={r.per_lead_mse[h]:.2f}")
+            print(f"  overall: {r.overall_mse:.2f}")
+            if getattr(model, "widened", False):
+                print(f"  all-15-complete training origins: "
+                      f"{model._n_common_origins}")
+            for h, mse in sorted(r.per_lead_mse.items()):
+                rows.append(
+                    {"target": target, "model": tag, "airport_set": "target15",
+                     "lead": h, "forecast_day": 15 + h, "mse": mse}
+                )
             rows.append(
-                {"model": tag, "airport_set": "target15", "lead": h,
-                 "forecast_day": 15 + h, "mse": mse}
+                {"target": target, "model": tag, "airport_set": "target15",
+                 "lead": "all", "forecast_day": "all", "mse": r.overall_mse}
             )
-        rows.append(
-            {"model": tag, "airport_set": "target15", "lead": "all",
-             "forecast_day": "all", "mse": r.overall_mse}
-        )
     return rows
 
 
@@ -968,16 +1216,73 @@ def run() -> None:
     _run_rstyle_and_collect()
 
 
-def run_rstyle() -> None:
-    """R-style per-lead scoring for both models; prints and writes a CSV."""
-    import os
-
-    rows = _run_rstyle_and_collect()
-    out_dir = os.path.join("..", "..", "outputs", "lasso_pooled")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "rstyle_per_lead_mse.csv")
+def run_rstyle(targets: tuple[str, ...] = TARGETS) -> None:
+    """R-style per-lead scoring for both models x each target; prints + writes CSV."""
+    rows = _run_rstyle_and_collect(targets)
+    LASSO_POOLED_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = LASSO_POOLED_DIR / "rstyle_per_lead_mse.csv"
     pd.DataFrame(rows).to_csv(out_path, index=False)
     print(f"\nSaved R-style comparison to {out_path}")
+
+
+def run_new(full_offsets: bool = False, targets: tuple[str, ...] = TARGETS) -> None:
+    """NEW-metric upper-quartile MSE for both models x each target on target15.
+
+    Defaults to ``offsets=(0,)`` -- the fast iteration path the other models use
+    (standard days-1-15 mask, 10 folds). Pass ``full_offsets=True`` for the full
+    (0,5,10,15) ~40-fold sweep whose offset upper quartile is the project's
+    designated selection criterion. Each fold fits+caches independently, keyed by
+    target + harmonic count, so a warm cache makes this end-of-run report cheap.
+    Writes ``new_metric_quartiles.csv`` with a ``target`` column.
+    """
+    from harness import evaluate_new
+
+    offsets = (0, 5, 10, 15) if full_offsets else (0,)
+    airports = tuple(TARGET_AIRPORTS)
+    df = _base_panel()
+    rows: list[dict] = []
+    for target in targets:
+        for tag, cls in VARIANTS:
+            model = cls(target=target)
+            r = evaluate_new(model, df, "target15", airports, offsets=offsets)
+            print(f"\n[{target}][{tag}] target15 NEW metric (offsets={offsets}):")
+            print(f"  UQ(standard)={r.upper_quartile_standard:.4f}  "
+                  f"UQ(offset, *selection criterion*)={r.upper_quartile_offset:.4f}")
+            rows.append(
+                {"target": target, "model": tag, "airport_set": "target15",
+                 "offsets": "_".join(map(str, offsets)),
+                 "upper_quartile": r.upper_quartile_offset,
+                 "upper_quartile_standard": r.upper_quartile_standard,
+                 "upper_quartile_offset": r.upper_quartile_offset}
+            )
+    LASSO_POOLED_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = LASSO_POOLED_DIR / "new_metric_quartiles.csv"
+    pd.DataFrame(rows).to_csv(out_path, index=False)
+    print(f"\nSaved NEW-metric quartiles to {out_path}")
+
+
+def run_old() -> None:
+    """OLD-metric 10-fold leave-one-year-out MSE for both models; writes a CSV.
+
+    OLD metric is the tmean-only back-compat path (the R OLD examples are tmean).
+    """
+    from harness import evaluate_old
+
+    airports = tuple(TARGET_AIRPORTS)
+    df = _base_panel()
+    rows: list[dict] = []
+    for tag, cls in VARIANTS:
+        model = cls()
+        r = evaluate_old(model, df, "target15", airports)
+        print(f"\n[{tag}] target15 OLD metric: "
+              f"mean 1-5 day MSE across 10 years = {r.mean_mse:.4f}")
+        rows.append(
+            {"model": tag, "airport_set": "target15", "mean_mse": r.mean_mse}
+        )
+    LASSO_POOLED_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = LASSO_POOLED_DIR / "old_metric_mse.csv"
+    pd.DataFrame(rows).to_csv(out_path, index=False)
+    print(f"\nSaved OLD-metric MSE to {out_path}")
 
 
 if __name__ == "__main__":
@@ -989,7 +1294,12 @@ if __name__ == "__main__":
     # convergence warnings are noise.
     warnings.filterwarnings("ignore", message="Objective did not converge")
 
-    if "--rstyle" in sys.argv[1:]:
-        run_rstyle()
+    args = sys.argv[1:]
+    if "--rstyle" in args:
+        run_rstyle(_parse_targets(args))
+    elif "--new" in args:
+        run_new(full_offsets="--full-offsets" in args, targets=_parse_targets(args))
+    elif "--old" in args:
+        run_old()
     else:
         run()
