@@ -1,0 +1,6 @@
+"model","horizon","forecast_day","MSE","n","source","scope","exact_keys_verified"
+"network_forward_EBIC",1,16,12.2278324068621,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
+"network_forward_EBIC",2,17,26.6994241338979,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
+"network_forward_EBIC",3,18,36.1842106378021,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
+"network_forward_EBIC",4,19,40.4772166829393,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE
+"network_forward_EBIC",5,20,42.5380439554138,1796,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/loyo/predictions.csv","loyo tmean new model",FALSE

@@ -1,0 +1,21 @@
+"model","horizon","forecast_day","MSE","n","source","scope","exact_keys_verified"
+"network_forward_EBIC",1,16,14.0759850333716,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","rstyle tmean new model",FALSE
+"network_forward_EBIC",2,17,25.9479087584546,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","rstyle tmean new model",FALSE
+"network_forward_EBIC",3,18,35.1055728865892,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","rstyle tmean new model",FALSE
+"network_forward_EBIC",4,19,36.6760344089308,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","rstyle tmean new model",FALSE
+"network_forward_EBIC",5,20,37.0314400634176,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","rstyle tmean new model",FALSE
+"nearest_neighbors_raw",1,16,33.8451944444444,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_raw",2,17,54.7664444444444,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_raw",3,18,57.2951388888889,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_raw",4,19,56.5534722222222,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_raw",5,20,60.1630555555555,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_anomalies",1,16,35.9223077763605,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_anomalies",2,17,56.4737122711168,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_anomalies",3,18,55.7508674941167,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_anomalies",4,19,49.0627168654949,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"nearest_neighbors_anomalies",5,20,50.4317130928892,NA,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/nearest_neighbors/rstyle_per_lead_mse.csv","2013-2014 monthly holdout; tmean only; saved aggregate",FALSE
+"network_forward_EBIC",1,16,14.0759850333716,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","2013-2014 monthly holdout; tmean only; new model",FALSE
+"network_forward_EBIC",2,17,25.9479087584546,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","2013-2014 monthly holdout; tmean only; new model",FALSE
+"network_forward_EBIC",3,18,35.1055728865892,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","2013-2014 monthly holdout; tmean only; new model",FALSE
+"network_forward_EBIC",4,19,36.6760344089308,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","2013-2014 monthly holdout; tmean only; new model",FALSE
+"network_forward_EBIC",5,20,37.0314400634176,360,"/Users/benmay/dumbTest/STATS600_Project - Copy/outputs/network_forward_selection/rstyle/predictions.csv","2013-2014 monthly holdout; tmean only; new model",FALSE

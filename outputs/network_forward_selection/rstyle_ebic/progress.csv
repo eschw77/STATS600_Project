@@ -1,0 +1,3 @@
+completed,total,fold,airport,target,horizon,selected_terms,test_MSE,elapsed_seconds,reused,finished_utc
+1,75,rstyle_2013_2014,ABQ,tmean,1,20,8.019842322610884,73.44551181793213,False,2026-11-30 03:57:48 UTC
+2,75,rstyle_2013_2014,ATL,tmean,1,25,15.450260154955814,99.46334052085876,False,2026-11-30 03:59:27 UTC

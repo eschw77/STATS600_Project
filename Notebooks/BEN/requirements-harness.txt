@@ -1,0 +1,4 @@
+numpy>=2.1
+pandas>=2.2
+pyreadr>=0.5
+narwhals>=2

@@ -1,0 +1,369 @@
+cd "../.." && NETWORK_EBIC_GAMMA=1 Rscript --vanilla -e 'source("Notebooks/BEN/network_forward_selection.R"); source("Notebooks/BEN/compare_network_forward.R"); if (nzchar(Sys.getenv("PYTHON_ENV"))) options(network_forward.python = Sys.getenv("PYTHON_ENV")); run_network_forward_selection(".", protocol = "rstyle", targets = strsplit("tmean", ",")[[1]])'
+Starting rstyle : 75 fits; 15 scored airports; 98 source airports per fit.
+Fitting 1 / 75 : rstyle_2013_2014 ABQ tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 1 / 75 : ABQ tmean day 16 ; selected 20 ; test MSE 8.02 ; seconds 10.1 
+Fitting 2 / 75 : rstyle_2013_2014 ATL tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 2 / 75 : ATL tmean day 16 ; selected 28 ; test MSE 12.996 ; seconds 9.9 
+Fitting 3 / 75 : rstyle_2013_2014 BOS tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 3 / 75 : BOS tmean day 16 ; selected 16 ; test MSE 7.478 ; seconds 7.1 
+Fitting 4 / 75 : rstyle_2013_2014 DEN tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 4 / 75 : DEN tmean day 16 ; selected 27 ; test MSE 34.413 ; seconds 8.5 
+Fitting 5 / 75 : rstyle_2013_2014 DFW tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 5 / 75 : DFW tmean day 16 ; selected 27 ; test MSE 18.511 ; seconds 8.7 
+Fitting 6 / 75 : rstyle_2013_2014 DLH tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 6 / 75 : DLH tmean day 16 ; selected 15 ; test MSE 36.28 ; seconds 6.9 
+Fitting 7 / 75 : rstyle_2013_2014 DTW tmean lead 1 ; rows 2906 ; candidates 44100 
+Completed 7 / 75 : DTW tmean day 16 ; selected 19 ; test MSE 7.191 ; seconds 7.4 
+Fitting 8 / 75 : rstyle_2013_2014 EYW tmean lead 1 ; rows 2905 ; candidates 44100 
+Completed 8 / 75 : EYW tmean day 16 ; selected 18 ; test MSE 3.241 ; seconds 7.8 
+Fitting 9 / 75 : rstyle_2013_2014 IAD tmean lead 1 ; rows 2906 ; candidates 44100 
+Completed 9 / 75 : IAD tmean day 16 ; selected 25 ; test MSE 13.381 ; seconds 8.6 
+Fitting 10 / 75 : rstyle_2013_2014 LAN tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 10 / 75 : LAN tmean day 16 ; selected 18 ; test MSE 10.017 ; seconds 8 
+Fitting 11 / 75 : rstyle_2013_2014 LAX tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 11 / 75 : LAX tmean day 16 ; selected 10 ; test MSE 7.582 ; seconds 5.5 
+Fitting 12 / 75 : rstyle_2013_2014 SEA tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 12 / 75 : SEA tmean day 16 ; selected 9 ; test MSE 16.321 ; seconds 5.2 
+Fitting 13 / 75 : rstyle_2013_2014 SFO tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 13 / 75 : SFO tmean day 16 ; selected 7 ; test MSE 5.055 ; seconds 5.1 
+Fitting 14 / 75 : rstyle_2013_2014 SLC tmean lead 1 ; rows 2907 ; candidates 44100 
+Completed 14 / 75 : SLC tmean day 16 ; selected 18 ; test MSE 8.394 ; seconds 6.9 
+Fitting 15 / 75 : rstyle_2013_2014 TVC tmean lead 1 ; rows 2906 ; candidates 44100 
+Completed 15 / 75 : TVC tmean day 16 ; selected 15 ; test MSE 22.259 ; seconds 6.4 
+Finished all 15 airports: rstyle_2013_2014 tmean day 16 
+Fitting 16 / 75 : rstyle_2013_2014 ABQ tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 16 / 75 : ABQ tmean day 17 ; selected 14 ; test MSE 17.066 ; seconds 6.1 
+Fitting 17 / 75 : rstyle_2013_2014 ATL tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 17 / 75 : ATL tmean day 17 ; selected 19 ; test MSE 28.011 ; seconds 7.5 
+Fitting 18 / 75 : rstyle_2013_2014 BOS tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 18 / 75 : BOS tmean day 17 ; selected 9 ; test MSE 32.583 ; seconds 5.1 
+Fitting 19 / 75 : rstyle_2013_2014 DEN tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 19 / 75 : DEN tmean day 17 ; selected 18 ; test MSE 49.147 ; seconds 7 
+Fitting 20 / 75 : rstyle_2013_2014 DFW tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 20 / 75 : DFW tmean day 17 ; selected 23 ; test MSE 42.23 ; seconds 7.8 
+Fitting 21 / 75 : rstyle_2013_2014 DLH tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 21 / 75 : DLH tmean day 17 ; selected 10 ; test MSE 30.599 ; seconds 5.9 
+Fitting 22 / 75 : rstyle_2013_2014 DTW tmean lead 2 ; rows 2905 ; candidates 44100 
+Completed 22 / 75 : DTW tmean day 17 ; selected 22 ; test MSE 23.024 ; seconds 7.4 
+Fitting 23 / 75 : rstyle_2013_2014 EYW tmean lead 2 ; rows 2904 ; candidates 44100 
+Completed 23 / 75 : EYW tmean day 17 ; selected 16 ; test MSE 13.639 ; seconds 6.4 
+Fitting 24 / 75 : rstyle_2013_2014 IAD tmean lead 2 ; rows 2905 ; candidates 44100 
+Completed 24 / 75 : IAD tmean day 17 ; selected 20 ; test MSE 27.291 ; seconds 7.5 
+Fitting 25 / 75 : rstyle_2013_2014 LAN tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 25 / 75 : LAN tmean day 17 ; selected 17 ; test MSE 15.313 ; seconds 6.7 
+Fitting 26 / 75 : rstyle_2013_2014 LAX tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 26 / 75 : LAX tmean day 17 ; selected 10 ; test MSE 8.859 ; seconds 5.8 
+Fitting 27 / 75 : rstyle_2013_2014 SEA tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 27 / 75 : SEA tmean day 17 ; selected 6 ; test MSE 14.608 ; seconds 5.4 
+Fitting 28 / 75 : rstyle_2013_2014 SFO tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 28 / 75 : SFO tmean day 17 ; selected 11 ; test MSE 7.266 ; seconds 5.9 
+Fitting 29 / 75 : rstyle_2013_2014 SLC tmean lead 2 ; rows 2906 ; candidates 44100 
+Completed 29 / 75 : SLC tmean day 17 ; selected 15 ; test MSE 39.706 ; seconds 6.8 
+Fitting 30 / 75 : rstyle_2013_2014 TVC tmean lead 2 ; rows 2905 ; candidates 44100 
+Completed 30 / 75 : TVC tmean day 17 ; selected 18 ; test MSE 39.878 ; seconds 7 
+Finished all 15 airports: rstyle_2013_2014 tmean day 17 
+Fitting 31 / 75 : rstyle_2013_2014 ABQ tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 31 / 75 : ABQ tmean day 18 ; selected 6 ; test MSE 23.041 ; seconds 5 
+Fitting 32 / 75 : rstyle_2013_2014 ATL tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 32 / 75 : ATL tmean day 18 ; selected 17 ; test MSE 31.064 ; seconds 7.2 
+Fitting 33 / 75 : rstyle_2013_2014 BOS tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 33 / 75 : BOS tmean day 18 ; selected 11 ; test MSE 30.168 ; seconds 6.5 
+Fitting 34 / 75 : rstyle_2013_2014 DEN tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 34 / 75 : DEN tmean day 18 ; selected 14 ; test MSE 87.824 ; seconds 6.7 
+Fitting 35 / 75 : rstyle_2013_2014 DFW tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 35 / 75 : DFW tmean day 18 ; selected 13 ; test MSE 49.177 ; seconds 6.6 
+Fitting 36 / 75 : rstyle_2013_2014 DLH tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 36 / 75 : DLH tmean day 18 ; selected 9 ; test MSE 34.192 ; seconds 5.8 
+Fitting 37 / 75 : rstyle_2013_2014 DTW tmean lead 3 ; rows 2904 ; candidates 44100 
+Completed 37 / 75 : DTW tmean day 18 ; selected 11 ; test MSE 46.616 ; seconds 6 
+Fitting 38 / 75 : rstyle_2013_2014 EYW tmean lead 3 ; rows 2903 ; candidates 44100 
+Completed 38 / 75 : EYW tmean day 18 ; selected 20 ; test MSE 11.229 ; seconds 8.1 
+Fitting 39 / 75 : rstyle_2013_2014 IAD tmean lead 3 ; rows 2904 ; candidates 44100 
+Completed 39 / 75 : IAD tmean day 18 ; selected 18 ; test MSE 38.342 ; seconds 7.4 
+Fitting 40 / 75 : rstyle_2013_2014 LAN tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 40 / 75 : LAN tmean day 18 ; selected 12 ; test MSE 48 ; seconds 6.2 
+Fitting 41 / 75 : rstyle_2013_2014 LAX tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 41 / 75 : LAX tmean day 18 ; selected 10 ; test MSE 9.45 ; seconds 6.3 
+Fitting 42 / 75 : rstyle_2013_2014 SEA tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 42 / 75 : SEA tmean day 18 ; selected 3 ; test MSE 12.605 ; seconds 4.8 
+Fitting 43 / 75 : rstyle_2013_2014 SFO tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 43 / 75 : SFO tmean day 18 ; selected 9 ; test MSE 11.216 ; seconds 5.4 
+Fitting 44 / 75 : rstyle_2013_2014 SLC tmean lead 3 ; rows 2905 ; candidates 44100 
+Completed 44 / 75 : SLC tmean day 18 ; selected 8 ; test MSE 58.024 ; seconds 5.4 
+Fitting 45 / 75 : rstyle_2013_2014 TVC tmean lead 3 ; rows 2904 ; candidates 44100 
+Completed 45 / 75 : TVC tmean day 18 ; selected 11 ; test MSE 35.636 ; seconds 6 
+Finished all 15 airports: rstyle_2013_2014 tmean day 18 
+Fitting 46 / 75 : rstyle_2013_2014 ABQ tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 46 / 75 : ABQ tmean day 19 ; selected 6 ; test MSE 22.745 ; seconds 4.8 
+Fitting 47 / 75 : rstyle_2013_2014 ATL tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 47 / 75 : ATL tmean day 19 ; selected 12 ; test MSE 28.333 ; seconds 5.7 
+Fitting 48 / 75 : rstyle_2013_2014 BOS tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 48 / 75 : BOS tmean day 19 ; selected 7 ; test MSE 48.58 ; seconds 5.5 
+Fitting 49 / 75 : rstyle_2013_2014 DEN tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 49 / 75 : DEN tmean day 19 ; selected 9 ; test MSE 55.39 ; seconds 5.5 
+Fitting 50 / 75 : rstyle_2013_2014 DFW tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 50 / 75 : DFW tmean day 19 ; selected 12 ; test MSE 48.976 ; seconds 5.9 
+Fitting 51 / 75 : rstyle_2013_2014 DLH tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 51 / 75 : DLH tmean day 19 ; selected 8 ; test MSE 41.51 ; seconds 5.3 
+Fitting 52 / 75 : rstyle_2013_2014 DTW tmean lead 4 ; rows 2903 ; candidates 44100 
+Completed 52 / 75 : DTW tmean day 19 ; selected 10 ; test MSE 59.736 ; seconds 5.6 
+Fitting 53 / 75 : rstyle_2013_2014 EYW tmean lead 4 ; rows 2902 ; candidates 44100 
+Completed 53 / 75 : EYW tmean day 19 ; selected 19 ; test MSE 9.511 ; seconds 7.4 
+Fitting 54 / 75 : rstyle_2013_2014 IAD tmean lead 4 ; rows 2903 ; candidates 44100 
+Completed 54 / 75 : IAD tmean day 19 ; selected 10 ; test MSE 48.715 ; seconds 5.7 
+Fitting 55 / 75 : rstyle_2013_2014 LAN tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 55 / 75 : LAN tmean day 19 ; selected 8 ; test MSE 63.009 ; seconds 5.1 
+Fitting 56 / 75 : rstyle_2013_2014 LAX tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 56 / 75 : LAX tmean day 19 ; selected 5 ; test MSE 10.422 ; seconds 4.8 
+Fitting 57 / 75 : rstyle_2013_2014 SEA tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 57 / 75 : SEA tmean day 19 ; selected 5 ; test MSE 17.356 ; seconds 4.9 
+Fitting 58 / 75 : rstyle_2013_2014 SFO tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 58 / 75 : SFO tmean day 19 ; selected 8 ; test MSE 8.793 ; seconds 5.2 
+Fitting 59 / 75 : rstyle_2013_2014 SLC tmean lead 4 ; rows 2904 ; candidates 44100 
+Completed 59 / 75 : SLC tmean day 19 ; selected 10 ; test MSE 31.481 ; seconds 5.4 
+Fitting 60 / 75 : rstyle_2013_2014 TVC tmean lead 4 ; rows 2903 ; candidates 44100 
+Completed 60 / 75 : TVC tmean day 19 ; selected 7 ; test MSE 55.583 ; seconds 5 
+Finished all 15 airports: rstyle_2013_2014 tmean day 19 
+Fitting 61 / 75 : rstyle_2013_2014 ABQ tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 61 / 75 : ABQ tmean day 20 ; selected 4 ; test MSE 11.1 ; seconds 4.8 
+Fitting 62 / 75 : rstyle_2013_2014 ATL tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 62 / 75 : ATL tmean day 20 ; selected 10 ; test MSE 35.404 ; seconds 6.1 
+Fitting 63 / 75 : rstyle_2013_2014 BOS tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 63 / 75 : BOS tmean day 20 ; selected 7 ; test MSE 56.852 ; seconds 6.3 
+Fitting 64 / 75 : rstyle_2013_2014 DEN tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 64 / 75 : DEN tmean day 20 ; selected 8 ; test MSE 47.376 ; seconds 6 
+Fitting 65 / 75 : rstyle_2013_2014 DFW tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 65 / 75 : DFW tmean day 20 ; selected 8 ; test MSE 30.598 ; seconds 6.1 
+Fitting 66 / 75 : rstyle_2013_2014 DLH tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 66 / 75 : DLH tmean day 20 ; selected 8 ; test MSE 80.307 ; seconds 5.9 
+Fitting 67 / 75 : rstyle_2013_2014 DTW tmean lead 5 ; rows 2902 ; candidates 44100 
+Completed 67 / 75 : DTW tmean day 20 ; selected 8 ; test MSE 50.063 ; seconds 5.7 
+Fitting 68 / 75 : rstyle_2013_2014 EYW tmean lead 5 ; rows 2901 ; candidates 44100 
+Completed 68 / 75 : EYW tmean day 20 ; selected 18 ; test MSE 9.378 ; seconds 7.3 
+Fitting 69 / 75 : rstyle_2013_2014 IAD tmean lead 5 ; rows 2902 ; candidates 44100 
+Completed 69 / 75 : IAD tmean day 20 ; selected 8 ; test MSE 47.992 ; seconds 5.8 
+Fitting 70 / 75 : rstyle_2013_2014 LAN tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 70 / 75 : LAN tmean day 20 ; selected 7 ; test MSE 57.663 ; seconds 5.3 
+Fitting 71 / 75 : rstyle_2013_2014 LAX tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 71 / 75 : LAX tmean day 20 ; selected 4 ; test MSE 14.194 ; seconds 4.9 
+Fitting 72 / 75 : rstyle_2013_2014 SEA tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 72 / 75 : SEA tmean day 20 ; selected 5 ; test MSE 14.441 ; seconds 5 
+Fitting 73 / 75 : rstyle_2013_2014 SFO tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 73 / 75 : SFO tmean day 20 ; selected 7 ; test MSE 15.779 ; seconds 5.3 
+Fitting 74 / 75 : rstyle_2013_2014 SLC tmean lead 5 ; rows 2903 ; candidates 44100 
+Completed 74 / 75 : SLC tmean day 20 ; selected 6 ; test MSE 28.08 ; seconds 5.2 
+Fitting 75 / 75 : rstyle_2013_2014 TVC tmean lead 5 ; rows 2902 ; candidates 44100 
+Completed 75 / 75 : TVC tmean day 20 ; selected 5 ; test MSE 56.247 ; seconds 4.9 
+Finished all 15 airports: rstyle_2013_2014 tmean day 20 
+TRAINING COMPLETE: rstyle ; 75 fits across all 15 target airports.
+MSE COMPLETE: rstyle ; days 16-20; elapsed minutes 7.92 
+cd "../.." && NETWORK_EBIC_GAMMA=1 Rscript --vanilla -e 'source("Notebooks/BEN/network_forward_selection.R"); source("Notebooks/BEN/compare_network_forward.R"); if (nzchar(Sys.getenv("PYTHON_ENV"))) options(network_forward.python = Sys.getenv("PYTHON_ENV")); compare_network_forward_selection(".", protocol = "rstyle")'
+
+Network BIC forward selection: MSE for days 16-20
+                model horizon forecast_day   n      MSE     RMSE      MAE
+ network_forward_EBIC       1           16 360 14.07599 3.751798 2.800082
+ network_forward_EBIC       2           17 360 25.94791 5.093909 3.883935
+ network_forward_EBIC       3           18 360 35.10557 5.924996 4.557683
+ network_forward_EBIC       4           19 360 36.67603 6.056074 4.553272
+ network_forward_EBIC       5           20 360 37.03144 6.085346 4.685512
+        R2
+ 0.9625493
+ 0.9312151
+ 0.8986784
+ 0.8823296
+ 0.8917944
+
+MSE separately for each holdout year:
+                model year horizon forecast_day   n      MSE     RMSE      MAE
+ network_forward_EBIC 2013       1           16 180 13.40649 3.661487 2.795082
+ network_forward_EBIC 2013       2           17 180 25.12957 5.012940 3.889604
+ network_forward_EBIC 2013       3           18 180 38.13749 6.175556 4.798109
+ network_forward_EBIC 2013       4           19 180 43.24340 6.575971 5.057117
+ network_forward_EBIC 2013       5           20 180 44.58841 6.677456 5.204902
+ network_forward_EBIC 2014       1           16 180 14.74548 3.839984 2.805083
+ network_forward_EBIC 2014       2           17 180 26.76625 5.173611 3.878266
+ network_forward_EBIC 2014       3           18 180 32.07365 5.663360 4.317256
+ network_forward_EBIC 2014       4           19 180 30.10867 5.487137 4.049426
+ network_forward_EBIC 2014       5           20 180 29.47447 5.429039 4.166123
+        R2
+ 0.9643622
+ 0.9342274
+ 0.8902773
+ 0.8674431
+ 0.8816938
+ 0.9605446
+ 0.9279210
+ 0.9069971
+ 0.8986182
+ 0.9037901
+
+Paired comparisons (negative delta_MSE favours network forward selection):
+                        model horizon forecast_day targets paired_n
+        average_dew_no_season       1           16   tmean      360
+        average_dew_no_season       2           17   tmean      360
+        average_dew_no_season       3           18   tmean      360
+        average_dew_no_season       4           19   tmean      360
+        average_dew_no_season       5           20   tmean      360
+           average_dew_season       1           16   tmean      360
+           average_dew_season       2           17   tmean      360
+           average_dew_season       3           18   tmean      360
+           average_dew_season       4           19   tmean      360
+           average_dew_season       5           20   tmean      360
+     average_no_dew_no_season       1           16   tmean      360
+     average_no_dew_no_season       2           17   tmean      360
+     average_no_dew_no_season       3           18   tmean      360
+     average_no_dew_no_season       4           19   tmean      360
+     average_no_dew_no_season       5           20   tmean      360
+        average_no_dew_season       1           16   tmean      360
+        average_no_dew_season       2           17   tmean      360
+        average_no_dew_season       3           18   tmean      360
+        average_no_dew_season       4           19   tmean      360
+        average_no_dew_season       5           20   tmean      360
+ differenced_no_dew_no_season       1           16   tmean      360
+ differenced_no_dew_no_season       2           17   tmean      360
+ differenced_no_dew_no_season       3           18   tmean      360
+ differenced_no_dew_no_season       4           19   tmean      360
+ differenced_no_dew_no_season       5           20   tmean      360
+    differenced_no_dew_season       1           16   tmean      360
+    differenced_no_dew_season       2           17   tmean      360
+    differenced_no_dew_season       3           18   tmean      360
+    differenced_no_dew_season       4           19   tmean      360
+    differenced_no_dew_season       5           20   tmean      360
+        forward_dew_no_season       1           16   tmean      360
+        forward_dew_no_season       2           17   tmean      360
+        forward_dew_no_season       3           18   tmean      360
+        forward_dew_no_season       4           19   tmean      360
+        forward_dew_no_season       5           20   tmean      360
+           forward_dew_season       1           16   tmean      360
+           forward_dew_season       2           17   tmean      360
+           forward_dew_season       3           18   tmean      360
+           forward_dew_season       4           19   tmean      360
+           forward_dew_season       5           20   tmean      360
+     forward_no_dew_no_season       1           16   tmean      360
+     forward_no_dew_no_season       2           17   tmean      360
+     forward_no_dew_no_season       3           18   tmean      360
+     forward_no_dew_no_season       4           19   tmean      360
+     forward_no_dew_no_season       5           20   tmean      360
+        forward_no_dew_season       1           16   tmean      360
+        forward_no_dew_season       2           17   tmean      360
+        forward_no_dew_season       3           18   tmean      360
+        forward_no_dew_season       4           19   tmean      360
+        forward_no_dew_season       5           20   tmean      360
+           joint_all_airports       1           16   tmean      360
+           joint_all_airports       2           17   tmean      360
+           joint_all_airports       3           18   tmean      360
+           joint_all_airports       4           19   tmean      360
+           joint_all_airports       5           20   tmean      360
+ new_available_n baseline_available_n  new_MSE baseline_MSE   delta_MSE months
+             360                  360 14.07599     28.83723 -14.7612459     24
+             360                  360 25.94791     47.64406 -21.6961541     24
+             360                  360 35.10557     51.13502 -16.0294472     24
+             360                  360 36.67603     48.74483 -12.0688004     24
+             360                  360 37.03144     55.30954 -18.2781040     24
+             360                  360 14.07599     27.27683 -13.2008434     24
+             360                  360 25.94791     44.22866 -18.2807541     24
+             360                  360 35.10557     43.44647  -8.3408924     24
+             360                  360 36.67603     37.05662  -0.3805823     24
+             360                  360 37.03144     39.84113  -2.8096912     24
+             360                  360 14.07599     28.87192 -14.7959331     24
+             360                  360 25.94791     46.96324 -21.0153265     24
+             360                  360 35.10557     50.94970 -15.8441290     24
+             360                  360 36.67603     49.17218 -12.4961434     24
+             360                  360 37.03144     55.09836 -18.0669151     24
+             360                  360 14.07599     27.50200 -13.4260149     24
+             360                  360 25.94791     43.83280 -17.8848903     24
+             360                  360 35.10557     43.15963  -8.0540530     24
+             360                  360 36.67603     36.95255  -0.2765193     24
+             360                  360 37.03144     39.41318  -2.3817448     24
+             360                  360 14.07599     24.90289 -10.8269048     24
+             360                  360 25.94791     45.15450 -19.2065936     24
+             360                  360 35.10557     52.23837 -17.1327926     24
+             360                  360 36.67603     52.30346 -15.6274266     24
+             360                  360 37.03144     60.06658 -23.0351440     24
+             360                  360 14.07599     25.26926 -11.1932793     24
+             360                  360 25.94791     46.01971 -20.0718034     24
+             360                  360 35.10557     51.18748 -16.0819068     24
+             360                  360 36.67603     50.18178 -13.5057411     24
+             360                  360 37.03144     59.03978 -22.0083390     24
+             360                  360 14.07599     25.95672 -11.8807386     24
+             360                  360 25.94791     46.77912 -20.8312094     24
+             360                  360 35.10557     52.25477 -17.1491992     24
+             360                  360 36.67603     51.49310 -14.8170612     24
+             360                  360 37.03144     57.43661 -20.4051722     24
+             360                  360 14.07599     24.92559 -10.8496012     24
+             360                  360 25.94791     44.01375 -18.0658432     24
+             360                  360 35.10557     44.04533  -8.9397591     24
+             360                  360 36.67603     38.71480  -2.0387606     24
+             360                  360 37.03144     40.86980  -3.8383608     24
+             360                  360 14.07599     26.18939 -12.1134025     24
+             360                  360 25.94791     46.25044 -20.3025338     24
+             360                  360 35.10557     51.98866 -16.8830873     24
+             360                  360 36.67603     51.08501 -14.4089781     24
+             360                  360 37.03144     56.88771 -19.8562731     24
+             360                  360 14.07599     25.01026 -10.9342799     24
+             360                  360 25.94791     43.44805 -17.5001448     24
+             360                  360 35.10557     43.83844  -8.7328663     24
+             360                  360 36.67603     38.78651  -2.1104763     24
+             360                  360 37.03144     41.10599  -4.0745491     24
+             360                  360 14.07599     25.48470 -11.4087106     24
+             360                  360 25.94791     43.93362 -17.9857128     24
+             360                  360 35.10557     43.58807  -8.4824985     24
+             360                  360 36.67603     38.24574  -1.5697032     24
+             360                  360 37.03144     41.32940  -4.2979622     24
+ month_delta_SE airports_won airports_compared
+       3.083393           14                15
+       4.107954           14                15
+       6.265387           13                15
+       6.968867           12                15
+       6.113848           12                15
+       2.967610           13                15
+       3.812075           13                15
+       5.149856            9                15
+       5.128184            8                15
+       3.344877            8                15
+       2.880950           14                15
+       3.938076           14                15
+       6.278427           13                15
+       7.025021           13                15
+       6.040071           12                15
+       2.920993           13                15
+       3.812631           13                15
+       5.062450            9                15
+       5.150982            7                15
+       3.314544            8                15
+       2.285976           14                15
+       3.848885           13                15
+       6.799664           13                15
+       8.565195           13                15
+       8.270204           13                15
+       2.507113           14                15
+       4.381083           14                15
+       6.460972           13                15
+       8.324130           13                15
+       7.507710           12                15
+       2.545439           14                15
+       4.253084           14                15
+       6.603354           13                15
+       7.207591           13                15
+       6.691169           11                15
+       2.606155           13                15
+       3.977160           13                15
+       5.108572            9                15
+       5.019106            9                15
+       3.361662            9                15
+       2.472481           14                15
+       4.136362           14                15
+       6.456077           13                15
+       6.928602           13                15
+       6.596441           11                15
+       2.594097           13                15
+       3.944531           13                15
+       4.962128            9                15
+       4.989983            9                15
+       3.426477            8                15
+       2.684091           13                15
+       4.004344           13                15
+       5.295052           13                15
+       5.037681           11                15
+       3.212771           10                15
+MSE tables written to ../../outputs/network_forward_selection/rstyle/

@@ -1,0 +1,1650 @@
+cd "../.." && NETWORK_EBIC_GAMMA=1 Rscript --vanilla -e 'source("Notebooks/BEN/network_forward_selection.R"); source("Notebooks/BEN/compare_network_forward.R"); if (nzchar(Sys.getenv("PYTHON_ENV"))) options(network_forward.python = Sys.getenv("PYTHON_ENV")); run_network_forward_selection(".", protocol = "loyo", targets = strsplit("tmean", ",")[[1]])'
+Starting loyo : 750 fits; 15 scored airports; 98 source airports per fit.
+Fitting 1 / 750 : 2005_off0 ABQ tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 1 / 750 : ABQ tmean day 16 ; selected 18 ; test MSE 10.493 ; seconds 5.7 
+Fitting 2 / 750 : 2005_off0 ATL tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 2 / 750 : ATL tmean day 16 ; selected 23 ; test MSE 10.307 ; seconds 6.5 
+Fitting 3 / 750 : 2005_off0 BOS tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 3 / 750 : BOS tmean day 16 ; selected 17 ; test MSE 7.109 ; seconds 5.1 
+Fitting 4 / 750 : 2005_off0 DEN tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 4 / 750 : DEN tmean day 16 ; selected 27 ; test MSE 14.063 ; seconds 5.9 
+Fitting 5 / 750 : 2005_off0 DFW tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 5 / 750 : DFW tmean day 16 ; selected 26 ; test MSE 6.112 ; seconds 5.7 
+Fitting 6 / 750 : 2005_off0 DLH tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 6 / 750 : DLH tmean day 16 ; selected 13 ; test MSE 18.325 ; seconds 4.3 
+Fitting 7 / 750 : 2005_off0 DTW tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 7 / 750 : DTW tmean day 16 ; selected 17 ; test MSE 6.909 ; seconds 4.5 
+Fitting 8 / 750 : 2005_off0 EYW tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 8 / 750 : EYW tmean day 16 ; selected 22 ; test MSE 2.563 ; seconds 5.3 
+Fitting 9 / 750 : 2005_off0 IAD tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 9 / 750 : IAD tmean day 16 ; selected 20 ; test MSE 11.572 ; seconds 4.9 
+Fitting 10 / 750 : 2005_off0 LAN tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 10 / 750 : LAN tmean day 16 ; selected 21 ; test MSE 5.743 ; seconds 5.2 
+Fitting 11 / 750 : 2005_off0 LAX tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 11 / 750 : LAX tmean day 16 ; selected 20 ; test MSE 5.535 ; seconds 5 
+Fitting 12 / 750 : 2005_off0 SEA tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 12 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 11.107 ; seconds 3.6 
+Fitting 13 / 750 : 2005_off0 SFO tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 13 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 7.047 ; seconds 4 
+Fitting 14 / 750 : 2005_off0 SLC tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 14 / 750 : SLC tmean day 16 ; selected 20 ; test MSE 27.578 ; seconds 5.5 
+Fitting 15 / 750 : 2005_off0 TVC tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 15 / 750 : TVC tmean day 16 ; selected 23 ; test MSE 8.693 ; seconds 5.7 
+Finished all 15 airports: 2005_off0 tmean day 16 
+Fitting 16 / 750 : 2005_off0 ABQ tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 16 / 750 : ABQ tmean day 17 ; selected 13 ; test MSE 10.288 ; seconds 4.7 
+Fitting 17 / 750 : 2005_off0 ATL tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 17 / 750 : ATL tmean day 17 ; selected 19 ; test MSE 62.789 ; seconds 5.1 
+Fitting 18 / 750 : 2005_off0 BOS tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 18 / 750 : BOS tmean day 17 ; selected 14 ; test MSE 16.225 ; seconds 4.3 
+Fitting 19 / 750 : 2005_off0 DEN tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 19 / 750 : DEN tmean day 17 ; selected 18 ; test MSE 67.645 ; seconds 4.7 
+Fitting 20 / 750 : 2005_off0 DFW tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 20 / 750 : DFW tmean day 17 ; selected 21 ; test MSE 14.566 ; seconds 5.1 
+Fitting 21 / 750 : 2005_off0 DLH tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 21 / 750 : DLH tmean day 17 ; selected 12 ; test MSE 81.926 ; seconds 4 
+Fitting 22 / 750 : 2005_off0 DTW tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 22 / 750 : DTW tmean day 17 ; selected 25 ; test MSE 18.498 ; seconds 5.7 
+Fitting 23 / 750 : 2005_off0 EYW tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 23 / 750 : EYW tmean day 17 ; selected 26 ; test MSE 12.009 ; seconds 5.8 
+Fitting 24 / 750 : 2005_off0 IAD tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 24 / 750 : IAD tmean day 17 ; selected 21 ; test MSE 40.352 ; seconds 5 
+Fitting 25 / 750 : 2005_off0 LAN tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 25 / 750 : LAN tmean day 17 ; selected 21 ; test MSE 26.705 ; seconds 4.9 
+Fitting 26 / 750 : 2005_off0 LAX tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 26 / 750 : LAX tmean day 17 ; selected 16 ; test MSE 9.718 ; seconds 4.4 
+Fitting 27 / 750 : 2005_off0 SEA tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 27 / 750 : SEA tmean day 17 ; selected 9 ; test MSE 22.699 ; seconds 3.6 
+Fitting 28 / 750 : 2005_off0 SFO tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 28 / 750 : SFO tmean day 17 ; selected 14 ; test MSE 10.002 ; seconds 4.1 
+Fitting 29 / 750 : 2005_off0 SLC tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 29 / 750 : SLC tmean day 17 ; selected 18 ; test MSE 51.107 ; seconds 4.5 
+Fitting 30 / 750 : 2005_off0 TVC tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 30 / 750 : TVC tmean day 17 ; selected 21 ; test MSE 12.074 ; seconds 5 
+Finished all 15 airports: 2005_off0 tmean day 17 
+Fitting 31 / 750 : 2005_off0 ABQ tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 31 / 750 : ABQ tmean day 18 ; selected 11 ; test MSE 14.045 ; seconds 4 
+Fitting 32 / 750 : 2005_off0 ATL tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 32 / 750 : ATL tmean day 18 ; selected 18 ; test MSE 28.358 ; seconds 4.8 
+Fitting 33 / 750 : 2005_off0 BOS tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 33 / 750 : BOS tmean day 18 ; selected 9 ; test MSE 50.801 ; seconds 3.6 
+Fitting 34 / 750 : 2005_off0 DEN tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 34 / 750 : DEN tmean day 18 ; selected 13 ; test MSE 72.254 ; seconds 3.9 
+Fitting 35 / 750 : 2005_off0 DFW tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 35 / 750 : DFW tmean day 18 ; selected 13 ; test MSE 24.233 ; seconds 3.9 
+Fitting 36 / 750 : 2005_off0 DLH tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 36 / 750 : DLH tmean day 18 ; selected 10 ; test MSE 40.115 ; seconds 3.6 
+Fitting 37 / 750 : 2005_off0 DTW tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 37 / 750 : DTW tmean day 18 ; selected 16 ; test MSE 46.327 ; seconds 4.4 
+Fitting 38 / 750 : 2005_off0 EYW tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 38 / 750 : EYW tmean day 18 ; selected 22 ; test MSE 10.933 ; seconds 5.1 
+Fitting 39 / 750 : 2005_off0 IAD tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 39 / 750 : IAD tmean day 18 ; selected 17 ; test MSE 29.542 ; seconds 4.5 
+Fitting 40 / 750 : 2005_off0 LAN tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 40 / 750 : LAN tmean day 18 ; selected 16 ; test MSE 34.746 ; seconds 4.6 
+Fitting 41 / 750 : 2005_off0 LAX tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 41 / 750 : LAX tmean day 18 ; selected 13 ; test MSE 13.915 ; seconds 4 
+Fitting 42 / 750 : 2005_off0 SEA tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 42 / 750 : SEA tmean day 18 ; selected 9 ; test MSE 33.403 ; seconds 3.5 
+Fitting 43 / 750 : 2005_off0 SFO tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 43 / 750 : SFO tmean day 18 ; selected 10 ; test MSE 9.014 ; seconds 3.8 
+Fitting 44 / 750 : 2005_off0 SLC tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 44 / 750 : SLC tmean day 18 ; selected 11 ; test MSE 27.565 ; seconds 3.9 
+Fitting 45 / 750 : 2005_off0 TVC tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 45 / 750 : TVC tmean day 18 ; selected 12 ; test MSE 40.008 ; seconds 4.1 
+Finished all 15 airports: 2005_off0 tmean day 18 
+Fitting 46 / 750 : 2005_off0 ABQ tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 46 / 750 : ABQ tmean day 19 ; selected 12 ; test MSE 20.201 ; seconds 4.1 
+Fitting 47 / 750 : 2005_off0 ATL tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 47 / 750 : ATL tmean day 19 ; selected 16 ; test MSE 19.311 ; seconds 4.5 
+Fitting 48 / 750 : 2005_off0 BOS tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 48 / 750 : BOS tmean day 19 ; selected 9 ; test MSE 50.904 ; seconds 3.5 
+Fitting 49 / 750 : 2005_off0 DEN tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 49 / 750 : DEN tmean day 19 ; selected 10 ; test MSE 63.256 ; seconds 4 
+Fitting 50 / 750 : 2005_off0 DFW tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 50 / 750 : DFW tmean day 19 ; selected 11 ; test MSE 21.918 ; seconds 4 
+Fitting 51 / 750 : 2005_off0 DLH tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 51 / 750 : DLH tmean day 19 ; selected 12 ; test MSE 44.8 ; seconds 4 
+Fitting 52 / 750 : 2005_off0 DTW tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 52 / 750 : DTW tmean day 19 ; selected 11 ; test MSE 32.913 ; seconds 3.7 
+Fitting 53 / 750 : 2005_off0 EYW tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 53 / 750 : EYW tmean day 19 ; selected 15 ; test MSE 7.009 ; seconds 4.6 
+Fitting 54 / 750 : 2005_off0 IAD tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 54 / 750 : IAD tmean day 19 ; selected 11 ; test MSE 30.811 ; seconds 3.8 
+Fitting 55 / 750 : 2005_off0 LAN tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 55 / 750 : LAN tmean day 19 ; selected 12 ; test MSE 31.814 ; seconds 4.1 
+Fitting 56 / 750 : 2005_off0 LAX tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 56 / 750 : LAX tmean day 19 ; selected 7 ; test MSE 28.178 ; seconds 3.5 
+Fitting 57 / 750 : 2005_off0 SEA tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 57 / 750 : SEA tmean day 19 ; selected 5 ; test MSE 29.495 ; seconds 3.3 
+Fitting 58 / 750 : 2005_off0 SFO tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 58 / 750 : SFO tmean day 19 ; selected 8 ; test MSE 8.718 ; seconds 3.4 
+Fitting 59 / 750 : 2005_off0 SLC tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 59 / 750 : SLC tmean day 19 ; selected 10 ; test MSE 69.442 ; seconds 3.8 
+Fitting 60 / 750 : 2005_off0 TVC tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 60 / 750 : TVC tmean day 19 ; selected 8 ; test MSE 23.956 ; seconds 3.2 
+Finished all 15 airports: 2005_off0 tmean day 19 
+Fitting 61 / 750 : 2005_off0 ABQ tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 61 / 750 : ABQ tmean day 20 ; selected 9 ; test MSE 25.356 ; seconds 3.5 
+Fitting 62 / 750 : 2005_off0 ATL tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 62 / 750 : ATL tmean day 20 ; selected 13 ; test MSE 27.48 ; seconds 4 
+Fitting 63 / 750 : 2005_off0 BOS tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 63 / 750 : BOS tmean day 20 ; selected 6 ; test MSE 31.221 ; seconds 3.1 
+Fitting 64 / 750 : 2005_off0 DEN tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 64 / 750 : DEN tmean day 20 ; selected 7 ; test MSE 94.38 ; seconds 3.3 
+Fitting 65 / 750 : 2005_off0 DFW tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 65 / 750 : DFW tmean day 20 ; selected 11 ; test MSE 64.01 ; seconds 3.8 
+Fitting 66 / 750 : 2005_off0 DLH tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 66 / 750 : DLH tmean day 20 ; selected 11 ; test MSE 27.025 ; seconds 3.6 
+Fitting 67 / 750 : 2005_off0 DTW tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 67 / 750 : DTW tmean day 20 ; selected 12 ; test MSE 19.136 ; seconds 3.9 
+Fitting 68 / 750 : 2005_off0 EYW tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 68 / 750 : EYW tmean day 20 ; selected 13 ; test MSE 9.68 ; seconds 4 
+Fitting 69 / 750 : 2005_off0 IAD tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 69 / 750 : IAD tmean day 20 ; selected 11 ; test MSE 56.012 ; seconds 3.9 
+Fitting 70 / 750 : 2005_off0 LAN tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 70 / 750 : LAN tmean day 20 ; selected 10 ; test MSE 16.625 ; seconds 3.7 
+Fitting 71 / 750 : 2005_off0 LAX tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 71 / 750 : LAX tmean day 20 ; selected 7 ; test MSE 40.341 ; seconds 3.2 
+Fitting 72 / 750 : 2005_off0 SEA tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 72 / 750 : SEA tmean day 20 ; selected 6 ; test MSE 23.701 ; seconds 3.1 
+Fitting 73 / 750 : 2005_off0 SFO tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 73 / 750 : SFO tmean day 20 ; selected 10 ; test MSE 13.191 ; seconds 3.8 
+Fitting 74 / 750 : 2005_off0 SLC tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 74 / 750 : SLC tmean day 20 ; selected 7 ; test MSE 43.306 ; seconds 3.3 
+Fitting 75 / 750 : 2005_off0 TVC tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 75 / 750 : TVC tmean day 20 ; selected 7 ; test MSE 20.286 ; seconds 3.2 
+Finished all 15 airports: 2005_off0 tmean day 20 
+Fitting 76 / 750 : 2006_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 76 / 750 : ABQ tmean day 16 ; selected 18 ; test MSE 3.357 ; seconds 4.7 
+Fitting 77 / 750 : 2006_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 77 / 750 : ATL tmean day 16 ; selected 26 ; test MSE 4.714 ; seconds 6.2 
+Fitting 78 / 750 : 2006_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 78 / 750 : BOS tmean day 16 ; selected 20 ; test MSE 11.658 ; seconds 5 
+Fitting 79 / 750 : 2006_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 79 / 750 : DEN tmean day 16 ; selected 28 ; test MSE 15.75 ; seconds 6.3 
+Fitting 80 / 750 : 2006_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 80 / 750 : DFW tmean day 16 ; selected 29 ; test MSE 6.494 ; seconds 6.6 
+Fitting 81 / 750 : 2006_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 81 / 750 : DLH tmean day 16 ; selected 15 ; test MSE 12.593 ; seconds 4.3 
+Fitting 82 / 750 : 2006_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 82 / 750 : DTW tmean day 16 ; selected 19 ; test MSE 28.953 ; seconds 5 
+Fitting 83 / 750 : 2006_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 83 / 750 : EYW tmean day 16 ; selected 22 ; test MSE 6.575 ; seconds 5.4 
+Fitting 84 / 750 : 2006_off0 IAD tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 84 / 750 : IAD tmean day 16 ; selected 18 ; test MSE 17.733 ; seconds 4.8 
+Fitting 85 / 750 : 2006_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 85 / 750 : LAN tmean day 16 ; selected 21 ; test MSE 18.466 ; seconds 5.4 
+Fitting 86 / 750 : 2006_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 86 / 750 : LAX tmean day 16 ; selected 21 ; test MSE 4.986 ; seconds 5.2 
+Fitting 87 / 750 : 2006_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 87 / 750 : SEA tmean day 16 ; selected 10 ; test MSE 7.197 ; seconds 3.5 
+Fitting 88 / 750 : 2006_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 88 / 750 : SFO tmean day 16 ; selected 12 ; test MSE 15.167 ; seconds 4 
+Fitting 89 / 750 : 2006_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 89 / 750 : SLC tmean day 16 ; selected 19 ; test MSE 13.402 ; seconds 5.2 
+Fitting 90 / 750 : 2006_off0 TVC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 90 / 750 : TVC tmean day 16 ; selected 21 ; test MSE 19.675 ; seconds 5.3 
+Finished all 15 airports: 2006_off0 tmean day 16 
+Fitting 91 / 750 : 2006_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 91 / 750 : ABQ tmean day 17 ; selected 17 ; test MSE 17.203 ; seconds 4.7 
+Fitting 92 / 750 : 2006_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 92 / 750 : ATL tmean day 17 ; selected 20 ; test MSE 3.807 ; seconds 5.1 
+Fitting 93 / 750 : 2006_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 93 / 750 : BOS tmean day 17 ; selected 15 ; test MSE 28.255 ; seconds 4.2 
+Fitting 94 / 750 : 2006_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 94 / 750 : DEN tmean day 17 ; selected 17 ; test MSE 82.529 ; seconds 4.8 
+Fitting 95 / 750 : 2006_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 95 / 750 : DFW tmean day 17 ; selected 24 ; test MSE 39.617 ; seconds 6 
+Fitting 96 / 750 : 2006_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 96 / 750 : DLH tmean day 17 ; selected 14 ; test MSE 52.24 ; seconds 4.3 
+Fitting 97 / 750 : 2006_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 97 / 750 : DTW tmean day 17 ; selected 21 ; test MSE 35.82 ; seconds 5.4 
+Fitting 98 / 750 : 2006_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 98 / 750 : EYW tmean day 17 ; selected 24 ; test MSE 7.747 ; seconds 5.7 
+Fitting 99 / 750 : 2006_off0 IAD tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 99 / 750 : IAD tmean day 17 ; selected 22 ; test MSE 27.071 ; seconds 5.4 
+Fitting 100 / 750 : 2006_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 100 / 750 : LAN tmean day 17 ; selected 21 ; test MSE 35.787 ; seconds 5.1 
+Fitting 101 / 750 : 2006_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 101 / 750 : LAX tmean day 17 ; selected 19 ; test MSE 14.893 ; seconds 5.2 
+Fitting 102 / 750 : 2006_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 102 / 750 : SEA tmean day 17 ; selected 9 ; test MSE 20.085 ; seconds 3.5 
+Fitting 103 / 750 : 2006_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 103 / 750 : SFO tmean day 17 ; selected 11 ; test MSE 14.575 ; seconds 3.8 
+Fitting 104 / 750 : 2006_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 104 / 750 : SLC tmean day 17 ; selected 15 ; test MSE 14.293 ; seconds 4.4 
+Fitting 105 / 750 : 2006_off0 TVC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 105 / 750 : TVC tmean day 17 ; selected 25 ; test MSE 49.229 ; seconds 6.1 
+Finished all 15 airports: 2006_off0 tmean day 17 
+Fitting 106 / 750 : 2006_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 106 / 750 : ABQ tmean day 18 ; selected 13 ; test MSE 18.18 ; seconds 4.2 
+Fitting 107 / 750 : 2006_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 107 / 750 : ATL tmean day 18 ; selected 16 ; test MSE 25.861 ; seconds 4.8 
+Fitting 108 / 750 : 2006_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 108 / 750 : BOS tmean day 18 ; selected 9 ; test MSE 61.848 ; seconds 3.6 
+Fitting 109 / 750 : 2006_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 109 / 750 : DEN tmean day 18 ; selected 15 ; test MSE 116.907 ; seconds 4.6 
+Fitting 110 / 750 : 2006_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 110 / 750 : DFW tmean day 18 ; selected 15 ; test MSE 67.955 ; seconds 4.4 
+Fitting 111 / 750 : 2006_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 111 / 750 : DLH tmean day 18 ; selected 10 ; test MSE 73.256 ; seconds 3.7 
+Fitting 112 / 750 : 2006_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 112 / 750 : DTW tmean day 18 ; selected 16 ; test MSE 61.854 ; seconds 4.7 
+Fitting 113 / 750 : 2006_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 113 / 750 : EYW tmean day 18 ; selected 18 ; test MSE 5.125 ; seconds 4.9 
+Fitting 114 / 750 : 2006_off0 IAD tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 114 / 750 : IAD tmean day 18 ; selected 18 ; test MSE 58.458 ; seconds 5.2 
+Fitting 115 / 750 : 2006_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 115 / 750 : LAN tmean day 18 ; selected 14 ; test MSE 70.018 ; seconds 4.5 
+Fitting 116 / 750 : 2006_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 116 / 750 : LAX tmean day 18 ; selected 11 ; test MSE 17.064 ; seconds 4 
+Fitting 117 / 750 : 2006_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 117 / 750 : SEA tmean day 18 ; selected 8 ; test MSE 9.771 ; seconds 3.5 
+Fitting 118 / 750 : 2006_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 118 / 750 : SFO tmean day 18 ; selected 12 ; test MSE 19.54 ; seconds 4.4 
+Fitting 119 / 750 : 2006_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 119 / 750 : SLC tmean day 18 ; selected 9 ; test MSE 47.402 ; seconds 3.9 
+Fitting 120 / 750 : 2006_off0 TVC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 120 / 750 : TVC tmean day 18 ; selected 8 ; test MSE 79.644 ; seconds 4.5 
+Finished all 15 airports: 2006_off0 tmean day 18 
+Fitting 121 / 750 : 2006_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 121 / 750 : ABQ tmean day 19 ; selected 11 ; test MSE 27.629 ; seconds 4.5 
+Fitting 122 / 750 : 2006_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 122 / 750 : ATL tmean day 19 ; selected 12 ; test MSE 43.377 ; seconds 4.6 
+Fitting 123 / 750 : 2006_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 123 / 750 : BOS tmean day 19 ; selected 5 ; test MSE 40.323 ; seconds 3.4 
+Fitting 124 / 750 : 2006_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 124 / 750 : DEN tmean day 19 ; selected 7 ; test MSE 57.175 ; seconds 3.6 
+Fitting 125 / 750 : 2006_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 125 / 750 : DFW tmean day 19 ; selected 14 ; test MSE 106.156 ; seconds 4.9 
+Fitting 126 / 750 : 2006_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 126 / 750 : DLH tmean day 19 ; selected 9 ; test MSE 42.9 ; seconds 5 
+Fitting 127 / 750 : 2006_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 127 / 750 : DTW tmean day 19 ; selected 13 ; test MSE 56.279 ; seconds 4.8 
+Fitting 128 / 750 : 2006_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 128 / 750 : EYW tmean day 19 ; selected 16 ; test MSE 7.68 ; seconds 5.5 
+Fitting 129 / 750 : 2006_off0 IAD tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 129 / 750 : IAD tmean day 19 ; selected 10 ; test MSE 41.035 ; seconds 4.3 
+Fitting 130 / 750 : 2006_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 130 / 750 : LAN tmean day 19 ; selected 12 ; test MSE 68.641 ; seconds 4.7 
+Fitting 131 / 750 : 2006_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 131 / 750 : LAX tmean day 19 ; selected 9 ; test MSE 20.319 ; seconds 4.1 
+Fitting 132 / 750 : 2006_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 132 / 750 : SEA tmean day 19 ; selected 5 ; test MSE 12.039 ; seconds 3.3 
+Fitting 133 / 750 : 2006_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 133 / 750 : SFO tmean day 19 ; selected 9 ; test MSE 26.626 ; seconds 3.9 
+Fitting 134 / 750 : 2006_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 134 / 750 : SLC tmean day 19 ; selected 7 ; test MSE 55.609 ; seconds 3.7 
+Fitting 135 / 750 : 2006_off0 TVC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 135 / 750 : TVC tmean day 19 ; selected 11 ; test MSE 50.124 ; seconds 4.6 
+Finished all 15 airports: 2006_off0 tmean day 19 
+Fitting 136 / 750 : 2006_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 136 / 750 : ABQ tmean day 20 ; selected 9 ; test MSE 22.823 ; seconds 3.6 
+Fitting 137 / 750 : 2006_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 137 / 750 : ATL tmean day 20 ; selected 13 ; test MSE 48.758 ; seconds 4.5 
+Fitting 138 / 750 : 2006_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 138 / 750 : BOS tmean day 20 ; selected 4 ; test MSE 39.089 ; seconds 2.9 
+Fitting 139 / 750 : 2006_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 139 / 750 : DEN tmean day 20 ; selected 8 ; test MSE 73.9 ; seconds 3.8 
+Fitting 140 / 750 : 2006_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 140 / 750 : DFW tmean day 20 ; selected 8 ; test MSE 38.414 ; seconds 3.9 
+Fitting 141 / 750 : 2006_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 141 / 750 : DLH tmean day 20 ; selected 12 ; test MSE 71.488 ; seconds 4.3 
+Fitting 142 / 750 : 2006_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 142 / 750 : DTW tmean day 20 ; selected 10 ; test MSE 55.4 ; seconds 4 
+Fitting 143 / 750 : 2006_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 143 / 750 : EYW tmean day 20 ; selected 13 ; test MSE 9.691 ; seconds 4.5 
+Fitting 144 / 750 : 2006_off0 IAD tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 144 / 750 : IAD tmean day 20 ; selected 11 ; test MSE 54.329 ; seconds 3.9 
+Fitting 145 / 750 : 2006_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 145 / 750 : LAN tmean day 20 ; selected 7 ; test MSE 64.853 ; seconds 3.4 
+Fitting 146 / 750 : 2006_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 146 / 750 : LAX tmean day 20 ; selected 6 ; test MSE 27.54 ; seconds 3.6 
+Fitting 147 / 750 : 2006_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 147 / 750 : SEA tmean day 20 ; selected 7 ; test MSE 15.878 ; seconds 3.8 
+Fitting 148 / 750 : 2006_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 148 / 750 : SFO tmean day 20 ; selected 15 ; test MSE 26.751 ; seconds 4.5 
+Fitting 149 / 750 : 2006_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 149 / 750 : SLC tmean day 20 ; selected 8 ; test MSE 36.432 ; seconds 3.4 
+Fitting 150 / 750 : 2006_off0 TVC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 150 / 750 : TVC tmean day 20 ; selected 5 ; test MSE 58.278 ; seconds 3 
+Finished all 15 airports: 2006_off0 tmean day 20 
+Fitting 151 / 750 : 2007_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 151 / 750 : ABQ tmean day 16 ; selected 21 ; test MSE 5.909 ; seconds 5.7 
+Fitting 152 / 750 : 2007_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 152 / 750 : ATL tmean day 16 ; selected 29 ; test MSE 14.251 ; seconds 6.7 
+Fitting 153 / 750 : 2007_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 153 / 750 : BOS tmean day 16 ; selected 11 ; test MSE 23.225 ; seconds 3.9 
+Fitting 154 / 750 : 2007_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 154 / 750 : DEN tmean day 16 ; selected 22 ; test MSE 13.721 ; seconds 5.8 
+Fitting 155 / 750 : 2007_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 155 / 750 : DFW tmean day 16 ; selected 25 ; test MSE 12.377 ; seconds 6.4 
+Fitting 156 / 750 : 2007_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 156 / 750 : DLH tmean day 16 ; selected 19 ; test MSE 5.461 ; seconds 5.1 
+Fitting 157 / 750 : 2007_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 157 / 750 : DTW tmean day 16 ; selected 18 ; test MSE 17.923 ; seconds 5 
+Fitting 158 / 750 : 2007_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 158 / 750 : EYW tmean day 16 ; selected 20 ; test MSE 4.538 ; seconds 5.4 
+Fitting 159 / 750 : 2007_off0 IAD tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 159 / 750 : IAD tmean day 16 ; selected 19 ; test MSE 13.006 ; seconds 5.2 
+Fitting 160 / 750 : 2007_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 160 / 750 : LAN tmean day 16 ; selected 22 ; test MSE 9.522 ; seconds 5.5 
+Fitting 161 / 750 : 2007_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 161 / 750 : LAX tmean day 16 ; selected 16 ; test MSE 8.673 ; seconds 4.6 
+Fitting 162 / 750 : 2007_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 162 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 10.808 ; seconds 3.5 
+Fitting 163 / 750 : 2007_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 163 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 8.655 ; seconds 3.5 
+Fitting 164 / 750 : 2007_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 164 / 750 : SLC tmean day 16 ; selected 18 ; test MSE 9.551 ; seconds 5.2 
+Fitting 165 / 750 : 2007_off0 TVC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 165 / 750 : TVC tmean day 16 ; selected 17 ; test MSE 18.746 ; seconds 4.8 
+Finished all 15 airports: 2007_off0 tmean day 16 
+Fitting 166 / 750 : 2007_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 166 / 750 : ABQ tmean day 17 ; selected 12 ; test MSE 18.776 ; seconds 4.2 
+Fitting 167 / 750 : 2007_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 167 / 750 : ATL tmean day 17 ; selected 19 ; test MSE 23.509 ; seconds 5.4 
+Fitting 168 / 750 : 2007_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 168 / 750 : BOS tmean day 17 ; selected 10 ; test MSE 39.735 ; seconds 3.6 
+Fitting 169 / 750 : 2007_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 169 / 750 : DEN tmean day 17 ; selected 18 ; test MSE 29.227 ; seconds 5 
+Fitting 170 / 750 : 2007_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 170 / 750 : DFW tmean day 17 ; selected 12 ; test MSE 30.108 ; seconds 3.9 
+Fitting 171 / 750 : 2007_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 171 / 750 : DLH tmean day 17 ; selected 15 ; test MSE 16.584 ; seconds 4.5 
+Fitting 172 / 750 : 2007_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 172 / 750 : DTW tmean day 17 ; selected 19 ; test MSE 17.504 ; seconds 5.3 
+Fitting 173 / 750 : 2007_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 173 / 750 : EYW tmean day 17 ; selected 28 ; test MSE 18.09 ; seconds 6.8 
+Fitting 174 / 750 : 2007_off0 IAD tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 174 / 750 : IAD tmean day 17 ; selected 28 ; test MSE 26.262 ; seconds 6.5 
+Fitting 175 / 750 : 2007_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 175 / 750 : LAN tmean day 17 ; selected 22 ; test MSE 15.457 ; seconds 5.5 
+Fitting 176 / 750 : 2007_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 176 / 750 : LAX tmean day 17 ; selected 13 ; test MSE 20.133 ; seconds 4.2 
+Fitting 177 / 750 : 2007_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 177 / 750 : SEA tmean day 17 ; selected 8 ; test MSE 13.685 ; seconds 3.3 
+Fitting 178 / 750 : 2007_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 178 / 750 : SFO tmean day 17 ; selected 9 ; test MSE 6.939 ; seconds 3.6 
+Fitting 179 / 750 : 2007_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 179 / 750 : SLC tmean day 17 ; selected 14 ; test MSE 39.73 ; seconds 4.2 
+Fitting 180 / 750 : 2007_off0 TVC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 180 / 750 : TVC tmean day 17 ; selected 14 ; test MSE 19.506 ; seconds 4.5 
+Finished all 15 airports: 2007_off0 tmean day 17 
+Fitting 181 / 750 : 2007_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 181 / 750 : ABQ tmean day 18 ; selected 12 ; test MSE 14.717 ; seconds 4 
+Fitting 182 / 750 : 2007_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 182 / 750 : ATL tmean day 18 ; selected 19 ; test MSE 27.031 ; seconds 5.2 
+Fitting 183 / 750 : 2007_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 183 / 750 : BOS tmean day 18 ; selected 8 ; test MSE 49.42 ; seconds 3.4 
+Fitting 184 / 750 : 2007_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 184 / 750 : DEN tmean day 18 ; selected 13 ; test MSE 66.935 ; seconds 4.2 
+Fitting 185 / 750 : 2007_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 185 / 750 : DFW tmean day 18 ; selected 13 ; test MSE 25.43 ; seconds 4.3 
+Fitting 186 / 750 : 2007_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 186 / 750 : DLH tmean day 18 ; selected 11 ; test MSE 48.283 ; seconds 3.9 
+Fitting 187 / 750 : 2007_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 187 / 750 : DTW tmean day 18 ; selected 12 ; test MSE 52.154 ; seconds 4.2 
+Fitting 188 / 750 : 2007_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 188 / 750 : EYW tmean day 18 ; selected 19 ; test MSE 21.521 ; seconds 5.2 
+Fitting 189 / 750 : 2007_off0 IAD tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 189 / 750 : IAD tmean day 18 ; selected 20 ; test MSE 44.699 ; seconds 5.3 
+Fitting 190 / 750 : 2007_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 190 / 750 : LAN tmean day 18 ; selected 13 ; test MSE 75.944 ; seconds 4.2 
+Fitting 191 / 750 : 2007_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 191 / 750 : LAX tmean day 18 ; selected 13 ; test MSE 8.394 ; seconds 4.3 
+Fitting 192 / 750 : 2007_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 192 / 750 : SEA tmean day 18 ; selected 10 ; test MSE 19.034 ; seconds 3.6 
+Fitting 193 / 750 : 2007_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 193 / 750 : SFO tmean day 18 ; selected 9 ; test MSE 6.142 ; seconds 3.7 
+Fitting 194 / 750 : 2007_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 194 / 750 : SLC tmean day 18 ; selected 11 ; test MSE 55.792 ; seconds 3.9 
+Fitting 195 / 750 : 2007_off0 TVC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 195 / 750 : TVC tmean day 18 ; selected 9 ; test MSE 63.875 ; seconds 3.7 
+Finished all 15 airports: 2007_off0 tmean day 18 
+Fitting 196 / 750 : 2007_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 196 / 750 : ABQ tmean day 19 ; selected 6 ; test MSE 13.646 ; seconds 3.2 
+Fitting 197 / 750 : 2007_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 197 / 750 : ATL tmean day 19 ; selected 13 ; test MSE 14.217 ; seconds 4.6 
+Fitting 198 / 750 : 2007_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 198 / 750 : BOS tmean day 19 ; selected 7 ; test MSE 67.405 ; seconds 3.7 
+Fitting 199 / 750 : 2007_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 199 / 750 : DEN tmean day 19 ; selected 11 ; test MSE 93.734 ; seconds 4 
+Fitting 200 / 750 : 2007_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 200 / 750 : DFW tmean day 19 ; selected 6 ; test MSE 38.912 ; seconds 3.2 
+Fitting 201 / 750 : 2007_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 201 / 750 : DLH tmean day 19 ; selected 11 ; test MSE 79.567 ; seconds 4.2 
+Fitting 202 / 750 : 2007_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 202 / 750 : DTW tmean day 19 ; selected 10 ; test MSE 43.276 ; seconds 3.9 
+Fitting 203 / 750 : 2007_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 203 / 750 : EYW tmean day 19 ; selected 16 ; test MSE 13.119 ; seconds 4.9 
+Fitting 204 / 750 : 2007_off0 IAD tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 204 / 750 : IAD tmean day 19 ; selected 10 ; test MSE 31.503 ; seconds 3.8 
+Fitting 205 / 750 : 2007_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 205 / 750 : LAN tmean day 19 ; selected 11 ; test MSE 34.631 ; seconds 3.9 
+Fitting 206 / 750 : 2007_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 206 / 750 : LAX tmean day 19 ; selected 9 ; test MSE 7.256 ; seconds 3.7 
+Fitting 207 / 750 : 2007_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 207 / 750 : SEA tmean day 19 ; selected 9 ; test MSE 18.345 ; seconds 3.6 
+Fitting 208 / 750 : 2007_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 208 / 750 : SFO tmean day 19 ; selected 10 ; test MSE 9.429 ; seconds 3.8 
+Fitting 209 / 750 : 2007_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 209 / 750 : SLC tmean day 19 ; selected 8 ; test MSE 91.821 ; seconds 3.5 
+Fitting 210 / 750 : 2007_off0 TVC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 210 / 750 : TVC tmean day 19 ; selected 10 ; test MSE 18.091 ; seconds 4 
+Finished all 15 airports: 2007_off0 tmean day 19 
+Fitting 211 / 750 : 2007_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 211 / 750 : ABQ tmean day 20 ; selected 5 ; test MSE 30.327 ; seconds 3 
+Fitting 212 / 750 : 2007_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 212 / 750 : ATL tmean day 20 ; selected 8 ; test MSE 32.524 ; seconds 3.6 
+Fitting 213 / 750 : 2007_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 213 / 750 : BOS tmean day 20 ; selected 6 ; test MSE 38.279 ; seconds 4.3 
+Fitting 214 / 750 : 2007_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 214 / 750 : DEN tmean day 20 ; selected 7 ; test MSE 50.635 ; seconds 4.3 
+Fitting 215 / 750 : 2007_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 215 / 750 : DFW tmean day 20 ; selected 10 ; test MSE 82.802 ; seconds 5.9 
+Fitting 216 / 750 : 2007_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 216 / 750 : DLH tmean day 20 ; selected 9 ; test MSE 105.456 ; seconds 4.4 
+Fitting 217 / 750 : 2007_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 217 / 750 : DTW tmean day 20 ; selected 9 ; test MSE 54.879 ; seconds 4.3 
+Fitting 218 / 750 : 2007_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 218 / 750 : EYW tmean day 20 ; selected 15 ; test MSE 2.82 ; seconds 5.5 
+Fitting 219 / 750 : 2007_off0 IAD tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 219 / 750 : IAD tmean day 20 ; selected 10 ; test MSE 19.765 ; seconds 4.3 
+Fitting 220 / 750 : 2007_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 220 / 750 : LAN tmean day 20 ; selected 9 ; test MSE 66.42 ; seconds 4.9 
+Fitting 221 / 750 : 2007_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 221 / 750 : LAX tmean day 20 ; selected 8 ; test MSE 10.291 ; seconds 4 
+Fitting 222 / 750 : 2007_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 222 / 750 : SEA tmean day 20 ; selected 9 ; test MSE 32.134 ; seconds 4.4 
+Fitting 223 / 750 : 2007_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 223 / 750 : SFO tmean day 20 ; selected 11 ; test MSE 7.803 ; seconds 4.6 
+Fitting 224 / 750 : 2007_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 224 / 750 : SLC tmean day 20 ; selected 7 ; test MSE 49.338 ; seconds 4.1 
+Fitting 225 / 750 : 2007_off0 TVC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 225 / 750 : TVC tmean day 20 ; selected 7 ; test MSE 48.718 ; seconds 3.8 
+Finished all 15 airports: 2007_off0 tmean day 20 
+Fitting 226 / 750 : 2008_off0 ABQ tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 226 / 750 : ABQ tmean day 16 ; selected 21 ; test MSE 13.304 ; seconds 6.7 
+Fitting 227 / 750 : 2008_off0 ATL tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 227 / 750 : ATL tmean day 16 ; selected 26 ; test MSE 24.459 ; seconds 7.2 
+Fitting 228 / 750 : 2008_off0 BOS tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 228 / 750 : BOS tmean day 16 ; selected 11 ; test MSE 13.44 ; seconds 4.4 
+Fitting 229 / 750 : 2008_off0 DEN tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 229 / 750 : DEN tmean day 16 ; selected 29 ; test MSE 25.898 ; seconds 7.7 
+Fitting 230 / 750 : 2008_off0 DFW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 230 / 750 : DFW tmean day 16 ; selected 24 ; test MSE 8.67 ; seconds 6.6 
+Fitting 231 / 750 : 2008_off0 DLH tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 231 / 750 : DLH tmean day 16 ; selected 24 ; test MSE 16.099 ; seconds 6.6 
+Fitting 232 / 750 : 2008_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 232 / 750 : DTW tmean day 16 ; selected 21 ; test MSE 9.03 ; seconds 6.3 
+Fitting 233 / 750 : 2008_off0 EYW tmean lead 1 ; rows 3256 ; candidates 41160 
+Completed 233 / 750 : EYW tmean day 16 ; selected 22 ; test MSE 3.4 ; seconds 6.4 
+Fitting 234 / 750 : 2008_off0 IAD tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 234 / 750 : IAD tmean day 16 ; selected 22 ; test MSE 5.526 ; seconds 6.3 
+Fitting 235 / 750 : 2008_off0 LAN tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 235 / 750 : LAN tmean day 16 ; selected 17 ; test MSE 10.063 ; seconds 5.6 
+Fitting 236 / 750 : 2008_off0 LAX tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 236 / 750 : LAX tmean day 16 ; selected 15 ; test MSE 4.384 ; seconds 5 
+Fitting 237 / 750 : 2008_off0 SEA tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 237 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 12.749 ; seconds 4.1 
+Fitting 238 / 750 : 2008_off0 SFO tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 238 / 750 : SFO tmean day 16 ; selected 6 ; test MSE 10.512 ; seconds 4.3 
+Fitting 239 / 750 : 2008_off0 SLC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 239 / 750 : SLC tmean day 16 ; selected 16 ; test MSE 6.936 ; seconds 5.5 
+Fitting 240 / 750 : 2008_off0 TVC tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 240 / 750 : TVC tmean day 16 ; selected 21 ; test MSE 6.263 ; seconds 6.4 
+Finished all 15 airports: 2008_off0 tmean day 16 
+Fitting 241 / 750 : 2008_off0 ABQ tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 241 / 750 : ABQ tmean day 17 ; selected 15 ; test MSE 45.54 ; seconds 5.5 
+Fitting 242 / 750 : 2008_off0 ATL tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 242 / 750 : ATL tmean day 17 ; selected 24 ; test MSE 76.634 ; seconds 6.4 
+Fitting 243 / 750 : 2008_off0 BOS tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 243 / 750 : BOS tmean day 17 ; selected 14 ; test MSE 21.441 ; seconds 4.6 
+Fitting 244 / 750 : 2008_off0 DEN tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 244 / 750 : DEN tmean day 17 ; selected 17 ; test MSE 31.299 ; seconds 5.1 
+Fitting 245 / 750 : 2008_off0 DFW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 245 / 750 : DFW tmean day 17 ; selected 19 ; test MSE 61.005 ; seconds 5.5 
+Fitting 246 / 750 : 2008_off0 DLH tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 246 / 750 : DLH tmean day 17 ; selected 15 ; test MSE 34.31 ; seconds 4.9 
+Fitting 247 / 750 : 2008_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 247 / 750 : DTW tmean day 17 ; selected 22 ; test MSE 22.899 ; seconds 6 
+Fitting 248 / 750 : 2008_off0 EYW tmean lead 2 ; rows 3254 ; candidates 41160 
+Completed 248 / 750 : EYW tmean day 17 ; selected 25 ; test MSE 4.799 ; seconds 6.7 
+Fitting 249 / 750 : 2008_off0 IAD tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 249 / 750 : IAD tmean day 17 ; selected 23 ; test MSE 15.222 ; seconds 6.1 
+Fitting 250 / 750 : 2008_off0 LAN tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 250 / 750 : LAN tmean day 17 ; selected 20 ; test MSE 21.554 ; seconds 5.4 
+Fitting 251 / 750 : 2008_off0 LAX tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 251 / 750 : LAX tmean day 17 ; selected 14 ; test MSE 22.912 ; seconds 4.3 
+Fitting 252 / 750 : 2008_off0 SEA tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 252 / 750 : SEA tmean day 17 ; selected 9 ; test MSE 30.337 ; seconds 3.9 
+Fitting 253 / 750 : 2008_off0 SFO tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 253 / 750 : SFO tmean day 17 ; selected 11 ; test MSE 16.242 ; seconds 4 
+Fitting 254 / 750 : 2008_off0 SLC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 254 / 750 : SLC tmean day 17 ; selected 16 ; test MSE 13.188 ; seconds 4.9 
+Fitting 255 / 750 : 2008_off0 TVC tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 255 / 750 : TVC tmean day 17 ; selected 21 ; test MSE 20.967 ; seconds 5.7 
+Finished all 15 airports: 2008_off0 tmean day 17 
+Fitting 256 / 750 : 2008_off0 ABQ tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 256 / 750 : ABQ tmean day 18 ; selected 15 ; test MSE 14 ; seconds 4.7 
+Fitting 257 / 750 : 2008_off0 ATL tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 257 / 750 : ATL tmean day 18 ; selected 21 ; test MSE 90.459 ; seconds 5.8 
+Fitting 258 / 750 : 2008_off0 BOS tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 258 / 750 : BOS tmean day 18 ; selected 13 ; test MSE 75.122 ; seconds 4.4 
+Fitting 259 / 750 : 2008_off0 DEN tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 259 / 750 : DEN tmean day 18 ; selected 10 ; test MSE 73.455 ; seconds 3.8 
+Fitting 260 / 750 : 2008_off0 DFW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 260 / 750 : DFW tmean day 18 ; selected 11 ; test MSE 73.096 ; seconds 3.9 
+Fitting 261 / 750 : 2008_off0 DLH tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 261 / 750 : DLH tmean day 18 ; selected 9 ; test MSE 28.466 ; seconds 3.7 
+Fitting 262 / 750 : 2008_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 262 / 750 : DTW tmean day 18 ; selected 15 ; test MSE 37.601 ; seconds 4.8 
+Fitting 263 / 750 : 2008_off0 EYW tmean lead 3 ; rows 3252 ; candidates 41160 
+Completed 263 / 750 : EYW tmean day 18 ; selected 20 ; test MSE 9.903 ; seconds 5.6 
+Fitting 264 / 750 : 2008_off0 IAD tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 264 / 750 : IAD tmean day 18 ; selected 20 ; test MSE 37.007 ; seconds 5.7 
+Fitting 265 / 750 : 2008_off0 LAN tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 265 / 750 : LAN tmean day 18 ; selected 13 ; test MSE 50.446 ; seconds 4.4 
+Fitting 266 / 750 : 2008_off0 LAX tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 266 / 750 : LAX tmean day 18 ; selected 9 ; test MSE 21.251 ; seconds 4.1 
+Fitting 267 / 750 : 2008_off0 SEA tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 267 / 750 : SEA tmean day 18 ; selected 13 ; test MSE 39.365 ; seconds 4.2 
+Fitting 268 / 750 : 2008_off0 SFO tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 268 / 750 : SFO tmean day 18 ; selected 9 ; test MSE 12.484 ; seconds 3.9 
+Fitting 269 / 750 : 2008_off0 SLC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 269 / 750 : SLC tmean day 18 ; selected 11 ; test MSE 35.869 ; seconds 4.4 
+Fitting 270 / 750 : 2008_off0 TVC tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 270 / 750 : TVC tmean day 18 ; selected 11 ; test MSE 33.769 ; seconds 3.9 
+Finished all 15 airports: 2008_off0 tmean day 18 
+Fitting 271 / 750 : 2008_off0 ABQ tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 271 / 750 : ABQ tmean day 19 ; selected 10 ; test MSE 17.486 ; seconds 3.8 
+Fitting 272 / 750 : 2008_off0 ATL tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 272 / 750 : ATL tmean day 19 ; selected 9 ; test MSE 62.936 ; seconds 3.7 
+Fitting 273 / 750 : 2008_off0 BOS tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 273 / 750 : BOS tmean day 19 ; selected 7 ; test MSE 43.188 ; seconds 3.4 
+Fitting 274 / 750 : 2008_off0 DEN tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 274 / 750 : DEN tmean day 19 ; selected 5 ; test MSE 71.482 ; seconds 3.1 
+Fitting 275 / 750 : 2008_off0 DFW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 275 / 750 : DFW tmean day 19 ; selected 9 ; test MSE 75.048 ; seconds 3.8 
+Fitting 276 / 750 : 2008_off0 DLH tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 276 / 750 : DLH tmean day 19 ; selected 9 ; test MSE 105.751 ; seconds 3.8 
+Fitting 277 / 750 : 2008_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 277 / 750 : DTW tmean day 19 ; selected 10 ; test MSE 40.303 ; seconds 3.7 
+Fitting 278 / 750 : 2008_off0 EYW tmean lead 4 ; rows 3250 ; candidates 41160 
+Completed 278 / 750 : EYW tmean day 19 ; selected 15 ; test MSE 17.005 ; seconds 4.6 
+Fitting 279 / 750 : 2008_off0 IAD tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 279 / 750 : IAD tmean day 19 ; selected 9 ; test MSE 77.639 ; seconds 3.6 
+Fitting 280 / 750 : 2008_off0 LAN tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 280 / 750 : LAN tmean day 19 ; selected 11 ; test MSE 49.687 ; seconds 4 
+Fitting 281 / 750 : 2008_off0 LAX tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 281 / 750 : LAX tmean day 19 ; selected 9 ; test MSE 12.601 ; seconds 3.6 
+Fitting 282 / 750 : 2008_off0 SEA tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 282 / 750 : SEA tmean day 19 ; selected 11 ; test MSE 45.036 ; seconds 4.2 
+Fitting 283 / 750 : 2008_off0 SFO tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 283 / 750 : SFO tmean day 19 ; selected 15 ; test MSE 18.846 ; seconds 4.7 
+Fitting 284 / 750 : 2008_off0 SLC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 284 / 750 : SLC tmean day 19 ; selected 6 ; test MSE 48.95 ; seconds 3.1 
+Fitting 285 / 750 : 2008_off0 TVC tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 285 / 750 : TVC tmean day 19 ; selected 8 ; test MSE 51.846 ; seconds 3.5 
+Finished all 15 airports: 2008_off0 tmean day 19 
+Fitting 286 / 750 : 2008_off0 ABQ tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 286 / 750 : ABQ tmean day 20 ; selected 10 ; test MSE 33.639 ; seconds 3.9 
+Fitting 287 / 750 : 2008_off0 ATL tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 287 / 750 : ATL tmean day 20 ; selected 12 ; test MSE 99.354 ; seconds 4.2 
+Fitting 288 / 750 : 2008_off0 BOS tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 288 / 750 : BOS tmean day 20 ; selected 7 ; test MSE 51.555 ; seconds 3.3 
+Fitting 289 / 750 : 2008_off0 DEN tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 289 / 750 : DEN tmean day 20 ; selected 5 ; test MSE 44.987 ; seconds 3 
+Fitting 290 / 750 : 2008_off0 DFW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 290 / 750 : DFW tmean day 20 ; selected 7 ; test MSE 51.159 ; seconds 3.2 
+Fitting 291 / 750 : 2008_off0 DLH tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 291 / 750 : DLH tmean day 20 ; selected 10 ; test MSE 79.408 ; seconds 3.9 
+Fitting 292 / 750 : 2008_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 292 / 750 : DTW tmean day 20 ; selected 11 ; test MSE 47.336 ; seconds 4 
+Fitting 293 / 750 : 2008_off0 EYW tmean lead 5 ; rows 3248 ; candidates 41160 
+Completed 293 / 750 : EYW tmean day 20 ; selected 13 ; test MSE 10.24 ; seconds 4.4 
+Fitting 294 / 750 : 2008_off0 IAD tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 294 / 750 : IAD tmean day 20 ; selected 10 ; test MSE 58.212 ; seconds 3.9 
+Fitting 295 / 750 : 2008_off0 LAN tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 295 / 750 : LAN tmean day 20 ; selected 11 ; test MSE 74.088 ; seconds 3.9 
+Fitting 296 / 750 : 2008_off0 LAX tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 296 / 750 : LAX tmean day 20 ; selected 5 ; test MSE 14.958 ; seconds 2.9 
+Fitting 297 / 750 : 2008_off0 SEA tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 297 / 750 : SEA tmean day 20 ; selected 11 ; test MSE 68.424 ; seconds 4.1 
+Fitting 298 / 750 : 2008_off0 SFO tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 298 / 750 : SFO tmean day 20 ; selected 13 ; test MSE 40.061 ; seconds 4.4 
+Fitting 299 / 750 : 2008_off0 SLC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 299 / 750 : SLC tmean day 20 ; selected 9 ; test MSE 32.687 ; seconds 3.6 
+Fitting 300 / 750 : 2008_off0 TVC tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 300 / 750 : TVC tmean day 20 ; selected 8 ; test MSE 92.354 ; seconds 3.6 
+Finished all 15 airports: 2008_off0 tmean day 20 
+Fitting 301 / 750 : 2009_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 301 / 750 : ABQ tmean day 16 ; selected 20 ; test MSE 12.604 ; seconds 5.8 
+Fitting 302 / 750 : 2009_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 302 / 750 : ATL tmean day 16 ; selected 22 ; test MSE 6.001 ; seconds 6.1 
+Fitting 303 / 750 : 2009_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 303 / 750 : BOS tmean day 16 ; selected 20 ; test MSE 17.17 ; seconds 5.7 
+Fitting 304 / 750 : 2009_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 304 / 750 : DEN tmean day 16 ; selected 31 ; test MSE 21.309 ; seconds 7 
+Fitting 305 / 750 : 2009_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 305 / 750 : DFW tmean day 16 ; selected 26 ; test MSE 10.684 ; seconds 6.8 
+Fitting 306 / 750 : 2009_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 306 / 750 : DLH tmean day 16 ; selected 12 ; test MSE 11.891 ; seconds 4.7 
+Fitting 307 / 750 : 2009_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 307 / 750 : DTW tmean day 16 ; selected 19 ; test MSE 15.014 ; seconds 5.3 
+Fitting 308 / 750 : 2009_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 308 / 750 : EYW tmean day 16 ; selected 20 ; test MSE 2.954 ; seconds 5.8 
+Fitting 309 / 750 : 2009_off0 IAD tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 309 / 750 : IAD tmean day 16 ; selected 20 ; test MSE 9.023 ; seconds 5.6 
+Fitting 310 / 750 : 2009_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 310 / 750 : LAN tmean day 16 ; selected 19 ; test MSE 12.105 ; seconds 5.6 
+Fitting 311 / 750 : 2009_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 311 / 750 : LAX tmean day 16 ; selected 17 ; test MSE 5.192 ; seconds 5 
+Fitting 312 / 750 : 2009_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 312 / 750 : SEA tmean day 16 ; selected 10 ; test MSE 12.739 ; seconds 3.6 
+Fitting 313 / 750 : 2009_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 313 / 750 : SFO tmean day 16 ; selected 9 ; test MSE 13.556 ; seconds 3.7 
+Fitting 314 / 750 : 2009_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 314 / 750 : SLC tmean day 16 ; selected 20 ; test MSE 8.726 ; seconds 5.6 
+Fitting 315 / 750 : 2009_off0 TVC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 315 / 750 : TVC tmean day 16 ; selected 21 ; test MSE 12.672 ; seconds 5.9 
+Finished all 15 airports: 2009_off0 tmean day 16 
+Fitting 316 / 750 : 2009_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 316 / 750 : ABQ tmean day 17 ; selected 19 ; test MSE 14.336 ; seconds 5.6 
+Fitting 317 / 750 : 2009_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 317 / 750 : ATL tmean day 17 ; selected 22 ; test MSE 24.958 ; seconds 5.6 
+Fitting 318 / 750 : 2009_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 318 / 750 : BOS tmean day 17 ; selected 15 ; test MSE 40.937 ; seconds 4.6 
+Fitting 319 / 750 : 2009_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 319 / 750 : DEN tmean day 17 ; selected 14 ; test MSE 30.749 ; seconds 4.6 
+Fitting 320 / 750 : 2009_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 320 / 750 : DFW tmean day 17 ; selected 21 ; test MSE 38.561 ; seconds 5.7 
+Fitting 321 / 750 : 2009_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 321 / 750 : DLH tmean day 17 ; selected 11 ; test MSE 37.722 ; seconds 4 
+Fitting 322 / 750 : 2009_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 322 / 750 : DTW tmean day 17 ; selected 19 ; test MSE 9.655 ; seconds 5.4 
+Fitting 323 / 750 : 2009_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 323 / 750 : EYW tmean day 17 ; selected 19 ; test MSE 5.687 ; seconds 5.2 
+Fitting 324 / 750 : 2009_off0 IAD tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 324 / 750 : IAD tmean day 17 ; selected 19 ; test MSE 19.959 ; seconds 5.5 
+Fitting 325 / 750 : 2009_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 325 / 750 : LAN tmean day 17 ; selected 20 ; test MSE 13.217 ; seconds 5.6 
+Fitting 326 / 750 : 2009_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 326 / 750 : LAX tmean day 17 ; selected 21 ; test MSE 5.494 ; seconds 5.9 
+Fitting 327 / 750 : 2009_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 327 / 750 : SEA tmean day 17 ; selected 13 ; test MSE 15.512 ; seconds 4.5 
+Fitting 328 / 750 : 2009_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 328 / 750 : SFO tmean day 17 ; selected 10 ; test MSE 20.833 ; seconds 3.8 
+Fitting 329 / 750 : 2009_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 329 / 750 : SLC tmean day 17 ; selected 14 ; test MSE 19.541 ; seconds 4.7 
+Fitting 330 / 750 : 2009_off0 TVC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 330 / 750 : TVC tmean day 17 ; selected 20 ; test MSE 29.012 ; seconds 5.6 
+Finished all 15 airports: 2009_off0 tmean day 17 
+Fitting 331 / 750 : 2009_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 331 / 750 : ABQ tmean day 18 ; selected 12 ; test MSE 14.122 ; seconds 4.4 
+Fitting 332 / 750 : 2009_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 332 / 750 : ATL tmean day 18 ; selected 18 ; test MSE 44.5 ; seconds 5.2 
+Fitting 333 / 750 : 2009_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 333 / 750 : BOS tmean day 18 ; selected 11 ; test MSE 24.316 ; seconds 3.8 
+Fitting 334 / 750 : 2009_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 334 / 750 : DEN tmean day 18 ; selected 12 ; test MSE 42.521 ; seconds 4.2 
+Fitting 335 / 750 : 2009_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 335 / 750 : DFW tmean day 18 ; selected 9 ; test MSE 41.503 ; seconds 3.6 
+Fitting 336 / 750 : 2009_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 336 / 750 : DLH tmean day 18 ; selected 9 ; test MSE 33.467 ; seconds 3.8 
+Fitting 337 / 750 : 2009_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 337 / 750 : DTW tmean day 18 ; selected 15 ; test MSE 25.642 ; seconds 4.9 
+Fitting 338 / 750 : 2009_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 338 / 750 : EYW tmean day 18 ; selected 20 ; test MSE 8.975 ; seconds 5.8 
+Fitting 339 / 750 : 2009_off0 IAD tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 339 / 750 : IAD tmean day 18 ; selected 23 ; test MSE 19.894 ; seconds 6.4 
+Fitting 340 / 750 : 2009_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 340 / 750 : LAN tmean day 18 ; selected 10 ; test MSE 39.014 ; seconds 3.9 
+Fitting 341 / 750 : 2009_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 341 / 750 : LAX tmean day 18 ; selected 13 ; test MSE 21.815 ; seconds 6.4 
+Fitting 342 / 750 : 2009_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 342 / 750 : SEA tmean day 18 ; selected 9 ; test MSE 11.938 ; seconds 3.8 
+Fitting 343 / 750 : 2009_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 343 / 750 : SFO tmean day 18 ; selected 12 ; test MSE 21.086 ; seconds 4.5 
+Fitting 344 / 750 : 2009_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 344 / 750 : SLC tmean day 18 ; selected 10 ; test MSE 28.362 ; seconds 4.1 
+Fitting 345 / 750 : 2009_off0 TVC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 345 / 750 : TVC tmean day 18 ; selected 12 ; test MSE 25.256 ; seconds 4.6 
+Finished all 15 airports: 2009_off0 tmean day 18 
+Fitting 346 / 750 : 2009_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 346 / 750 : ABQ tmean day 19 ; selected 9 ; test MSE 18.72 ; seconds 3.9 
+Fitting 347 / 750 : 2009_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 347 / 750 : ATL tmean day 19 ; selected 22 ; test MSE 28.617 ; seconds 6.2 
+Fitting 348 / 750 : 2009_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 348 / 750 : BOS tmean day 19 ; selected 6 ; test MSE 25.774 ; seconds 3.2 
+Fitting 349 / 750 : 2009_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 349 / 750 : DEN tmean day 19 ; selected 5 ; test MSE 55.36 ; seconds 3 
+Fitting 350 / 750 : 2009_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 350 / 750 : DFW tmean day 19 ; selected 11 ; test MSE 26.92 ; seconds 4 
+Fitting 351 / 750 : 2009_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 351 / 750 : DLH tmean day 19 ; selected 9 ; test MSE 77.955 ; seconds 3.9 
+Fitting 352 / 750 : 2009_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 352 / 750 : DTW tmean day 19 ; selected 10 ; test MSE 27.388 ; seconds 3.9 
+Fitting 353 / 750 : 2009_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 353 / 750 : EYW tmean day 19 ; selected 14 ; test MSE 9.993 ; seconds 4.6 
+Fitting 354 / 750 : 2009_off0 IAD tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 354 / 750 : IAD tmean day 19 ; selected 9 ; test MSE 34.135 ; seconds 3.8 
+Fitting 355 / 750 : 2009_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 355 / 750 : LAN tmean day 19 ; selected 11 ; test MSE 34.476 ; seconds 4.2 
+Fitting 356 / 750 : 2009_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 356 / 750 : LAX tmean day 19 ; selected 12 ; test MSE 39.095 ; seconds 4.1 
+Fitting 357 / 750 : 2009_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 357 / 750 : SEA tmean day 19 ; selected 9 ; test MSE 27.336 ; seconds 3.8 
+Fitting 358 / 750 : 2009_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 358 / 750 : SFO tmean day 19 ; selected 9 ; test MSE 20.268 ; seconds 3.9 
+Fitting 359 / 750 : 2009_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 359 / 750 : SLC tmean day 19 ; selected 5 ; test MSE 38.176 ; seconds 3.1 
+Fitting 360 / 750 : 2009_off0 TVC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 360 / 750 : TVC tmean day 19 ; selected 10 ; test MSE 47.009 ; seconds 3.8 
+Finished all 15 airports: 2009_off0 tmean day 19 
+Fitting 361 / 750 : 2009_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 361 / 750 : ABQ tmean day 20 ; selected 6 ; test MSE 24.676 ; seconds 3.1 
+Fitting 362 / 750 : 2009_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 362 / 750 : ATL tmean day 20 ; selected 8 ; test MSE 63.824 ; seconds 3.3 
+Fitting 363 / 750 : 2009_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 363 / 750 : BOS tmean day 20 ; selected 7 ; test MSE 53.429 ; seconds 3.4 
+Fitting 364 / 750 : 2009_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 364 / 750 : DEN tmean day 20 ; selected 6 ; test MSE 72.329 ; seconds 3 
+Fitting 365 / 750 : 2009_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 365 / 750 : DFW tmean day 20 ; selected 8 ; test MSE 27.624 ; seconds 3.6 
+Fitting 366 / 750 : 2009_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 366 / 750 : DLH tmean day 20 ; selected 9 ; test MSE 44.16 ; seconds 3.9 
+Fitting 367 / 750 : 2009_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 367 / 750 : DTW tmean day 20 ; selected 10 ; test MSE 35.194 ; seconds 3.9 
+Fitting 368 / 750 : 2009_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 368 / 750 : EYW tmean day 20 ; selected 11 ; test MSE 9.179 ; seconds 4.2 
+Fitting 369 / 750 : 2009_off0 IAD tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 369 / 750 : IAD tmean day 20 ; selected 10 ; test MSE 39.107 ; seconds 3.8 
+Fitting 370 / 750 : 2009_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 370 / 750 : LAN tmean day 20 ; selected 11 ; test MSE 63.447 ; seconds 4 
+Fitting 371 / 750 : 2009_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 371 / 750 : LAX tmean day 20 ; selected 4 ; test MSE 48.01 ; seconds 2.8 
+Fitting 372 / 750 : 2009_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 372 / 750 : SEA tmean day 20 ; selected 11 ; test MSE 27.898 ; seconds 4 
+Fitting 373 / 750 : 2009_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 373 / 750 : SFO tmean day 20 ; selected 11 ; test MSE 42.548 ; seconds 3.8 
+Fitting 374 / 750 : 2009_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 374 / 750 : SLC tmean day 20 ; selected 6 ; test MSE 42.079 ; seconds 3.1 
+Fitting 375 / 750 : 2009_off0 TVC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 375 / 750 : TVC tmean day 20 ; selected 10 ; test MSE 63.53 ; seconds 3.6 
+Finished all 15 airports: 2009_off0 tmean day 20 
+Fitting 376 / 750 : 2010_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 376 / 750 : ABQ tmean day 16 ; selected 22 ; test MSE 5.718 ; seconds 6.2 
+Fitting 377 / 750 : 2010_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 377 / 750 : ATL tmean day 16 ; selected 22 ; test MSE 10.137 ; seconds 6.3 
+Fitting 378 / 750 : 2010_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 378 / 750 : BOS tmean day 16 ; selected 16 ; test MSE 31.726 ; seconds 5 
+Fitting 379 / 750 : 2010_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 379 / 750 : DEN tmean day 16 ; selected 29 ; test MSE 15.175 ; seconds 7.3 
+Fitting 380 / 750 : 2010_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 380 / 750 : DFW tmean day 16 ; selected 21 ; test MSE 12.864 ; seconds 5.9 
+Fitting 381 / 750 : 2010_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 381 / 750 : DLH tmean day 16 ; selected 19 ; test MSE 22.126 ; seconds 5.5 
+Fitting 382 / 750 : 2010_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 382 / 750 : DTW tmean day 16 ; selected 21 ; test MSE 16.165 ; seconds 5.8 
+Fitting 383 / 750 : 2010_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 383 / 750 : EYW tmean day 16 ; selected 22 ; test MSE 4.476 ; seconds 6.1 
+Fitting 384 / 750 : 2010_off0 IAD tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 384 / 750 : IAD tmean day 16 ; selected 20 ; test MSE 20.752 ; seconds 6 
+Fitting 385 / 750 : 2010_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 385 / 750 : LAN tmean day 16 ; selected 18 ; test MSE 8.538 ; seconds 5.6 
+Fitting 386 / 750 : 2010_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 386 / 750 : LAX tmean day 16 ; selected 21 ; test MSE 6.682 ; seconds 5.9 
+Fitting 387 / 750 : 2010_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 387 / 750 : SEA tmean day 16 ; selected 6 ; test MSE 12.395 ; seconds 3.3 
+Fitting 388 / 750 : 2010_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 388 / 750 : SFO tmean day 16 ; selected 7 ; test MSE 10.078 ; seconds 3.5 
+Fitting 389 / 750 : 2010_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 389 / 750 : SLC tmean day 16 ; selected 20 ; test MSE 14.035 ; seconds 5.8 
+Fitting 390 / 750 : 2010_off0 TVC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 390 / 750 : TVC tmean day 16 ; selected 16 ; test MSE 18.779 ; seconds 5.3 
+Finished all 15 airports: 2010_off0 tmean day 16 
+Fitting 391 / 750 : 2010_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 391 / 750 : ABQ tmean day 17 ; selected 14 ; test MSE 11.611 ; seconds 4.6 
+Fitting 392 / 750 : 2010_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 392 / 750 : ATL tmean day 17 ; selected 22 ; test MSE 10.803 ; seconds 5.9 
+Fitting 393 / 750 : 2010_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 393 / 750 : BOS tmean day 17 ; selected 14 ; test MSE 51.803 ; seconds 4.6 
+Fitting 394 / 750 : 2010_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 394 / 750 : DEN tmean day 17 ; selected 18 ; test MSE 38.232 ; seconds 5.1 
+Fitting 395 / 750 : 2010_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 395 / 750 : DFW tmean day 17 ; selected 17 ; test MSE 16.333 ; seconds 5.1 
+Fitting 396 / 750 : 2010_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 396 / 750 : DLH tmean day 17 ; selected 11 ; test MSE 31.092 ; seconds 3.8 
+Fitting 397 / 750 : 2010_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 397 / 750 : DTW tmean day 17 ; selected 21 ; test MSE 46.573 ; seconds 5.7 
+Fitting 398 / 750 : 2010_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 398 / 750 : EYW tmean day 17 ; selected 16 ; test MSE 7.809 ; seconds 4.7 
+Fitting 399 / 750 : 2010_off0 IAD tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 399 / 750 : IAD tmean day 17 ; selected 20 ; test MSE 30.422 ; seconds 5.5 
+Fitting 400 / 750 : 2010_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 400 / 750 : LAN tmean day 17 ; selected 22 ; test MSE 50.827 ; seconds 5.9 
+Fitting 401 / 750 : 2010_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 401 / 750 : LAX tmean day 17 ; selected 13 ; test MSE 16.224 ; seconds 4.4 
+Fitting 402 / 750 : 2010_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 402 / 750 : SEA tmean day 17 ; selected 8 ; test MSE 12.056 ; seconds 3.4 
+Fitting 403 / 750 : 2010_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 403 / 750 : SFO tmean day 17 ; selected 12 ; test MSE 13.588 ; seconds 4.2 
+Fitting 404 / 750 : 2010_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 404 / 750 : SLC tmean day 17 ; selected 17 ; test MSE 32.476 ; seconds 5.4 
+Fitting 405 / 750 : 2010_off0 TVC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 405 / 750 : TVC tmean day 17 ; selected 22 ; test MSE 54.054 ; seconds 7 
+Finished all 15 airports: 2010_off0 tmean day 17 
+Fitting 406 / 750 : 2010_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 406 / 750 : ABQ tmean day 18 ; selected 11 ; test MSE 18.839 ; seconds 4.3 
+Fitting 407 / 750 : 2010_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 407 / 750 : ATL tmean day 18 ; selected 19 ; test MSE 29.486 ; seconds 6.2 
+Fitting 408 / 750 : 2010_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 408 / 750 : BOS tmean day 18 ; selected 12 ; test MSE 76.1 ; seconds 4.6 
+Fitting 409 / 750 : 2010_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 409 / 750 : DEN tmean day 18 ; selected 11 ; test MSE 35.564 ; seconds 4.5 
+Fitting 410 / 750 : 2010_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 410 / 750 : DFW tmean day 18 ; selected 13 ; test MSE 30.325 ; seconds 4.6 
+Fitting 411 / 750 : 2010_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 411 / 750 : DLH tmean day 18 ; selected 11 ; test MSE 49.959 ; seconds 4.2 
+Fitting 412 / 750 : 2010_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 412 / 750 : DTW tmean day 18 ; selected 18 ; test MSE 63.134 ; seconds 5.2 
+Fitting 413 / 750 : 2010_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 413 / 750 : EYW tmean day 18 ; selected 18 ; test MSE 4.496 ; seconds 5.2 
+Fitting 414 / 750 : 2010_off0 IAD tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 414 / 750 : IAD tmean day 18 ; selected 15 ; test MSE 53.098 ; seconds 4.8 
+Fitting 415 / 750 : 2010_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 415 / 750 : LAN tmean day 18 ; selected 14 ; test MSE 45.704 ; seconds 4.9 
+Fitting 416 / 750 : 2010_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 416 / 750 : LAX tmean day 18 ; selected 11 ; test MSE 8.537 ; seconds 4.5 
+Fitting 417 / 750 : 2010_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 417 / 750 : SEA tmean day 18 ; selected 9 ; test MSE 37.064 ; seconds 3.7 
+Fitting 418 / 750 : 2010_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 418 / 750 : SFO tmean day 18 ; selected 10 ; test MSE 25.129 ; seconds 4 
+Fitting 419 / 750 : 2010_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 419 / 750 : SLC tmean day 18 ; selected 10 ; test MSE 26.262 ; seconds 3.9 
+Fitting 420 / 750 : 2010_off0 TVC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 420 / 750 : TVC tmean day 18 ; selected 12 ; test MSE 43.526 ; seconds 4.3 
+Finished all 15 airports: 2010_off0 tmean day 18 
+Fitting 421 / 750 : 2010_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 421 / 750 : ABQ tmean day 19 ; selected 10 ; test MSE 32.068 ; seconds 4.2 
+Fitting 422 / 750 : 2010_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 422 / 750 : ATL tmean day 19 ; selected 8 ; test MSE 25.086 ; seconds 3.4 
+Fitting 423 / 750 : 2010_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 423 / 750 : BOS tmean day 19 ; selected 8 ; test MSE 41.279 ; seconds 3.5 
+Fitting 424 / 750 : 2010_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 424 / 750 : DEN tmean day 19 ; selected 5 ; test MSE 45.765 ; seconds 3 
+Fitting 425 / 750 : 2010_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 425 / 750 : DFW tmean day 19 ; selected 8 ; test MSE 32.93 ; seconds 3.5 
+Fitting 426 / 750 : 2010_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 426 / 750 : DLH tmean day 19 ; selected 11 ; test MSE 28.156 ; seconds 3.9 
+Fitting 427 / 750 : 2010_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 427 / 750 : DTW tmean day 19 ; selected 14 ; test MSE 29.102 ; seconds 4.7 
+Fitting 428 / 750 : 2010_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 428 / 750 : EYW tmean day 19 ; selected 15 ; test MSE 14.413 ; seconds 4.6 
+Fitting 429 / 750 : 2010_off0 IAD tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 429 / 750 : IAD tmean day 19 ; selected 12 ; test MSE 43.206 ; seconds 4 
+Fitting 430 / 750 : 2010_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 430 / 750 : LAN tmean day 19 ; selected 12 ; test MSE 37.121 ; seconds 4.1 
+Fitting 431 / 750 : 2010_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 431 / 750 : LAX tmean day 19 ; selected 9 ; test MSE 8.29 ; seconds 3.6 
+Fitting 432 / 750 : 2010_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 432 / 750 : SEA tmean day 19 ; selected 8 ; test MSE 44.986 ; seconds 3.8 
+Fitting 433 / 750 : 2010_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 433 / 750 : SFO tmean day 19 ; selected 11 ; test MSE 23.361 ; seconds 3.9 
+Fitting 434 / 750 : 2010_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 434 / 750 : SLC tmean day 19 ; selected 8 ; test MSE 88.98 ; seconds 3.3 
+Fitting 435 / 750 : 2010_off0 TVC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 435 / 750 : TVC tmean day 19 ; selected 9 ; test MSE 30.618 ; seconds 3.7 
+Finished all 15 airports: 2010_off0 tmean day 19 
+Fitting 436 / 750 : 2010_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 436 / 750 : ABQ tmean day 20 ; selected 9 ; test MSE 47.613 ; seconds 3.6 
+Fitting 437 / 750 : 2010_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 437 / 750 : ATL tmean day 20 ; selected 6 ; test MSE 33.647 ; seconds 3.2 
+Fitting 438 / 750 : 2010_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 438 / 750 : BOS tmean day 20 ; selected 6 ; test MSE 52.739 ; seconds 3.3 
+Fitting 439 / 750 : 2010_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 439 / 750 : DEN tmean day 20 ; selected 5 ; test MSE 73.308 ; seconds 2.9 
+Fitting 440 / 750 : 2010_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 440 / 750 : DFW tmean day 20 ; selected 6 ; test MSE 56.861 ; seconds 3 
+Fitting 441 / 750 : 2010_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 441 / 750 : DLH tmean day 20 ; selected 10 ; test MSE 38.495 ; seconds 3.7 
+Fitting 442 / 750 : 2010_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 442 / 750 : DTW tmean day 20 ; selected 11 ; test MSE 14.12 ; seconds 4 
+Fitting 443 / 750 : 2010_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 443 / 750 : EYW tmean day 20 ; selected 14 ; test MSE 14.034 ; seconds 4.6 
+Fitting 444 / 750 : 2010_off0 IAD tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 444 / 750 : IAD tmean day 20 ; selected 12 ; test MSE 54.64 ; seconds 3.9 
+Fitting 445 / 750 : 2010_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 445 / 750 : LAN tmean day 20 ; selected 15 ; test MSE 22.885 ; seconds 4.7 
+Fitting 446 / 750 : 2010_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 446 / 750 : LAX tmean day 20 ; selected 7 ; test MSE 7.324 ; seconds 3.2 
+Fitting 447 / 750 : 2010_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 447 / 750 : SEA tmean day 20 ; selected 13 ; test MSE 66.164 ; seconds 4.3 
+Fitting 448 / 750 : 2010_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 448 / 750 : SFO tmean day 20 ; selected 10 ; test MSE 10.763 ; seconds 3.7 
+Fitting 449 / 750 : 2010_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 449 / 750 : SLC tmean day 20 ; selected 6 ; test MSE 44.385 ; seconds 3.4 
+Fitting 450 / 750 : 2010_off0 TVC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 450 / 750 : TVC tmean day 20 ; selected 11 ; test MSE 18.79 ; seconds 4.3 
+Finished all 15 airports: 2010_off0 tmean day 20 
+Fitting 451 / 750 : 2011_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 451 / 750 : ABQ tmean day 16 ; selected 19 ; test MSE 5.169 ; seconds 5.5 
+Fitting 452 / 750 : 2011_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 452 / 750 : ATL tmean day 16 ; selected 31 ; test MSE 3.736 ; seconds 7.6 
+Fitting 453 / 750 : 2011_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 453 / 750 : BOS tmean day 16 ; selected 22 ; test MSE 13.229 ; seconds 6.4 
+Fitting 454 / 750 : 2011_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 454 / 750 : DEN tmean day 16 ; selected 23 ; test MSE 11.675 ; seconds 6.4 
+Fitting 455 / 750 : 2011_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 455 / 750 : DFW tmean day 16 ; selected 28 ; test MSE 23.425 ; seconds 6.9 
+Fitting 456 / 750 : 2011_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 456 / 750 : DLH tmean day 16 ; selected 17 ; test MSE 9.781 ; seconds 4.9 
+Fitting 457 / 750 : 2011_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 457 / 750 : DTW tmean day 16 ; selected 22 ; test MSE 4.317 ; seconds 5.9 
+Fitting 458 / 750 : 2011_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 458 / 750 : EYW tmean day 16 ; selected 22 ; test MSE 1.094 ; seconds 6.2 
+Fitting 459 / 750 : 2011_off0 IAD tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 459 / 750 : IAD tmean day 16 ; selected 22 ; test MSE 21.497 ; seconds 5.8 
+Fitting 460 / 750 : 2011_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 460 / 750 : LAN tmean day 16 ; selected 17 ; test MSE 9.054 ; seconds 5 
+Fitting 461 / 750 : 2011_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 461 / 750 : LAX tmean day 16 ; selected 15 ; test MSE 2.939 ; seconds 4.7 
+Fitting 462 / 750 : 2011_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 462 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 8.57 ; seconds 3.7 
+Fitting 463 / 750 : 2011_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 463 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 6.984 ; seconds 3.5 
+Fitting 464 / 750 : 2011_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 464 / 750 : SLC tmean day 16 ; selected 18 ; test MSE 14.318 ; seconds 5 
+Fitting 465 / 750 : 2011_off0 TVC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 465 / 750 : TVC tmean day 16 ; selected 18 ; test MSE 12.258 ; seconds 5.2 
+Finished all 15 airports: 2011_off0 tmean day 16 
+Fitting 466 / 750 : 2011_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 466 / 750 : ABQ tmean day 17 ; selected 17 ; test MSE 20.622 ; seconds 4.9 
+Fitting 467 / 750 : 2011_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 467 / 750 : ATL tmean day 17 ; selected 18 ; test MSE 21.209 ; seconds 5.2 
+Fitting 468 / 750 : 2011_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 468 / 750 : BOS tmean day 17 ; selected 14 ; test MSE 38.481 ; seconds 4.7 
+Fitting 469 / 750 : 2011_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 469 / 750 : DEN tmean day 17 ; selected 20 ; test MSE 44.052 ; seconds 6 
+Fitting 470 / 750 : 2011_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 470 / 750 : DFW tmean day 17 ; selected 21 ; test MSE 22.562 ; seconds 6.1 
+Fitting 471 / 750 : 2011_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 471 / 750 : DLH tmean day 17 ; selected 10 ; test MSE 20.406 ; seconds 4.4 
+Fitting 472 / 750 : 2011_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 472 / 750 : DTW tmean day 17 ; selected 23 ; test MSE 17.852 ; seconds 6.4 
+Fitting 473 / 750 : 2011_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 473 / 750 : EYW tmean day 17 ; selected 26 ; test MSE 5.725 ; seconds 6.6 
+Fitting 474 / 750 : 2011_off0 IAD tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 474 / 750 : IAD tmean day 17 ; selected 20 ; test MSE 41.759 ; seconds 5.3 
+Fitting 475 / 750 : 2011_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 475 / 750 : LAN tmean day 17 ; selected 18 ; test MSE 44.744 ; seconds 5 
+Fitting 476 / 750 : 2011_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 476 / 750 : LAX tmean day 17 ; selected 12 ; test MSE 5.738 ; seconds 4 
+Fitting 477 / 750 : 2011_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 477 / 750 : SEA tmean day 17 ; selected 9 ; test MSE 9.4 ; seconds 3.7 
+Fitting 478 / 750 : 2011_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 478 / 750 : SFO tmean day 17 ; selected 11 ; test MSE 8.269 ; seconds 4 
+Fitting 479 / 750 : 2011_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 479 / 750 : SLC tmean day 17 ; selected 16 ; test MSE 56.14 ; seconds 4.9 
+Fitting 480 / 750 : 2011_off0 TVC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 480 / 750 : TVC tmean day 17 ; selected 18 ; test MSE 37.041 ; seconds 5.1 
+Finished all 15 airports: 2011_off0 tmean day 17 
+Fitting 481 / 750 : 2011_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 481 / 750 : ABQ tmean day 18 ; selected 9 ; test MSE 27.185 ; seconds 3.4 
+Fitting 482 / 750 : 2011_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 482 / 750 : ATL tmean day 18 ; selected 19 ; test MSE 31.202 ; seconds 5.4 
+Fitting 483 / 750 : 2011_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 483 / 750 : BOS tmean day 18 ; selected 10 ; test MSE 47.542 ; seconds 3.7 
+Fitting 484 / 750 : 2011_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 484 / 750 : DEN tmean day 18 ; selected 9 ; test MSE 47.336 ; seconds 3.6 
+Fitting 485 / 750 : 2011_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 485 / 750 : DFW tmean day 18 ; selected 17 ; test MSE 35.506 ; seconds 5 
+Fitting 486 / 750 : 2011_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 486 / 750 : DLH tmean day 18 ; selected 13 ; test MSE 64.122 ; seconds 4.1 
+Fitting 487 / 750 : 2011_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 487 / 750 : DTW tmean day 18 ; selected 13 ; test MSE 28.696 ; seconds 4.3 
+Fitting 488 / 750 : 2011_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 488 / 750 : EYW tmean day 18 ; selected 21 ; test MSE 6.275 ; seconds 5.6 
+Fitting 489 / 750 : 2011_off0 IAD tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 489 / 750 : IAD tmean day 18 ; selected 24 ; test MSE 69.528 ; seconds 6.4 
+Fitting 490 / 750 : 2011_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 490 / 750 : LAN tmean day 18 ; selected 12 ; test MSE 18.224 ; seconds 4 
+Fitting 491 / 750 : 2011_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 491 / 750 : LAX tmean day 18 ; selected 11 ; test MSE 14.975 ; seconds 3.8 
+Fitting 492 / 750 : 2011_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 492 / 750 : SEA tmean day 18 ; selected 10 ; test MSE 17.69 ; seconds 4 
+Fitting 493 / 750 : 2011_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 493 / 750 : SFO tmean day 18 ; selected 9 ; test MSE 19.673 ; seconds 3.5 
+Fitting 494 / 750 : 2011_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 494 / 750 : SLC tmean day 18 ; selected 10 ; test MSE 38.819 ; seconds 3.8 
+Fitting 495 / 750 : 2011_off0 TVC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 495 / 750 : TVC tmean day 18 ; selected 11 ; test MSE 25.444 ; seconds 3.9 
+Finished all 15 airports: 2011_off0 tmean day 18 
+Fitting 496 / 750 : 2011_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 496 / 750 : ABQ tmean day 19 ; selected 9 ; test MSE 60.647 ; seconds 3.6 
+Fitting 497 / 750 : 2011_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 497 / 750 : ATL tmean day 19 ; selected 12 ; test MSE 35.41 ; seconds 4 
+Fitting 498 / 750 : 2011_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 498 / 750 : BOS tmean day 19 ; selected 5 ; test MSE 22.806 ; seconds 3 
+Fitting 499 / 750 : 2011_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 499 / 750 : DEN tmean day 19 ; selected 5 ; test MSE 61.789 ; seconds 3 
+Fitting 500 / 750 : 2011_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 500 / 750 : DFW tmean day 19 ; selected 11 ; test MSE 72.223 ; seconds 4 
+Fitting 501 / 750 : 2011_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 501 / 750 : DLH tmean day 19 ; selected 10 ; test MSE 60.089 ; seconds 3.7 
+Fitting 502 / 750 : 2011_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 502 / 750 : DTW tmean day 19 ; selected 13 ; test MSE 51.217 ; seconds 4.1 
+Fitting 503 / 750 : 2011_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 503 / 750 : EYW tmean day 19 ; selected 17 ; test MSE 7.393 ; seconds 4.9 
+Fitting 504 / 750 : 2011_off0 IAD tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 504 / 750 : IAD tmean day 19 ; selected 10 ; test MSE 23.937 ; seconds 3.9 
+Fitting 505 / 750 : 2011_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 505 / 750 : LAN tmean day 19 ; selected 11 ; test MSE 53.285 ; seconds 4 
+Fitting 506 / 750 : 2011_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 506 / 750 : LAX tmean day 19 ; selected 10 ; test MSE 10.826 ; seconds 3.8 
+Fitting 507 / 750 : 2011_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 507 / 750 : SEA tmean day 19 ; selected 8 ; test MSE 14.782 ; seconds 3.5 
+Fitting 508 / 750 : 2011_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 508 / 750 : SFO tmean day 19 ; selected 10 ; test MSE 29.395 ; seconds 3.6 
+Fitting 509 / 750 : 2011_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 509 / 750 : SLC tmean day 19 ; selected 9 ; test MSE 46.794 ; seconds 3.4 
+Fitting 510 / 750 : 2011_off0 TVC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 510 / 750 : TVC tmean day 19 ; selected 8 ; test MSE 49.649 ; seconds 3.5 
+Finished all 15 airports: 2011_off0 tmean day 19 
+Fitting 511 / 750 : 2011_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 511 / 750 : ABQ tmean day 20 ; selected 9 ; test MSE 40.512 ; seconds 3.6 
+Fitting 512 / 750 : 2011_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 512 / 750 : ATL tmean day 20 ; selected 10 ; test MSE 38.506 ; seconds 3.7 
+Fitting 513 / 750 : 2011_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 513 / 750 : BOS tmean day 20 ; selected 6 ; test MSE 50.157 ; seconds 3.3 
+Fitting 514 / 750 : 2011_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 514 / 750 : DEN tmean day 20 ; selected 7 ; test MSE 52.776 ; seconds 3.6 
+Fitting 515 / 750 : 2011_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 515 / 750 : DFW tmean day 20 ; selected 13 ; test MSE 65.921 ; seconds 4.5 
+Fitting 516 / 750 : 2011_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 516 / 750 : DLH tmean day 20 ; selected 9 ; test MSE 69.535 ; seconds 3.7 
+Fitting 517 / 750 : 2011_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 517 / 750 : DTW tmean day 20 ; selected 11 ; test MSE 37.992 ; seconds 4 
+Fitting 518 / 750 : 2011_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 518 / 750 : EYW tmean day 20 ; selected 13 ; test MSE 11.048 ; seconds 4.5 
+Fitting 519 / 750 : 2011_off0 IAD tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 519 / 750 : IAD tmean day 20 ; selected 8 ; test MSE 43.036 ; seconds 3.6 
+Fitting 520 / 750 : 2011_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 520 / 750 : LAN tmean day 20 ; selected 10 ; test MSE 34.787 ; seconds 4.2 
+Fitting 521 / 750 : 2011_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 521 / 750 : LAX tmean day 20 ; selected 6 ; test MSE 23.567 ; seconds 3.5 
+Fitting 522 / 750 : 2011_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 522 / 750 : SEA tmean day 20 ; selected 8 ; test MSE 23.647 ; seconds 3.9 
+Fitting 523 / 750 : 2011_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 523 / 750 : SFO tmean day 20 ; selected 8 ; test MSE 29.727 ; seconds 3.5 
+Fitting 524 / 750 : 2011_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 524 / 750 : SLC tmean day 20 ; selected 8 ; test MSE 42.977 ; seconds 3.6 
+Fitting 525 / 750 : 2011_off0 TVC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 525 / 750 : TVC tmean day 20 ; selected 8 ; test MSE 32.702 ; seconds 3.8 
+Finished all 15 airports: 2011_off0 tmean day 20 
+Fitting 526 / 750 : 2012_off0 ABQ tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 526 / 750 : ABQ tmean day 16 ; selected 23 ; test MSE 9.081 ; seconds 6.2 
+Fitting 527 / 750 : 2012_off0 ATL tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 527 / 750 : ATL tmean day 16 ; selected 18 ; test MSE 7.172 ; seconds 5.4 
+Fitting 528 / 750 : 2012_off0 BOS tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 528 / 750 : BOS tmean day 16 ; selected 20 ; test MSE 17.344 ; seconds 5.9 
+Fitting 529 / 750 : 2012_off0 DEN tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 529 / 750 : DEN tmean day 16 ; selected 31 ; test MSE 7.385 ; seconds 7.4 
+Fitting 530 / 750 : 2012_off0 DFW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 530 / 750 : DFW tmean day 16 ; selected 28 ; test MSE 16.53 ; seconds 6.7 
+Fitting 531 / 750 : 2012_off0 DLH tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 531 / 750 : DLH tmean day 16 ; selected 15 ; test MSE 15.203 ; seconds 4.4 
+Fitting 532 / 750 : 2012_off0 DTW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 532 / 750 : DTW tmean day 16 ; selected 22 ; test MSE 13.679 ; seconds 5.7 
+Fitting 533 / 750 : 2012_off0 EYW tmean lead 1 ; rows 3256 ; candidates 41160 
+Completed 533 / 750 : EYW tmean day 16 ; selected 23 ; test MSE 2.352 ; seconds 5.7 
+Fitting 534 / 750 : 2012_off0 IAD tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 534 / 750 : IAD tmean day 16 ; selected 23 ; test MSE 16.558 ; seconds 5.9 
+Fitting 535 / 750 : 2012_off0 LAN tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 535 / 750 : LAN tmean day 16 ; selected 22 ; test MSE 20.697 ; seconds 5.5 
+Fitting 536 / 750 : 2012_off0 LAX tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 536 / 750 : LAX tmean day 16 ; selected 21 ; test MSE 8.208 ; seconds 5.5 
+Fitting 537 / 750 : 2012_off0 SEA tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 537 / 750 : SEA tmean day 16 ; selected 8 ; test MSE 11.211 ; seconds 3.2 
+Fitting 538 / 750 : 2012_off0 SFO tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 538 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 13.001 ; seconds 3.4 
+Fitting 539 / 750 : 2012_off0 SLC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 539 / 750 : SLC tmean day 16 ; selected 21 ; test MSE 5.585 ; seconds 5.7 
+Fitting 540 / 750 : 2012_off0 TVC tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 540 / 750 : TVC tmean day 16 ; selected 19 ; test MSE 28.563 ; seconds 5.1 
+Finished all 15 airports: 2012_off0 tmean day 16 
+Fitting 541 / 750 : 2012_off0 ABQ tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 541 / 750 : ABQ tmean day 17 ; selected 14 ; test MSE 12.362 ; seconds 4.3 
+Fitting 542 / 750 : 2012_off0 ATL tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 542 / 750 : ATL tmean day 17 ; selected 25 ; test MSE 6.71 ; seconds 6.3 
+Fitting 543 / 750 : 2012_off0 BOS tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 543 / 750 : BOS tmean day 17 ; selected 13 ; test MSE 52.207 ; seconds 4 
+Fitting 544 / 750 : 2012_off0 DEN tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 544 / 750 : DEN tmean day 17 ; selected 19 ; test MSE 58.023 ; seconds 5.4 
+Fitting 545 / 750 : 2012_off0 DFW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 545 / 750 : DFW tmean day 17 ; selected 21 ; test MSE 20.412 ; seconds 5.4 
+Fitting 546 / 750 : 2012_off0 DLH tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 546 / 750 : DLH tmean day 17 ; selected 11 ; test MSE 63.814 ; seconds 3.7 
+Fitting 547 / 750 : 2012_off0 DTW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 547 / 750 : DTW tmean day 17 ; selected 20 ; test MSE 28.661 ; seconds 5.5 
+Fitting 548 / 750 : 2012_off0 EYW tmean lead 2 ; rows 3254 ; candidates 41160 
+Completed 548 / 750 : EYW tmean day 17 ; selected 22 ; test MSE 7.662 ; seconds 5.8 
+Fitting 549 / 750 : 2012_off0 IAD tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 549 / 750 : IAD tmean day 17 ; selected 23 ; test MSE 49.782 ; seconds 6 
+Fitting 550 / 750 : 2012_off0 LAN tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 550 / 750 : LAN tmean day 17 ; selected 18 ; test MSE 48.191 ; seconds 4.9 
+Fitting 551 / 750 : 2012_off0 LAX tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 551 / 750 : LAX tmean day 17 ; selected 10 ; test MSE 20.564 ; seconds 3.7 
+Fitting 552 / 750 : 2012_off0 SEA tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 552 / 750 : SEA tmean day 17 ; selected 11 ; test MSE 20.439 ; seconds 3.9 
+Fitting 553 / 750 : 2012_off0 SFO tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 553 / 750 : SFO tmean day 17 ; selected 12 ; test MSE 16.205 ; seconds 4 
+Fitting 554 / 750 : 2012_off0 SLC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 554 / 750 : SLC tmean day 17 ; selected 13 ; test MSE 34.448 ; seconds 4.2 
+Fitting 555 / 750 : 2012_off0 TVC tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 555 / 750 : TVC tmean day 17 ; selected 21 ; test MSE 62.697 ; seconds 6.5 
+Finished all 15 airports: 2012_off0 tmean day 17 
+Fitting 556 / 750 : 2012_off0 ABQ tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 556 / 750 : ABQ tmean day 18 ; selected 15 ; test MSE 12.814 ; seconds 4.3 
+Fitting 557 / 750 : 2012_off0 ATL tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 557 / 750 : ATL tmean day 18 ; selected 21 ; test MSE 17.742 ; seconds 5.6 
+Fitting 558 / 750 : 2012_off0 BOS tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 558 / 750 : BOS tmean day 18 ; selected 11 ; test MSE 31.529 ; seconds 3.8 
+Fitting 559 / 750 : 2012_off0 DEN tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 559 / 750 : DEN tmean day 18 ; selected 13 ; test MSE 44.295 ; seconds 4.2 
+Fitting 560 / 750 : 2012_off0 DFW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 560 / 750 : DFW tmean day 18 ; selected 12 ; test MSE 30.378 ; seconds 4.2 
+Fitting 561 / 750 : 2012_off0 DLH tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 561 / 750 : DLH tmean day 18 ; selected 10 ; test MSE 103.485 ; seconds 3.6 
+Fitting 562 / 750 : 2012_off0 DTW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 562 / 750 : DTW tmean day 18 ; selected 17 ; test MSE 23.221 ; seconds 5 
+Fitting 563 / 750 : 2012_off0 EYW tmean lead 3 ; rows 3252 ; candidates 41160 
+Completed 563 / 750 : EYW tmean day 18 ; selected 19 ; test MSE 3.826 ; seconds 5.1 
+Fitting 564 / 750 : 2012_off0 IAD tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 564 / 750 : IAD tmean day 18 ; selected 21 ; test MSE 17.418 ; seconds 5.7 
+Fitting 565 / 750 : 2012_off0 LAN tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 565 / 750 : LAN tmean day 18 ; selected 16 ; test MSE 33.947 ; seconds 4.7 
+Fitting 566 / 750 : 2012_off0 LAX tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 566 / 750 : LAX tmean day 18 ; selected 14 ; test MSE 17.48 ; seconds 4.5 
+Fitting 567 / 750 : 2012_off0 SEA tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 567 / 750 : SEA tmean day 18 ; selected 9 ; test MSE 26.556 ; seconds 3.5 
+Fitting 568 / 750 : 2012_off0 SFO tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 568 / 750 : SFO tmean day 18 ; selected 9 ; test MSE 18.265 ; seconds 3.7 
+Fitting 569 / 750 : 2012_off0 SLC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 569 / 750 : SLC tmean day 18 ; selected 9 ; test MSE 40.141 ; seconds 3.4 
+Fitting 570 / 750 : 2012_off0 TVC tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 570 / 750 : TVC tmean day 18 ; selected 10 ; test MSE 75.681 ; seconds 3.7 
+Finished all 15 airports: 2012_off0 tmean day 18 
+Fitting 571 / 750 : 2012_off0 ABQ tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 571 / 750 : ABQ tmean day 19 ; selected 9 ; test MSE 48.393 ; seconds 3.4 
+Fitting 572 / 750 : 2012_off0 ATL tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 572 / 750 : ATL tmean day 19 ; selected 10 ; test MSE 22.543 ; seconds 3.7 
+Fitting 573 / 750 : 2012_off0 BOS tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 573 / 750 : BOS tmean day 19 ; selected 10 ; test MSE 44.14 ; seconds 3.7 
+Fitting 574 / 750 : 2012_off0 DEN tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 574 / 750 : DEN tmean day 19 ; selected 9 ; test MSE 69.118 ; seconds 3.5 
+Fitting 575 / 750 : 2012_off0 DFW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 575 / 750 : DFW tmean day 19 ; selected 12 ; test MSE 36.564 ; seconds 4 
+Fitting 576 / 750 : 2012_off0 DLH tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 576 / 750 : DLH tmean day 19 ; selected 9 ; test MSE 127.921 ; seconds 3.6 
+Fitting 577 / 750 : 2012_off0 DTW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 577 / 750 : DTW tmean day 19 ; selected 14 ; test MSE 73.178 ; seconds 4.4 
+Fitting 578 / 750 : 2012_off0 EYW tmean lead 4 ; rows 3250 ; candidates 41160 
+Completed 578 / 750 : EYW tmean day 19 ; selected 14 ; test MSE 10.657 ; seconds 4.3 
+Fitting 579 / 750 : 2012_off0 IAD tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 579 / 750 : IAD tmean day 19 ; selected 8 ; test MSE 50.538 ; seconds 3.5 
+Fitting 580 / 750 : 2012_off0 LAN tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 580 / 750 : LAN tmean day 19 ; selected 10 ; test MSE 100.321 ; seconds 3.7 
+Fitting 581 / 750 : 2012_off0 LAX tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 581 / 750 : LAX tmean day 19 ; selected 11 ; test MSE 17.678 ; seconds 3.8 
+Fitting 582 / 750 : 2012_off0 SEA tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 582 / 750 : SEA tmean day 19 ; selected 7 ; test MSE 21.949 ; seconds 3.2 
+Fitting 583 / 750 : 2012_off0 SFO tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 583 / 750 : SFO tmean day 19 ; selected 11 ; test MSE 19.769 ; seconds 3.9 
+Fitting 584 / 750 : 2012_off0 SLC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 584 / 750 : SLC tmean day 19 ; selected 9 ; test MSE 64.78 ; seconds 3.4 
+Fitting 585 / 750 : 2012_off0 TVC tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 585 / 750 : TVC tmean day 19 ; selected 11 ; test MSE 111.67 ; seconds 3.7 
+Finished all 15 airports: 2012_off0 tmean day 19 
+Fitting 586 / 750 : 2012_off0 ABQ tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 586 / 750 : ABQ tmean day 20 ; selected 9 ; test MSE 38.577 ; seconds 3.4 
+Fitting 587 / 750 : 2012_off0 ATL tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 587 / 750 : ATL tmean day 20 ; selected 7 ; test MSE 30.095 ; seconds 3.3 
+Fitting 588 / 750 : 2012_off0 BOS tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 588 / 750 : BOS tmean day 20 ; selected 8 ; test MSE 59.603 ; seconds 3.4 
+Fitting 589 / 750 : 2012_off0 DEN tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 589 / 750 : DEN tmean day 20 ; selected 7 ; test MSE 53.329 ; seconds 3.5 
+Fitting 590 / 750 : 2012_off0 DFW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 590 / 750 : DFW tmean day 20 ; selected 11 ; test MSE 35.03 ; seconds 3.8 
+Fitting 591 / 750 : 2012_off0 DLH tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 591 / 750 : DLH tmean day 20 ; selected 10 ; test MSE 62.232 ; seconds 3.8 
+Fitting 592 / 750 : 2012_off0 DTW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 592 / 750 : DTW tmean day 20 ; selected 9 ; test MSE 121.717 ; seconds 3.6 
+Fitting 593 / 750 : 2012_off0 EYW tmean lead 5 ; rows 3248 ; candidates 41160 
+Completed 593 / 750 : EYW tmean day 20 ; selected 12 ; test MSE 12.691 ; seconds 4.2 
+Fitting 594 / 750 : 2012_off0 IAD tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 594 / 750 : IAD tmean day 20 ; selected 7 ; test MSE 32.401 ; seconds 3.2 
+Fitting 595 / 750 : 2012_off0 LAN tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 595 / 750 : LAN tmean day 20 ; selected 11 ; test MSE 126.217 ; seconds 3.9 
+Fitting 596 / 750 : 2012_off0 LAX tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 596 / 750 : LAX tmean day 20 ; selected 7 ; test MSE 8.402 ; seconds 3.8 
+Fitting 597 / 750 : 2012_off0 SEA tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 597 / 750 : SEA tmean day 20 ; selected 9 ; test MSE 9.916 ; seconds 4 
+Fitting 598 / 750 : 2012_off0 SFO tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 598 / 750 : SFO tmean day 20 ; selected 12 ; test MSE 23.414 ; seconds 4.2 
+Fitting 599 / 750 : 2012_off0 SLC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 599 / 750 : SLC tmean day 20 ; selected 6 ; test MSE 74.477 ; seconds 3.3 
+Fitting 600 / 750 : 2012_off0 TVC tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 600 / 750 : TVC tmean day 20 ; selected 6 ; test MSE 190.076 ; seconds 3.5 
+Finished all 15 airports: 2012_off0 tmean day 20 
+Fitting 601 / 750 : 2013_off0 ABQ tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 601 / 750 : ABQ tmean day 16 ; selected 21 ; test MSE 10.774 ; seconds 6.6 
+Fitting 602 / 750 : 2013_off0 ATL tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 602 / 750 : ATL tmean day 16 ; selected 26 ; test MSE 20.611 ; seconds 7.2 
+Fitting 603 / 750 : 2013_off0 BOS tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 603 / 750 : BOS tmean day 16 ; selected 19 ; test MSE 4.627 ; seconds 6.3 
+Fitting 604 / 750 : 2013_off0 DEN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 604 / 750 : DEN tmean day 16 ; selected 32 ; test MSE 36.177 ; seconds 8.2 
+Fitting 605 / 750 : 2013_off0 DFW tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 605 / 750 : DFW tmean day 16 ; selected 34 ; test MSE 17.978 ; seconds 7.8 
+Fitting 606 / 750 : 2013_off0 DLH tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 606 / 750 : DLH tmean day 16 ; selected 16 ; test MSE 22.093 ; seconds 4.9 
+Fitting 607 / 750 : 2013_off0 DTW tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 607 / 750 : DTW tmean day 16 ; selected 23 ; test MSE 7.521 ; seconds 6.1 
+Fitting 608 / 750 : 2013_off0 EYW tmean lead 1 ; rows 3257 ; candidates 41160 
+Completed 608 / 750 : EYW tmean day 16 ; selected 20 ; test MSE 4.033 ; seconds 5.9 
+Fitting 609 / 750 : 2013_off0 IAD tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 609 / 750 : IAD tmean day 16 ; selected 21 ; test MSE 4.679 ; seconds 5.9 
+Fitting 610 / 750 : 2013_off0 LAN tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 610 / 750 : LAN tmean day 16 ; selected 21 ; test MSE 7.318 ; seconds 5.7 
+Fitting 611 / 750 : 2013_off0 LAX tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 611 / 750 : LAX tmean day 16 ; selected 18 ; test MSE 9.452 ; seconds 5.2 
+Fitting 612 / 750 : 2013_off0 SEA tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 612 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 21.289 ; seconds 3.5 
+Fitting 613 / 750 : 2013_off0 SFO tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 613 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 4.65 ; seconds 3.7 
+Fitting 614 / 750 : 2013_off0 SLC tmean lead 1 ; rows 3259 ; candidates 41160 
+Completed 614 / 750 : SLC tmean day 16 ; selected 20 ; test MSE 10.051 ; seconds 5.4 
+Fitting 615 / 750 : 2013_off0 TVC tmean lead 1 ; rows 3258 ; candidates 41160 
+Completed 615 / 750 : TVC tmean day 16 ; selected 16 ; test MSE 16.463 ; seconds 5 
+Finished all 15 airports: 2013_off0 tmean day 16 
+Fitting 616 / 750 : 2013_off0 ABQ tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 616 / 750 : ABQ tmean day 17 ; selected 14 ; test MSE 17.239 ; seconds 4.5 
+Fitting 617 / 750 : 2013_off0 ATL tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 617 / 750 : ATL tmean day 17 ; selected 26 ; test MSE 32.751 ; seconds 6.3 
+Fitting 618 / 750 : 2013_off0 BOS tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 618 / 750 : BOS tmean day 17 ; selected 14 ; test MSE 25.083 ; seconds 4.4 
+Fitting 619 / 750 : 2013_off0 DEN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 619 / 750 : DEN tmean day 17 ; selected 19 ; test MSE 42.286 ; seconds 5.5 
+Fitting 620 / 750 : 2013_off0 DFW tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 620 / 750 : DFW tmean day 17 ; selected 15 ; test MSE 51.438 ; seconds 4.7 
+Fitting 621 / 750 : 2013_off0 DLH tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 621 / 750 : DLH tmean day 17 ; selected 18 ; test MSE 31.742 ; seconds 5.1 
+Fitting 622 / 750 : 2013_off0 DTW tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 622 / 750 : DTW tmean day 17 ; selected 17 ; test MSE 6.207 ; seconds 4.7 
+Fitting 623 / 750 : 2013_off0 EYW tmean lead 2 ; rows 3255 ; candidates 41160 
+Completed 623 / 750 : EYW tmean day 17 ; selected 18 ; test MSE 19.489 ; seconds 5 
+Fitting 624 / 750 : 2013_off0 IAD tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 624 / 750 : IAD tmean day 17 ; selected 23 ; test MSE 21.693 ; seconds 6 
+Fitting 625 / 750 : 2013_off0 LAN tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 625 / 750 : LAN tmean day 17 ; selected 20 ; test MSE 10.388 ; seconds 5.2 
+Fitting 626 / 750 : 2013_off0 LAX tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 626 / 750 : LAX tmean day 17 ; selected 13 ; test MSE 10.05 ; seconds 4.3 
+Fitting 627 / 750 : 2013_off0 SEA tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 627 / 750 : SEA tmean day 17 ; selected 6 ; test MSE 15.906 ; seconds 3 
+Fitting 628 / 750 : 2013_off0 SFO tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 628 / 750 : SFO tmean day 17 ; selected 14 ; test MSE 8.527 ; seconds 4.4 
+Fitting 629 / 750 : 2013_off0 SLC tmean lead 2 ; rows 3257 ; candidates 41160 
+Completed 629 / 750 : SLC tmean day 17 ; selected 16 ; test MSE 58.537 ; seconds 4.7 
+Fitting 630 / 750 : 2013_off0 TVC tmean lead 2 ; rows 3256 ; candidates 41160 
+Completed 630 / 750 : TVC tmean day 17 ; selected 17 ; test MSE 21.828 ; seconds 5 
+Finished all 15 airports: 2013_off0 tmean day 17 
+Fitting 631 / 750 : 2013_off0 ABQ tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 631 / 750 : ABQ tmean day 18 ; selected 11 ; test MSE 32.529 ; seconds 3.8 
+Fitting 632 / 750 : 2013_off0 ATL tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 632 / 750 : ATL tmean day 18 ; selected 14 ; test MSE 20.661 ; seconds 4.3 
+Fitting 633 / 750 : 2013_off0 BOS tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 633 / 750 : BOS tmean day 18 ; selected 11 ; test MSE 29.783 ; seconds 3.7 
+Fitting 634 / 750 : 2013_off0 DEN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 634 / 750 : DEN tmean day 18 ; selected 14 ; test MSE 105.156 ; seconds 4.5 
+Fitting 635 / 750 : 2013_off0 DFW tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 635 / 750 : DFW tmean day 18 ; selected 13 ; test MSE 45.889 ; seconds 4.3 
+Fitting 636 / 750 : 2013_off0 DLH tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 636 / 750 : DLH tmean day 18 ; selected 13 ; test MSE 39.105 ; seconds 4.5 
+Fitting 637 / 750 : 2013_off0 DTW tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 637 / 750 : DTW tmean day 18 ; selected 15 ; test MSE 45.84 ; seconds 5.6 
+Fitting 638 / 750 : 2013_off0 EYW tmean lead 3 ; rows 3253 ; candidates 41160 
+Completed 638 / 750 : EYW tmean day 18 ; selected 22 ; test MSE 13.373 ; seconds 6.6 
+Fitting 639 / 750 : 2013_off0 IAD tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 639 / 750 : IAD tmean day 18 ; selected 17 ; test MSE 34.907 ; seconds 5.8 
+Fitting 640 / 750 : 2013_off0 LAN tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 640 / 750 : LAN tmean day 18 ; selected 11 ; test MSE 59.445 ; seconds 5.9 
+Fitting 641 / 750 : 2013_off0 LAX tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 641 / 750 : LAX tmean day 18 ; selected 13 ; test MSE 11.93 ; seconds 5.5 
+Fitting 642 / 750 : 2013_off0 SEA tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 642 / 750 : SEA tmean day 18 ; selected 9 ; test MSE 13.961 ; seconds 3.8 
+Fitting 643 / 750 : 2013_off0 SFO tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 643 / 750 : SFO tmean day 18 ; selected 12 ; test MSE 4.879 ; seconds 4.3 
+Fitting 644 / 750 : 2013_off0 SLC tmean lead 3 ; rows 3255 ; candidates 41160 
+Completed 644 / 750 : SLC tmean day 18 ; selected 11 ; test MSE 66.643 ; seconds 4 
+Fitting 645 / 750 : 2013_off0 TVC tmean lead 3 ; rows 3254 ; candidates 41160 
+Completed 645 / 750 : TVC tmean day 18 ; selected 10 ; test MSE 41.842 ; seconds 4 
+Finished all 15 airports: 2013_off0 tmean day 18 
+Fitting 646 / 750 : 2013_off0 ABQ tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 646 / 750 : ABQ tmean day 19 ; selected 8 ; test MSE 20.404 ; seconds 3.4 
+Fitting 647 / 750 : 2013_off0 ATL tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 647 / 750 : ATL tmean day 19 ; selected 10 ; test MSE 26.938 ; seconds 4 
+Fitting 648 / 750 : 2013_off0 BOS tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 648 / 750 : BOS tmean day 19 ; selected 6 ; test MSE 55.691 ; seconds 3.2 
+Fitting 649 / 750 : 2013_off0 DEN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 649 / 750 : DEN tmean day 19 ; selected 6 ; test MSE 49.445 ; seconds 3.1 
+Fitting 650 / 750 : 2013_off0 DFW tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 650 / 750 : DFW tmean day 19 ; selected 7 ; test MSE 56.077 ; seconds 3.4 
+Fitting 651 / 750 : 2013_off0 DLH tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 651 / 750 : DLH tmean day 19 ; selected 9 ; test MSE 34.948 ; seconds 3.8 
+Fitting 652 / 750 : 2013_off0 DTW tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 652 / 750 : DTW tmean day 19 ; selected 13 ; test MSE 80.079 ; seconds 4.5 
+Fitting 653 / 750 : 2013_off0 EYW tmean lead 4 ; rows 3251 ; candidates 41160 
+Completed 653 / 750 : EYW tmean day 19 ; selected 12 ; test MSE 7.713 ; seconds 4 
+Fitting 654 / 750 : 2013_off0 IAD tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 654 / 750 : IAD tmean day 19 ; selected 7 ; test MSE 69.854 ; seconds 3.3 
+Fitting 655 / 750 : 2013_off0 LAN tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 655 / 750 : LAN tmean day 19 ; selected 9 ; test MSE 93.46 ; seconds 3.7 
+Fitting 656 / 750 : 2013_off0 LAX tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 656 / 750 : LAX tmean day 19 ; selected 8 ; test MSE 15.76 ; seconds 3.7 
+Fitting 657 / 750 : 2013_off0 SEA tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 657 / 750 : SEA tmean day 19 ; selected 7 ; test MSE 11.904 ; seconds 3.4 
+Fitting 658 / 750 : 2013_off0 SFO tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 658 / 750 : SFO tmean day 19 ; selected 13 ; test MSE 7.962 ; seconds 4.6 
+Fitting 659 / 750 : 2013_off0 SLC tmean lead 4 ; rows 3253 ; candidates 41160 
+Completed 659 / 750 : SLC tmean day 19 ; selected 9 ; test MSE 41.98 ; seconds 3.6 
+Fitting 660 / 750 : 2013_off0 TVC tmean lead 4 ; rows 3252 ; candidates 41160 
+Completed 660 / 750 : TVC tmean day 19 ; selected 6 ; test MSE 62.641 ; seconds 3.1 
+Finished all 15 airports: 2013_off0 tmean day 19 
+Fitting 661 / 750 : 2013_off0 ABQ tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 661 / 750 : ABQ tmean day 20 ; selected 6 ; test MSE 8.952 ; seconds 3.2 
+Fitting 662 / 750 : 2013_off0 ATL tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 662 / 750 : ATL tmean day 20 ; selected 11 ; test MSE 29.908 ; seconds 3.9 
+Fitting 663 / 750 : 2013_off0 BOS tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 663 / 750 : BOS tmean day 20 ; selected 3 ; test MSE 65.544 ; seconds 2.6 
+Fitting 664 / 750 : 2013_off0 DEN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 664 / 750 : DEN tmean day 20 ; selected 8 ; test MSE 55.88 ; seconds 3.7 
+Fitting 665 / 750 : 2013_off0 DFW tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 665 / 750 : DFW tmean day 20 ; selected 11 ; test MSE 29.761 ; seconds 3.9 
+Fitting 666 / 750 : 2013_off0 DLH tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 666 / 750 : DLH tmean day 20 ; selected 9 ; test MSE 91.156 ; seconds 3.6 
+Fitting 667 / 750 : 2013_off0 DTW tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 667 / 750 : DTW tmean day 20 ; selected 9 ; test MSE 74.564 ; seconds 3.8 
+Fitting 668 / 750 : 2013_off0 EYW tmean lead 5 ; rows 3249 ; candidates 41160 
+Completed 668 / 750 : EYW tmean day 20 ; selected 13 ; test MSE 10.838 ; seconds 4.6 
+Fitting 669 / 750 : 2013_off0 IAD tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 669 / 750 : IAD tmean day 20 ; selected 6 ; test MSE 68.305 ; seconds 3.2 
+Fitting 670 / 750 : 2013_off0 LAN tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 670 / 750 : LAN tmean day 20 ; selected 9 ; test MSE 67.337 ; seconds 3.7 
+Fitting 671 / 750 : 2013_off0 LAX tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 671 / 750 : LAX tmean day 20 ; selected 6 ; test MSE 17.654 ; seconds 3.1 
+Fitting 672 / 750 : 2013_off0 SEA tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 672 / 750 : SEA tmean day 20 ; selected 9 ; test MSE 14.827 ; seconds 3.8 
+Fitting 673 / 750 : 2013_off0 SFO tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 673 / 750 : SFO tmean day 20 ; selected 7 ; test MSE 10.796 ; seconds 3.3 
+Fitting 674 / 750 : 2013_off0 SLC tmean lead 5 ; rows 3251 ; candidates 41160 
+Completed 674 / 750 : SLC tmean day 20 ; selected 7 ; test MSE 48.613 ; seconds 3.4 
+Fitting 675 / 750 : 2013_off0 TVC tmean lead 5 ; rows 3250 ; candidates 41160 
+Completed 675 / 750 : TVC tmean day 20 ; selected 6 ; test MSE 49.214 ; seconds 3 
+Finished all 15 airports: 2013_off0 tmean day 20 
+Fitting 676 / 750 : 2014_off0 ABQ tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 676 / 750 : ABQ tmean day 16 ; selected 21 ; test MSE 6.137 ; seconds 5.9 
+Fitting 677 / 750 : 2014_off0 ATL tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 677 / 750 : ATL tmean day 16 ; selected 26 ; test MSE 11.533 ; seconds 13.6 
+Fitting 678 / 750 : 2014_off0 BOS tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 678 / 750 : BOS tmean day 16 ; selected 15 ; test MSE 13.827 ; seconds 10.3 
+Fitting 679 / 750 : 2014_off0 DEN tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 679 / 750 : DEN tmean day 16 ; selected 33 ; test MSE 31.068 ; seconds 15 
+Fitting 680 / 750 : 2014_off0 DFW tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 680 / 750 : DFW tmean day 16 ; selected 24 ; test MSE 23.364 ; seconds 11.1 
+Fitting 681 / 750 : 2014_off0 DLH tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 681 / 750 : DLH tmean day 16 ; selected 13 ; test MSE 54.516 ; seconds 6.8 
+Fitting 682 / 750 : 2014_off0 DTW tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 682 / 750 : DTW tmean day 16 ; selected 23 ; test MSE 8.445 ; seconds 8.8 
+Fitting 683 / 750 : 2014_off0 EYW tmean lead 1 ; rows 3271 ; candidates 41160 
+Completed 683 / 750 : EYW tmean day 16 ; selected 23 ; test MSE 1.513 ; seconds 8.3 
+Fitting 684 / 750 : 2014_off0 IAD tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 684 / 750 : IAD tmean day 16 ; selected 21 ; test MSE 18.491 ; seconds 7.7 
+Fitting 685 / 750 : 2014_off0 LAN tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 685 / 750 : LAN tmean day 16 ; selected 16 ; test MSE 9.866 ; seconds 7.2 
+Fitting 686 / 750 : 2014_off0 LAX tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 686 / 750 : LAX tmean day 16 ; selected 15 ; test MSE 7.194 ; seconds 6.6 
+Fitting 687 / 750 : 2014_off0 SEA tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 687 / 750 : SEA tmean day 16 ; selected 9 ; test MSE 9.037 ; seconds 5.8 
+Fitting 688 / 750 : 2014_off0 SFO tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 688 / 750 : SFO tmean day 16 ; selected 8 ; test MSE 6.063 ; seconds 5.8 
+Fitting 689 / 750 : 2014_off0 SLC tmean lead 1 ; rows 3273 ; candidates 41160 
+Completed 689 / 750 : SLC tmean day 16 ; selected 22 ; test MSE 7.29 ; seconds 10.3 
+Fitting 690 / 750 : 2014_off0 TVC tmean lead 1 ; rows 3272 ; candidates 41160 
+Completed 690 / 750 : TVC tmean day 16 ; selected 25 ; test MSE 16.654 ; seconds 10.5 
+Finished all 15 airports: 2014_off0 tmean day 16 
+Fitting 691 / 750 : 2014_off0 ABQ tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 691 / 750 : ABQ tmean day 17 ; selected 15 ; test MSE 14.918 ; seconds 7.1 
+Fitting 692 / 750 : 2014_off0 ATL tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 692 / 750 : ATL tmean day 17 ; selected 20 ; test MSE 13.775 ; seconds 7.6 
+Fitting 693 / 750 : 2014_off0 BOS tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 693 / 750 : BOS tmean day 17 ; selected 15 ; test MSE 31.128 ; seconds 6.9 
+Fitting 694 / 750 : 2014_off0 DEN tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 694 / 750 : DEN tmean day 17 ; selected 15 ; test MSE 25.112 ; seconds 7.5 
+Fitting 695 / 750 : 2014_off0 DFW tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 695 / 750 : DFW tmean day 17 ; selected 18 ; test MSE 31.308 ; seconds 8.1 
+Fitting 696 / 750 : 2014_off0 DLH tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 696 / 750 : DLH tmean day 17 ; selected 12 ; test MSE 23.586 ; seconds 6.4 
+Fitting 697 / 750 : 2014_off0 DTW tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 697 / 750 : DTW tmean day 17 ; selected 20 ; test MSE 48.824 ; seconds 8.2 
+Fitting 698 / 750 : 2014_off0 EYW tmean lead 2 ; rows 3270 ; candidates 41160 
+Completed 698 / 750 : EYW tmean day 17 ; selected 23 ; test MSE 11.144 ; seconds 9.1 
+Fitting 699 / 750 : 2014_off0 IAD tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 699 / 750 : IAD tmean day 17 ; selected 19 ; test MSE 28.321 ; seconds 7.5 
+Fitting 700 / 750 : 2014_off0 LAN tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 700 / 750 : LAN tmean day 17 ; selected 21 ; test MSE 38.987 ; seconds 7.8 
+Fitting 701 / 750 : 2014_off0 LAX tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 701 / 750 : LAX tmean day 17 ; selected 12 ; test MSE 10.246 ; seconds 6.2 
+Fitting 702 / 750 : 2014_off0 SEA tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 702 / 750 : SEA tmean day 17 ; selected 6 ; test MSE 12.829 ; seconds 5.2 
+Fitting 703 / 750 : 2014_off0 SFO tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 703 / 750 : SFO tmean day 17 ; selected 14 ; test MSE 8.722 ; seconds 7.7 
+Fitting 704 / 750 : 2014_off0 SLC tmean lead 2 ; rows 3272 ; candidates 41160 
+Completed 704 / 750 : SLC tmean day 17 ; selected 14 ; test MSE 43.259 ; seconds 6.7 
+Fitting 705 / 750 : 2014_off0 TVC tmean lead 2 ; rows 3271 ; candidates 41160 
+Completed 705 / 750 : TVC tmean day 17 ; selected 19 ; test MSE 48.675 ; seconds 7.9 
+Finished all 15 airports: 2014_off0 tmean day 17 
+Fitting 706 / 750 : 2014_off0 ABQ tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 706 / 750 : ABQ tmean day 18 ; selected 13 ; test MSE 22.988 ; seconds 6.2 
+Fitting 707 / 750 : 2014_off0 ATL tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 707 / 750 : ATL tmean day 18 ; selected 19 ; test MSE 48.599 ; seconds 7.7 
+Fitting 708 / 750 : 2014_off0 BOS tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 708 / 750 : BOS tmean day 18 ; selected 12 ; test MSE 25.032 ; seconds 6.1 
+Fitting 709 / 750 : 2014_off0 DEN tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 709 / 750 : DEN tmean day 18 ; selected 11 ; test MSE 53.471 ; seconds 5.6 
+Fitting 710 / 750 : 2014_off0 DFW tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 710 / 750 : DFW tmean day 18 ; selected 12 ; test MSE 43.828 ; seconds 6.3 
+Fitting 711 / 750 : 2014_off0 DLH tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 711 / 750 : DLH tmean day 18 ; selected 9 ; test MSE 36.461 ; seconds 6.5 
+Fitting 712 / 750 : 2014_off0 DTW tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 712 / 750 : DTW tmean day 18 ; selected 15 ; test MSE 58.146 ; seconds 7 
+Fitting 713 / 750 : 2014_off0 EYW tmean lead 3 ; rows 3269 ; candidates 41160 
+Completed 713 / 750 : EYW tmean day 18 ; selected 24 ; test MSE 7.748 ; seconds 8.2 
+Fitting 714 / 750 : 2014_off0 IAD tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 714 / 750 : IAD tmean day 18 ; selected 19 ; test MSE 34.317 ; seconds 7.3 
+Fitting 715 / 750 : 2014_off0 LAN tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 715 / 750 : LAN tmean day 18 ; selected 14 ; test MSE 40.959 ; seconds 6.9 
+Fitting 716 / 750 : 2014_off0 LAX tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 716 / 750 : LAX tmean day 18 ; selected 11 ; test MSE 9.468 ; seconds 5.9 
+Fitting 717 / 750 : 2014_off0 SEA tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 717 / 750 : SEA tmean day 18 ; selected 8 ; test MSE 20.091 ; seconds 5.4 
+Fitting 718 / 750 : 2014_off0 SFO tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 718 / 750 : SFO tmean day 18 ; selected 8 ; test MSE 18.398 ; seconds 5.3 
+Fitting 719 / 750 : 2014_off0 SLC tmean lead 3 ; rows 3271 ; candidates 41160 
+Completed 719 / 750 : SLC tmean day 18 ; selected 8 ; test MSE 47.228 ; seconds 5.4 
+Fitting 720 / 750 : 2014_off0 TVC tmean lead 3 ; rows 3270 ; candidates 41160 
+Completed 720 / 750 : TVC tmean day 18 ; selected 12 ; test MSE 41.439 ; seconds 6.1 
+Finished all 15 airports: 2014_off0 tmean day 18 
+Fitting 721 / 750 : 2014_off0 ABQ tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 721 / 750 : ABQ tmean day 19 ; selected 8 ; test MSE 13.171 ; seconds 5.2 
+Fitting 722 / 750 : 2014_off0 ATL tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 722 / 750 : ATL tmean day 19 ; selected 15 ; test MSE 43.07 ; seconds 6.6 
+Fitting 723 / 750 : 2014_off0 BOS tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 723 / 750 : BOS tmean day 19 ; selected 7 ; test MSE 42.638 ; seconds 5.7 
+Fitting 724 / 750 : 2014_off0 DEN tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 724 / 750 : DEN tmean day 19 ; selected 9 ; test MSE 61.846 ; seconds 6.2 
+Fitting 725 / 750 : 2014_off0 DFW tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 725 / 750 : DFW tmean day 19 ; selected 8 ; test MSE 27.285 ; seconds 5.6 
+Fitting 726 / 750 : 2014_off0 DLH tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 726 / 750 : DLH tmean day 19 ; selected 8 ; test MSE 40.261 ; seconds 6.1 
+Fitting 727 / 750 : 2014_off0 DTW tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 727 / 750 : DTW tmean day 19 ; selected 7 ; test MSE 45.106 ; seconds 5.8 
+Fitting 728 / 750 : 2014_off0 EYW tmean lead 4 ; rows 3268 ; candidates 41160 
+Completed 728 / 750 : EYW tmean day 19 ; selected 16 ; test MSE 11.593 ; seconds 7.6 
+Fitting 729 / 750 : 2014_off0 IAD tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 729 / 750 : IAD tmean day 19 ; selected 13 ; test MSE 44.411 ; seconds 6.7 
+Fitting 730 / 750 : 2014_off0 LAN tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 730 / 750 : LAN tmean day 19 ; selected 10 ; test MSE 43.176 ; seconds 6.1 
+Fitting 731 / 750 : 2014_off0 LAX tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 731 / 750 : LAX tmean day 19 ; selected 6 ; test MSE 6.258 ; seconds 4.9 
+Fitting 732 / 750 : 2014_off0 SEA tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 732 / 750 : SEA tmean day 19 ; selected 8 ; test MSE 14.668 ; seconds 5.5 
+Fitting 733 / 750 : 2014_off0 SFO tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 733 / 750 : SFO tmean day 19 ; selected 9 ; test MSE 8.771 ; seconds 5.5 
+Fitting 734 / 750 : 2014_off0 SLC tmean lead 4 ; rows 3270 ; candidates 41160 
+Completed 734 / 750 : SLC tmean day 19 ; selected 7 ; test MSE 23.494 ; seconds 5.1 
+Fitting 735 / 750 : 2014_off0 TVC tmean lead 4 ; rows 3269 ; candidates 41160 
+Completed 735 / 750 : TVC tmean day 19 ; selected 8 ; test MSE 53.979 ; seconds 5 
+Finished all 15 airports: 2014_off0 tmean day 19 
+Fitting 736 / 750 : 2014_off0 ABQ tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 736 / 750 : ABQ tmean day 20 ; selected 7 ; test MSE 14.519 ; seconds 5.4 
+Fitting 737 / 750 : 2014_off0 ATL tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 737 / 750 : ATL tmean day 20 ; selected 8 ; test MSE 39.926 ; seconds 5.5 
+Fitting 738 / 750 : 2014_off0 BOS tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 738 / 750 : BOS tmean day 20 ; selected 7 ; test MSE 27.721 ; seconds 5.2 
+Fitting 739 / 750 : 2014_off0 DEN tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 739 / 750 : DEN tmean day 20 ; selected 8 ; test MSE 28.259 ; seconds 5.4 
+Fitting 740 / 750 : 2014_off0 DFW tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 740 / 750 : DFW tmean day 20 ; selected 11 ; test MSE 27.841 ; seconds 6.2 
+Fitting 741 / 750 : 2014_off0 DLH tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 741 / 750 : DLH tmean day 20 ; selected 9 ; test MSE 71.964 ; seconds 5.6 
+Fitting 742 / 750 : 2014_off0 DTW tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 742 / 750 : DTW tmean day 20 ; selected 8 ; test MSE 23.041 ; seconds 5.6 
+Fitting 743 / 750 : 2014_off0 EYW tmean lead 5 ; rows 3267 ; candidates 41160 
+Completed 743 / 750 : EYW tmean day 20 ; selected 12 ; test MSE 10.272 ; seconds 6.1 
+Fitting 744 / 750 : 2014_off0 IAD tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 744 / 750 : IAD tmean day 20 ; selected 14 ; test MSE 26.435 ; seconds 6.8 
+Fitting 745 / 750 : 2014_off0 LAN tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 745 / 750 : LAN tmean day 20 ; selected 8 ; test MSE 39.62 ; seconds 5.2 
+Fitting 746 / 750 : 2014_off0 LAX tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 746 / 750 : LAX tmean day 20 ; selected 5 ; test MSE 9.423 ; seconds 4.9 
+Fitting 747 / 750 : 2014_off0 SEA tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 747 / 750 : SEA tmean day 20 ; selected 9 ; test MSE 13.608 ; seconds 5.3 
+Fitting 748 / 750 : 2014_off0 SFO tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 748 / 750 : SFO tmean day 20 ; selected 7 ; test MSE 18.737 ; seconds 5 
+Fitting 749 / 750 : 2014_off0 SLC tmean lead 5 ; rows 3269 ; candidates 41160 
+Completed 749 / 750 : SLC tmean day 20 ; selected 6 ; test MSE 23.475 ; seconds 5 
+Fitting 750 / 750 : 2014_off0 TVC tmean lead 5 ; rows 3268 ; candidates 41160 
+Completed 750 / 750 : TVC tmean day 20 ; selected 7 ; test MSE 52.089 ; seconds 5.3 
+Finished all 15 airports: 2014_off0 tmean day 20 
+TRAINING COMPLETE: loyo ; 750 fits across all 15 target airports.
+MSE COMPLETE: loyo ; days 16-20; elapsed minutes 61.4 
+cd "../.." && NETWORK_EBIC_GAMMA=1 Rscript --vanilla -e 'source("Notebooks/BEN/network_forward_selection.R"); source("Notebooks/BEN/compare_network_forward.R"); if (nzchar(Sys.getenv("PYTHON_ENV"))) options(network_forward.python = Sys.getenv("PYTHON_ENV")); compare_network_forward_selection(".", protocol = "loyo")'
+
+Network BIC forward selection: MSE for days 16-20
+                model horizon forecast_day    n      MSE     RMSE      MAE
+ network_forward_EBIC       1           16 1796 12.22374 3.496247 2.648306
+ network_forward_EBIC       2           17 1796 27.25180 5.220326 3.925643
+ network_forward_EBIC       3           18 1796 36.23954 6.019929 4.613987
+ network_forward_EBIC       4           19 1796 40.17725 6.338553 4.800799
+ network_forward_EBIC       5           20 1796 42.33419 6.506473 4.980279
+        R2
+ 0.9644607
+ 0.9203466
+ 0.8930186
+ 0.8767426
+ 0.8764151
+
+Paired comparisons (negative delta_MSE favours network forward selection):
+                    model horizon forecast_day targets paired_n new_available_n
+    forward_dew_no_season       1           16   tmean     1796            1796
+    forward_dew_no_season       2           17   tmean     1796            1796
+    forward_dew_no_season       3           18   tmean     1796            1796
+    forward_dew_no_season       4           19   tmean     1796            1796
+    forward_dew_no_season       5           20   tmean     1796            1796
+       forward_dew_season       1           16   tmean     1796            1796
+       forward_dew_season       2           17   tmean     1796            1796
+       forward_dew_season       3           18   tmean     1796            1796
+       forward_dew_season       4           19   tmean     1796            1796
+       forward_dew_season       5           20   tmean     1796            1796
+ forward_no_dew_no_season       1           16   tmean     1796            1796
+ forward_no_dew_no_season       2           17   tmean     1796            1796
+ forward_no_dew_no_season       3           18   tmean     1796            1796
+ forward_no_dew_no_season       4           19   tmean     1796            1796
+ forward_no_dew_no_season       5           20   tmean     1796            1796
+    forward_no_dew_season       1           16   tmean     1796            1796
+    forward_no_dew_season       2           17   tmean     1796            1796
+    forward_no_dew_season       3           18   tmean     1796            1796
+    forward_no_dew_season       4           19   tmean     1796            1796
+    forward_no_dew_season       5           20   tmean     1796            1796
+ forward_no_dew_no_season       1           16   tmean     1796            1796
+ forward_no_dew_no_season       2           17   tmean     1796            1796
+ forward_no_dew_no_season       3           18   tmean     1796            1796
+ forward_no_dew_no_season       4           19   tmean     1796            1796
+ forward_no_dew_no_season       5           20   tmean     1796            1796
+ baseline_available_n  new_MSE baseline_MSE   delta_MSE months month_delta_SE
+                 3592 12.22374     26.30986 -14.0861141    120       1.360237
+                 3592 27.25180     50.63845 -23.3866496    120       3.071139
+                 3592 36.23954     55.47734 -19.2377935    120       3.043138
+                 3592 40.17725     51.12145 -10.9441969    120       2.538626
+                 3592 42.33419     55.32562 -12.9914345    120       2.741239
+                 3592 12.22374     24.62234 -12.3985984    120       1.282774
+                 3592 27.25180     44.78112 -17.5293122    120       2.421883
+                 3592 36.23954     47.17321 -10.9336698    120       2.366310
+                 3592 40.17725     41.84545  -1.6681959    120       1.724176
+                 3592 42.33419     42.96441  -0.6302204    120       1.323715
+                 3592 12.22374     26.28092 -14.0571791    120       1.358355
+                 3592 27.25180     50.35978 -23.1079801    120       3.025787
+                 3592 36.23954     55.55066 -19.3111151    120       3.012202
+                 3592 40.17725     50.88237 -10.7051187    120       2.511186
+                 3592 42.33419     55.11917 -12.7849820    120       2.760639
+                 3592 12.22374     24.77057 -12.5468300    120       1.290700
+                 3592 27.25180     44.69788 -17.4460740    120       2.396977
+                 3592 36.23954     47.04489 -10.8053473    120       2.356010
+                 3592 40.17725     41.74599  -1.5687382    120       1.718537
+                 3592 42.33419     42.97169  -0.6375018    120       1.349656
+                 1800 12.22374     26.28092 -14.0571791    120       1.358355
+                 1800 27.25180     50.35978 -23.1079801    120       3.025787
+                 1800 36.23954     55.55066 -19.3111151    120       3.012202
+                 1800 40.17725     50.88237 -10.7051187    120       2.511186
+                 1800 42.33419     55.11917 -12.7849820    120       2.760639
+ airports_won airports_compared
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           13                15
+            8                15
+            7                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+           13                15
+            8                15
+            7                15
+           15                15
+           15                15
+           15                15
+           15                15
+           15                15
+CV tables written to ../../outputs/network_forward_selection/loyo/
