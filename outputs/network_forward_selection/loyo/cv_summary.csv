@@ -1,0 +1,2 @@
+"model","folds","pooled_MSE","mean_year_MSE","upper_quartile_year_MSE","year_MSE_SE"
+"network_forward_EBIC",10,31.6253455633831,31.6265157625974,34.7218828491687,1.35756760420889

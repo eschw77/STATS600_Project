@@ -1,0 +1,2 @@
+selected_terms,rank,train_n,candidates,RSS,BIC,elapsed_seconds,status
+7,10,3267,44100,186806.66191013515,22711.962129725503,1.4873645420011599,complete
