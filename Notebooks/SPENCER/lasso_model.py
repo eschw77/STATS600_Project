@@ -156,8 +156,18 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
     os.environ.setdefault(_v, "1")
 
 import hashlib
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+# The sibling modules (data_loader, model_interface, harness) are imported by
+# bare name, which only resolves when this file's own directory is on sys.path.
+# A direct `python lasso_model.py` normally adds it, but running under a batch
+# scheduler (or importing the module from another CWD) may not, so add it
+# explicitly and make the imports independent of the working directory.
+_THIS_DIR = str(Path(__file__).resolve().parent)
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
 
 import joblib
 import numpy as np

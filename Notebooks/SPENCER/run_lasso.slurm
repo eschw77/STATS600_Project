@@ -34,8 +34,18 @@
 
 set -euo pipefail
 
-# --- resolve to the SPENCER directory (where this script lives) -------------
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# --- resolve to the SPENCER directory ---------------------------------------
+# Under SLURM the batch script is COPIED to the node's spool dir, so
+# ${BASH_SOURCE[0]} points at /var/spool/slurmd.../ (no venv there). SLURM sets
+# $SLURM_SUBMIT_DIR to the directory `sbatch` was run from -- use that. Fall
+# back to the script's own location for a plain `bash run_lasso.slurm` run.
+if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    SCRIPT_DIR="$SLURM_SUBMIT_DIR"
+else
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+# Allow an explicit override (e.g. if sbatch is run from elsewhere than SPENCER).
+SCRIPT_DIR="${LASSO_DIR:-$SCRIPT_DIR}"
 cd "$SCRIPT_DIR"
 
 # --- metric selection (arg wins, then $LASSO_METRIC, then default) ----------
