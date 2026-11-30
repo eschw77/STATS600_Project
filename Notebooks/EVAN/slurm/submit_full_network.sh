@@ -11,6 +11,15 @@
 
 set -eo pipefail
 account="${1:?usage: submit_full_network.sh <slurm account> [array spec]}"
+if ! command -v sbatch >/dev/null 2>&1; then
+  echo "sbatch not found: run this on a Great Lakes login node (ssh <uniqname>@greatlakes.arc-ts.umich.edu)," >&2
+  echo "not on your own machine." >&2
+  exit 1
+fi
+# `module` is a shell function that a non-login bash may not have defined
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh; do [[ -f "$f" ]] && source "$f" && break; done
+fi
 cd "$(git rev-parse --show-toplevel)"
 mkdir -p logs
 module load "${R_MODULE:-R}"

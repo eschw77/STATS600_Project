@@ -9,6 +9,7 @@
 #SBATCH --output=logs/%x-%j.out
 
 set -eo pipefail
+type module >/dev/null 2>&1 || source /etc/profile.d/lmod.sh
 module load "${R_MODULE:-R}"
 cd "$SLURM_SUBMIT_DIR"
 export RENV_PROJECT="$PWD"

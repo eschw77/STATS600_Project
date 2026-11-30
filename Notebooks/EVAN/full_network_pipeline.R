@@ -213,7 +213,7 @@ write_airport <- function(ap, res) {
   write_csv(loyo, out_path("loyo", ap))
   tmp <- paste0(out_path("paths", ap), ".tmp")
   saveRDS(list(airport = ap, final = res$final, summary = res$summary), tmp)
-  file.rename(tmp, out_path("paths", ap))
+  invisible(file.rename(tmp, out_path("paths", ap)))
 }
 airport_done <- function(ap) file.exists(out_path("loyo", ap)) & file.exists(out_path("paths", ap))
 
