@@ -321,6 +321,52 @@ def _window_features_for_airport(series: pd.DataFrame) -> pd.DataFrame:
     return feats
 
 
+def window_feature_rows_by_date(series: pd.DataFrame) -> dict[pd.Timestamp, np.ndarray]:
+    """Precompute each origin date's 72-vector window features for one airport.
+
+    This is the vectorized equivalent of calling ``_window_feature_row`` on
+    ``s.reindex(pd.date_range(end=origin, periods=WINDOW_DAYS))`` for every
+    possible origin, done once per airport instead of once per (origin, airport).
+
+    ``series`` is one airport's daily rows (any order) with the 12 variable
+    columns and a ``date`` column. The frame is reindexed onto its full daily
+    CALENDAR grid (min..max date), so a window ending at calendar date ``D`` is
+    exactly the 15 consecutive calendar days ending at ``D`` -- the same 15-value
+    vector the per-origin ``reindex`` produced, with NaN on any missing calendar
+    day. ``fill_window`` and the 6 per-variable summaries are applied exactly as
+    in ``_window_feature_row``, so the resulting row is byte-identical.
+
+    Only origins with a complete (no-NaN) 72-vector are returned; an origin
+    absent from the map is one whose window was incomplete, which ``predict``
+    treats the same way ``_window_feature_row`` returning ``None`` did (seasonal
+    fallback).
+    """
+    s = series.sort_values("date")
+    dates = s["date"].to_numpy()
+    if len(dates) < WINDOW_DAYS:
+        return {}
+    full_idx = pd.date_range(start=dates[0], end=dates[-1], freq="D")
+    g = s.set_index("date").reindex(full_idx)
+    origins = full_idx[WINDOW_DAYS - 1:]
+
+    cols: dict[str, np.ndarray] = {}
+    for v in VARS:
+        W = fill_window(_embed_windows(g[v].to_numpy(dtype=float)))
+        cols[v + "_l0"] = W[:, WINDOW_DAYS - 1]
+        cols[v + "_l1"] = W[:, WINDOW_DAYS - 2]
+        cols[v + "_l2"] = W[:, WINDOW_DAYS - 3]
+        cols[v + "_avg5"] = W[:, WINDOW_DAYS - 5:].mean(axis=1)
+        cols[v + "_avg10"] = W[:, WINDOW_DAYS - 10:].mean(axis=1)
+        cols[v + "_avg15"] = W.mean(axis=1)
+    rows = np.column_stack([cols[c] for c in FEATURE_COLS])
+    complete = ~np.isnan(rows).any(axis=1)
+    origins_np = origins.to_numpy()
+    out: dict[pd.Timestamp, np.ndarray] = {}
+    for i in np.nonzero(complete)[0]:
+        out[pd.Timestamp(origins_np[i])] = rows[i]
+    return out
+
+
 def harmonics(dates: pd.DatetimeIndex) -> np.ndarray:
     """Annual sin/cos harmonics of ``dates`` (columns ordered as HARM_COLS)."""
     yday = dates.day_of_year.to_numpy(dtype=float)
@@ -1015,9 +1061,15 @@ class _LassoBase(BaseModel):
         if self._panel is None or not self._models:
             return self._fallback(tasks, preds)
 
-        # Per-airport daily series for quick window reads at predict time.
-        series = {
-            ap: g.sort_values("date").set_index("date")
+        # Precompute every origin date's 72-vector window features ONCE per
+        # airport (integer-position windows over each airport's full calendar
+        # grid), then look each task's window up by date. This replaces the old
+        # per-(origin, airport) pandas ``reindex`` + per-variable fill_window,
+        # which dominated runtime -- especially for the widened model, where each
+        # origin touches all 15 airports. The precomputed rows are byte-identical
+        # to the per-origin build (see ``window_feature_rows_by_date``).
+        feat_by_ap: dict[str, dict[pd.Timestamp, np.ndarray]] = {
+            ap: window_feature_rows_by_date(g)
             for ap, g in self._panel.groupby("airport", sort=False)
         }
 
@@ -1036,8 +1088,7 @@ class _LassoBase(BaseModel):
             group = self._models.get(ap)
             if group is None or h not in group:
                 continue
-            s = series.get(ap)
-            if s is None:
+            if ap not in feat_by_ap:
                 continue
             model = group[h]
             H_t = harmonics(pd.DatetimeIndex([targets[i]]))
@@ -1045,13 +1096,10 @@ class _LassoBase(BaseModel):
             if self.widened:
                 o = origins[i]
                 if o not in wide_cache:
-                    wide_cache[o] = self._wide_feature_row(series, o)
+                    wide_cache[o] = self._wide_feature_row(feat_by_ap, o)
                 feat = wide_cache[o]
             else:
-                win_dates = pd.date_range(
-                    end=origins[i], periods=WINDOW_DAYS, freq="D"
-                )
-                feat = self._window_feature_row(s.reindex(win_dates))
+                feat = feat_by_ap[ap].get(origins[i])
 
             if feat is None:
                 # Window unusable (incomplete for the airport, or for any of the
@@ -1063,49 +1111,25 @@ class _LassoBase(BaseModel):
         return self._fallback(tasks, preds)
 
     def _wide_feature_row(
-        self, series: dict, origin: pd.Timestamp
+        self, feat_by_ap: dict, origin: pd.Timestamp
     ) -> np.ndarray | None:
         """Build the 1080-wide predictor row for a widened task at ``origin``.
 
         Concatenates the 72 window features of each airport in ``_wide_airports``
-        order, every window ending at ``origin``. Returns ``None`` if ANY of the
-        15 airports lacks a complete window there, matching the all-15-complete
-        training restriction.
+        order, every window ending at ``origin``, from the per-airport precomputed
+        lookup. Returns ``None`` if ANY of the 15 airports lacks a complete window
+        there, matching the all-15-complete training restriction.
         """
-        win_dates = pd.date_range(end=origin, periods=WINDOW_DAYS, freq="D")
         blocks: list[np.ndarray] = []
         for ap in self._wide_airports:
-            s = series.get(ap)
-            if s is None:
+            ap_rows = feat_by_ap.get(ap)
+            if ap_rows is None:
                 return None
-            row = self._window_feature_row(s.reindex(win_dates))
+            row = ap_rows.get(origin)
             if row is None:
                 return None
             blocks.append(row)
         return np.concatenate(blocks)
-
-    @staticmethod
-    def _window_feature_row(win: pd.DataFrame) -> np.ndarray | None:
-        """Build one 72-vector of window features from a 15-row window frame.
-
-        ``win`` is reindexed to the 15 window dates (missing days are NaN). Applies
-        the same LOCF gap-fill; returns ``None`` if any feature is still missing.
-        """
-        vals = {v: fill_window(win[v].to_numpy(dtype=float)[None, :])[0] for v in VARS}
-        row = np.empty(len(FEATURE_COLS), dtype=float)
-        k = 0
-        for v in VARS:
-            w = vals[v]
-            row[k] = w[WINDOW_DAYS - 1]
-            row[k + 1] = w[WINDOW_DAYS - 2]
-            row[k + 2] = w[WINDOW_DAYS - 3]
-            row[k + 3] = np.mean(w[WINDOW_DAYS - 5:])
-            row[k + 4] = np.mean(w[WINDOW_DAYS - 10:])
-            row[k + 5] = np.mean(w)
-            k += 6
-        if np.isnan(row).any():
-            return None
-        return row
 
     def _fallback(self, tasks: pd.DataFrame, preds: np.ndarray) -> np.ndarray:
         """Replace any remaining NaN prediction with the global training mean."""
