@@ -1,0 +1,41 @@
+comparison,airports,day,mean_diff,se,pct_diff,airports_won
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",All 98 airports,16,-2.0922959532327066,0.3519054161950843,-10.647760399333176,91/98
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",All 98 airports,17,-2.839014738070772,0.9815297477655968,-7.941531152809702,93/98
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",All 98 airports,18,-1.0571478403273518,0.8942601690386711,-2.2362647562207534,71/98
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",All 98 airports,19,-0.29219977965490285,0.615694493410528,-0.5613230861101132,64/98
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",All 98 airports,20,-0.2199714852740784,0.5117005087716464,-0.3986074525957824,64/98
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",15 target airports,16,-2.0813073221957668,0.380463880342167,-11.309761100183339,14/15
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",15 target airports,17,-3.1225300677380954,0.9528509711950346,-9.39189601281575,14/15
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",15 target airports,18,-1.2338947207407422,0.8441823944260919,-2.974786432659888,13/15
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",15 target airports,19,-0.3620383257539683,0.5464375570656108,-0.8166508258960761,13/15
+"LASSO + 98-airport network, 5 per source − LASSO + network, 5 per source",15 target airports,20,-0.1371517671164021,0.4022714006420721,-0.2889410027761432,9/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",All 98 airports,16,-1.6086667675719295,0.38974165443516684,-8.351493659647161,83/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",All 98 airports,17,-1.8191750832035956,0.8633811910585835,-5.0909612694449,75/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",All 98 airports,18,0.32115462436401654,0.830291394428957,0.6763632892952437,36/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",All 98 airports,19,0.7238104371885705,0.6202874486440958,1.3702231670932863,26/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",All 98 airports,20,1.02740807058391,0.6642091354015432,1.8403829064704536,26/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",15 target airports,16,-1.5601279835978836,0.39823293791406555,-8.44444789980295,13/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",15 target airports,17,-1.609593780555556,0.8658079990309552,-4.823402653342485,9/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",15 target airports,18,0.6915704861640222,0.8177235783161124,1.6611780749842229,4/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",15 target airports,19,1.0612068357407405,0.5609023794871173,2.360712754249983,2/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 126 per source",15 target airports,20,1.2721335508068783,0.627474931861552,2.646136377325727,2/15
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",All 98 airports,16,0.0955502035469548,0.25100898466430227,0.5442034978453654,47/98
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",All 98 airports,17,1.0043104069039717,0.6565587140133813,3.0516927964050224,25/98
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",All 98 airports,18,1.5879368313953297,0.9211891281715762,3.4359190889316764,18/98
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",All 98 airports,19,1.7847411405440865,0.8870979133200079,3.4478861573639192,8/98
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",All 98 airports,20,1.8881666699165787,0.9309361449883139,3.435215160632435,13/98
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",15 target airports,16,0.5936192738756618,0.3081482520513879,3.637050973701731,5/15
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",15 target airports,17,1.6363722470370374,0.7190475068352028,5.4320243606581755,2/15
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",15 target airports,18,2.0783623674867733,0.8264469199015118,5.164334315591939,1/15
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",15 target airports,19,2.0439766389285716,0.830796491404031,4.648566160109714,0/15
+"LASSO + 98-airport network, 126 per source − LASSO + 98-airport network, 5 per source",15 target airports,20,2.017368197724867,0.8441737456057943,4.262354916011045,2/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",All 98 airports,16,-1.9967457496857517,0.4173915162994665,-10.161502386023177,83/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",All 98 airports,17,-1.8347043311668008,1.1724771433080083,-5.132189490519236,75/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",All 98 airports,18,0.5307889910679778,1.2198483206727686,1.122818085072883,46/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",All 98 airports,19,1.492541360889184,1.0419983069743088,2.8672092902697277,16/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",All 98 airports,20,1.6681951846425005,1.035266524426438,3.0229146843936725,18/98
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",15 target airports,16,-1.487688048320105,0.44767623969534576,-8.084051902699166,12/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",15 target airports,17,-1.486157820701058,1.147126391544994,-4.47004173150141,9/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",15 target airports,18,0.8444676467460309,1.196884666073739,2.035919966374622,6/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",15 target airports,19,1.6819383131746033,0.9207245831456016,3.7939527802747754,1/15
+"LASSO + 98-airport network, 126 per source − LASSO + network, 5 per source",15 target airports,20,1.880216430608465,0.8803754372024738,3.9610982221987006,2/15
