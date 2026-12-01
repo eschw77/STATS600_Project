@@ -4,6 +4,12 @@
 # scripts fit_full_network.R and collect_full_network.R, so the cluster and the notebook share one definition of the
 # model. Sourcing loads the data; building the network block and fitting happen only when the functions are called.
 #
+# Two network variants, chosen by the environment variable FULLNET_SOURCES when this file is sourced:
+#   target (default)  sources = the 15 target airports; estimators own, net5, full; out_dir outputs/lasso_full_network
+#   all               sources = all 98 airports;        estimators net5, full;      out_dir outputs/lasso_full_network_98
+# The "all" run skips `own`: it does not use the network, so its fits are those of the target run. The two runs write
+# to separate directories, so neither can overwrite the other.
+#
 # Outputs, under out_dir:
 #   loyo/<AP>.csv        held-out 15th-of-month forecasts of every fold at all n_lambda grid positions (p01..p16)
 #   paths/<AP>.rds       final (all-years) models' full coefficient paths and the per-fit summary. Cluster only
@@ -30,16 +36,21 @@ n_lambda         <- 16                           # glmnet's own path ...
 lambda_min_ratio <- 1e-3                         # ... from lambda_max down to 1e-3 lambda_max
 min_train_rows   <- 1000                         # skip a fit with fewer complete training origins than this
 net5_keep        <- c("tmean_l0", "tmean_l1", "tmean_avg5", "slp_mean_l0", "slp_mean_l1")   # the Section 5 block
-estimators       <- c(own  = "LASSO own window",
-                      net5 = "LASSO + network, 5 per source",
-                      full = "LASSO + network, 126 per source")
+network_sources  <- match.arg(Sys.getenv("FULLNET_SOURCES", "target"), c("target", "all"))
+estimator_sets   <- list(target = c(own  = "LASSO own window",
+                                    net5 = "LASSO + network, 5 per source",
+                                    full = "LASSO + network, 126 per source"),
+                         all    = c(net5 = "LASSO + 98-airport network, 5 per source",
+                                    full = "LASSO + 98-airport network, 126 per source"))
+estimators       <- estimator_sets[[network_sources]]
+out_dirs         <- c(target = "../../outputs/lasso_full_network", all = "../../outputs/lasso_full_network_98")
 n_cores          <- local({
   slurm <- suppressWarnings(as.integer(Sys.getenv("SLURM_CPUS_PER_TASK")))
   if (!is.na(slurm)) slurm
   else if (.Platform$OS.type == "windows") 1
   else max(1, min(8, parallel::detectCores() - 1))
 })
-out_dir          <- "../../outputs/lasso_full_network"
+out_dir          <- out_dirs[[network_sources]]
 csv_ext          <- ".csv"                       # ".csv.gz" writes gzip-compressed CSVs (~1/3 the size); readr reads both
 pred_digits      <- 3                            # stored forecasts are rounded to 0.001 °F
 
@@ -50,8 +61,8 @@ lambda_cols <- sprintf("p%02d", seq_len(n_lambda))                 # forecast co
 # path_predict: unchanged from LassoDepartureModel.ipynb. They read the settings above.
 source("lasso_departure_helpers.R")
 
-out_path <- function(kind, ap = NULL) {
-  dir <- file.path(out_dir, kind)
+out_path <- function(kind, ap = NULL, root = out_dir) {
+  dir <- file.path(root, kind)
   if (is.null(ap)) dir else file.path(dir, paste0(ap, if (kind == "paths") ".rds" else csv_ext))
 }
 
@@ -67,7 +78,8 @@ data_sets <- map(set_names(datasets), function(ds) {
 })
 all_airports    <- data_sets[[fit_ds]]$airports
 target_airports <- data_sets[[fit_ds]]$target_airports
-vars            <- data_sets[[fit_ds]]$vars
+source_airports <- if (network_sources == "all") all_airports else target_airports   # the network block's sources
+vars           <- data_sets[[fit_ds]]$vars
 years           <- sort(unique(year(data_sets[[fit_ds]]$daily$date)))
 fold_years      <- c(years, 0L)              # 0 = the final model, trained on all ten years
 stopifnot(identical(data_sets$means$daily[c("date", "airport", targets)], data_sets$none$daily[c("date", "airport", targets)]),
@@ -95,24 +107,31 @@ parse_terms <- function(term) {
          summary  = str_extract(feature, "(l\\d|avg\\d+)$"))
 }
 
-# The block for every fold: M[[fold]] is an origin x column matrix, values still missing after gap filling set to 0
-build_network <- function(cores = n_cores) {
+# The block for every fold: M[[fold]] is an origin x column matrix, values still missing after gap filling set to 0.
+# Sources are aligned on the union of their origins (as a full join would, NA where a source lacks an origin), in the
+# order of `sources`. With all 98 sources the block is 11 x ~3,640 x 12,348 (~4 GB), so the NAs are zeroed inside each
+# worker rather than in a second copy.
+build_network <- function(cores = n_cores, sources = source_airports) {
   tabs <- parallel::mclapply(set_names(as.character(fold_years)), function(fy) {
-    excl <- if (fy == "0") integer(0) else as.integer(fy)
-    tab  <- reduce(map(target_airports, \(s) net_features(s, excl)), full_join, by = "origin") |> arrange(origin)
-    M    <- as.matrix(select(tab, -origin))
-    list(origin = tab$origin, n_na = colSums(is.na(M)), M = M)
+    excl   <- if (fy == "0") integer(0) else as.integer(fy)
+    feats  <- map(sources, \(s) net_features(s, excl))
+    origin <- sort(unique(do.call(c, map(feats, "origin"))))
+    M      <- do.call(cbind, map(feats, \(f) as.matrix(f[names(f) != "origin"])[match(origin, f$origin), , drop = FALSE]))
+    rm(feats)
+    n_na   <- colSums(is.na(M))
+    M[is.na(M)] <- 0
+    list(origin = origin, n_na = n_na, M = M)
   }, mc.cores = cores)
   bad <- map_lgl(tabs, \(x) inherits(x, "try-error"))
   if (any(bad)) stop("network block failed: ", as.character(tabs[bad][[1]]))
   origin <- tabs[["0"]]$origin
   cols   <- colnames(tabs[["0"]]$M)
   stopifnot(all(map_lgl(tabs, \(x) identical(x$origin, origin) && identical(colnames(x$M), cols))),
-            length(cols) == 6 * length(net_vars) * length(target_airports))
+            length(cols) == 6 * length(net_vars) * length(sources))
   terms <- parse_terms(cols)
-  stopifnot(!anyNA(terms$source), setequal(terms$variable, net_vars), setequal(unique(terms$source), target_airports))
+  stopifnot(!anyNA(terms$source), setequal(terms$variable, net_vars), setequal(unique(terms$source), sources))
   n_na <- tabs[["0"]]$n_na
-  M    <- map(tabs, \(x) { m <- x$M; m[is.na(m)] <- 0; m })
+  M    <- map(tabs, "M")
   rm(tabs)
   list(M = M, origin = origin, cols = cols, terms = terms, n_na = n_na,
        net5_cols = cols[terms$feature %in% net5_keep])
@@ -221,8 +240,12 @@ airport_done <- function(ap) file.exists(out_path("loyo", ap)) & file.exists(out
 loyo_types    <- cols(airport = "c", model = "c", target = "c", h = "i", test_year = "i", origin = "D", .default = "d")
 weights_types <- cols(airport = "c", model = "c", target = "c", h = "i", i_final = "i", lambda = "d", term = "c",
                       estimate = "d", x_sd = "d")
-read_loyo    <- function(aps = all_airports) list_rbind(map(aps, \(ap) read_csv(out_path("loyo", ap), col_types = loyo_types)))
-read_weights <- function(aps = all_airports) list_rbind(map(aps, \(ap) read_csv(out_path("weights", ap), col_types = weights_types)))
+read_loyo    <- function(aps = all_airports, root = out_dir) {
+  list_rbind(map(aps, \(ap) read_csv(out_path("loyo", ap, root), col_types = loyo_types)))
+}
+read_weights <- function(aps = all_airports, root = out_dir) {
+  list_rbind(map(aps, \(ap) read_csv(out_path("weights", ap, root), col_types = weights_types)))
+}
 
 # Held-out SSE at every grid position, per estimator x target x lead x held-out year (summed over airports)
 year_sse_of <- function(loyo) {

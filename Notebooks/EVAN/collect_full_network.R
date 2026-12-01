@@ -1,11 +1,12 @@
 # Stage 2 of LassoFullNetworkModel.ipynb on the cluster, after every airport's stage-1 task has finished: choose the
 # pooled lambda from all held-out forecasts, then write
-#   outputs/lasso_full_network/lambda_choice.csv
-#   outputs/lasso_full_network/weights/<AP>.csv   non-zero final weights at the chosen grid position
-#   outputs/lasso_full_network/fit_summary.csv
+#   <out_dir>/lambda_choice.csv
+#   <out_dir>/weights/<AP>.csv   non-zero final weights at the chosen grid position
+#   <out_dir>/fit_summary.csv
+# with out_dir set by FULLNET_SOURCES as in fit_full_network.R (outputs/lasso_full_network or ..._98).
 #
 # Usage, from the repository root:
-#   RENV_PROJECT=$PWD Rscript --no-init-file Notebooks/EVAN/collect_full_network.R
+#   [FULLNET_SOURCES=all] RENV_PROJECT=$PWD Rscript --no-init-file Notebooks/EVAN/collect_full_network.R
 
 project <- normalizePath(Sys.getenv("RENV_PROJECT", getwd()))
 Sys.setenv(RENV_PROJECT = project)
@@ -13,6 +14,7 @@ source(file.path(project, "renv", "activate.R"))
 setwd(file.path(project, "Notebooks", "EVAN"))
 source("full_network_pipeline.R")
 
+cat("Network sources =", network_sources, "| collecting", normalizePath(out_dir, mustWork = FALSE), "\n")
 choice <- collect_outputs()
 cat("Chose lambda for", nrow(distinct(choice, model, target, h)), "estimator x target x lead series\n")
 
