@@ -1,0 +1,11 @@
+(quick reference for running the others' scripts)
+
+To run Ben's forward selection scripts:
+
+export PATH="/opt/homebrew/bin:$PATH"   # only needed once per terminal
+Rscript -e '
+source("ModelFittingScratchWork/BEN/forward_selection_helpers.R")
+e <- new.env(); load("data/weather_clean.rda", envir = e)
+res <- fit_forward_airport(e$weather_cleaned, "DTW")   # pick any target airport
+print(res$best_by_horizon)
+'

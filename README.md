@@ -19,7 +19,7 @@ Rscript setup.R
 
 This installs the pinned packages into the project library (`renv/library`, which git
 ignores) and registers the **R (STATS600 renv)** Jupyter kernel. Select that kernel
-when you open the notebooks in `Notebooks/`.
+when you open the notebooks in `EDA/`, `FinalModel/`, or `ModelFittingScratchWork/`.
 
 Use the R version recorded in `renv.lock` (4.6.x) if you can. With an older R, CRAN has no
 prebuilt binaries for some pinned packages, so they compile from source. On macOS, data.table
