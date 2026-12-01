@@ -72,10 +72,40 @@ export MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 
+# --- load the Python module so the venv finds its runtime -------------------
+# The venv's python is a thin wrapper that dynamically links the module's
+# libpython (e.g. libpython3.13.so). Compute nodes start with a CLEAN module
+# environment, so without re-loading the SAME module used to BUILD the venv the
+# loader fails with "error while loading shared libraries: libpython3.13.so".
+# Build the venv with this exact module loaded (module load python/3.13.2 &&
+# make setup PYTHON=python3). Override the module name with LASSO_PY_MODULE.
+# `module` is a shell function, not a binary, so probe with `type`; the whole
+# block is a no-op on a machine without environment modules (e.g. a laptop).
+PY_MODULE="${LASSO_PY_MODULE:-python/3.13.2}"
+if type module >/dev/null 2>&1; then
+    echo "loading module: $PY_MODULE"
+    module load "$PY_MODULE" || {
+        echo "ERROR: 'module load $PY_MODULE' failed. Set LASSO_PY_MODULE to a" >&2
+        echo "       python module the cluster provides (module avail python)." >&2
+        exit 1
+    }
+fi
+
 # --- the project venv python, exactly as the Makefile targets use -----------
 VENV_PY="$SCRIPT_DIR/.venv/bin/python"
 if [[ ! -x "$VENV_PY" ]]; then
     echo "ERROR: project venv python not found at $VENV_PY (run 'make setup' first)" >&2
+    exit 1
+fi
+# Fail fast with a clear message if the dynamic linker still cannot find
+# libpython (wrong/missing module, or the venv was built against a different
+# Python than $PY_MODULE provides -- rebuild: make clean && make setup).
+if ! "$VENV_PY" -c 'import sys' 2>/dev/null; then
+    echo "ERROR: the venv python cannot start -- shared library not found." >&2
+    echo "       The module ($PY_MODULE) must match the Python the venv was" >&2
+    echo "       built with. Rebuild on the cluster with that module loaded:" >&2
+    echo "         module load $PY_MODULE && make clean && make setup PYTHON=python3" >&2
+    "$VENV_PY" -c 'import sys' || true   # surface the real linker error
     exit 1
 fi
 

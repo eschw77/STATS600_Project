@@ -624,6 +624,52 @@ class _HorizonLasso:
 # ---------------------------------------------------------------------------
 # The two models
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Fit-cache loader (resilient to how the saving process named this module)
+# ---------------------------------------------------------------------------
+# A fit cached by ``python lasso_model.py ...`` pickles its ``_HorizonLasso`` and
+# model-class instances under the module name ``__main__`` (that is what this
+# file is called when run as a script). A fit cached by an IMPORTER of this
+# module (``import lasso_model`` -- e.g. the harmonics sweep) pickles them under
+# ``lasso_model``. The two payloads are otherwise identical. If the loading
+# process cannot resolve the saver's module name, plain ``joblib.load`` raises
+# ``AttributeError`` while hunting for e.g. ``__main__._HorizonLasso``; the cache
+# load then "misses" and the fold is retrained from scratch -- minutes of
+# needless compute on the 1080-feature widened design. Redirect any ``__main__``
+# reference to a name THIS module actually defines back to this module, so a fit
+# saved by either entry point loads from cache regardless of which script is
+# ``__main__`` now. Class identity and array contents are unchanged.
+# The pickled fit references only the classes THIS module defines (the model
+# variants and ``_HorizonLasso``); these are the names a ``__main__``-saved
+# payload needs resolved.
+_PICKLED_FIT_CLASSES = ("_HorizonLasso", "LassoPerAirport", "LassoWidened",
+                        "_LassoBase")
+
+
+def _load_fit_payload(path: Path):
+    """``joblib.load`` for a fit cache, tolerant of the saver's ``__main__`` name.
+
+    While loading, expose this module's fit classes on whatever module is
+    currently ``__main__`` so a payload pickled under ``__main__`` resolves to
+    the very same classes defined here. Attributes temporarily added for the
+    load are removed afterwards; any that already existed are left untouched.
+    Class identity and array contents are unchanged -- this only bridges the
+    module NAME the saver recorded.
+    """
+    main_mod = sys.modules.get("__main__")
+    added: list[str] = []
+    try:
+        if main_mod is not None and main_mod is not sys.modules[__name__]:
+            for name in _PICKLED_FIT_CLASSES:
+                if not hasattr(main_mod, name):
+                    setattr(main_mod, name, getattr(sys.modules[__name__], name))
+                    added.append(name)
+        return joblib.load(path)
+    finally:
+        for name in added:
+            delattr(main_mod, name)
+
+
 class _LassoBase(BaseModel):
     """Shared feature construction and prediction for both LASSO variants.
 
@@ -742,7 +788,7 @@ class _LassoBase(BaseModel):
         wide-design metadata are read back here.
         """
         try:
-            payload = joblib.load(path)
+            payload = _load_fit_payload(path)
         except Exception:
             return False
         if not isinstance(payload, dict) or payload.get("signature") != signature:
