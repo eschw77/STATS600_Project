@@ -1,0 +1,22 @@
+file,variant,target,n_harmonics,exclude_years,n_airports,n_models,n_wide_airports
+lasso_per_airport__a76f3cf8acabed91.joblib,lasso_per_airport,tmean,4,"(2013, 2014)",15,75,0
+lasso_per_airport__h4__5d90b22d8ff8e312.joblib,lasso_per_airport,tmean,4,"(2013, 2014)",15,75,0
+lasso_per_airport_tmax__h4__012e32f4d702d50e.joblib,lasso_per_airport,tmax,4,"(2005,)",15,75,0
+lasso_per_airport_tmax__h4__0359ff853b7af52c.joblib,lasso_per_airport,tmax,4,"(2007,)",15,75,0
+lasso_per_airport_tmax__h4__30944b2101e529a7.joblib,lasso_per_airport,tmax,4,"(2008,)",15,75,0
+lasso_per_airport_tmax__h4__474bfbac71379ed3.joblib,lasso_per_airport,tmax,4,"(2009,)",15,75,0
+lasso_per_airport_tmax__h4__62676e6f30654a91.joblib,lasso_per_airport,tmax,4,"(2012,)",15,75,0
+lasso_per_airport_tmax__h4__6be75ae1fc3a7714.joblib,lasso_per_airport,tmax,4,"(2014,)",15,75,0
+lasso_per_airport_tmax__h4__8594ab771745951d.joblib,lasso_per_airport,tmax,4,"(2013,)",15,75,0
+lasso_per_airport_tmax__h4__8d94dc95356ae55e.joblib,lasso_per_airport,tmax,4,"(2010,)",15,75,0
+lasso_per_airport_tmax__h4__98889bf6b72aac0d.joblib,lasso_per_airport,tmax,4,"(2006,)",15,75,0
+lasso_per_airport_tmax__h4__e37dfe879a9c396b.joblib,lasso_per_airport,tmax,4,"(2011,)",15,75,0
+lasso_per_airport_tmax__h4__ea3ed39445107a76.joblib,lasso_per_airport,tmax,4,"(2013, 2014)",15,75,0
+lasso_per_airport_tmin__h4__d324fc5a766b51ed.joblib,lasso_per_airport,tmin,4,"(2013, 2014)",15,75,0
+lasso_widened__89dae612eee7db68.joblib,lasso_widened,tmean,4,"(2013, 2014)",15,75,15
+lasso_widened__h4__cda675b4f5ce8db3.joblib,lasso_widened,tmean,4,"(2013, 2014)",15,75,15
+lasso_widened_tmax__h4__1f55f8b3803ee260.joblib,lasso_widened,tmax,4,"(2006,)",15,75,15
+lasso_widened_tmax__h4__549deb2d02a2e8fc.joblib,lasso_widened,tmax,4,"(2013, 2014)",15,75,15
+lasso_widened_tmax__h4__9ae0a0e78021c3ab.joblib,lasso_widened,tmax,4,"(2005,)",15,75,15
+lasso_widened_tmax__h4__afe0716b288fc7e3.joblib,lasso_widened,tmax,4,"(2007,)",15,75,15
+lasso_widened_tmin__h4__7da2619e0da36582.joblib,lasso_widened,tmin,4,"(2013, 2014)",15,75,15
