@@ -1,9 +1,12 @@
-# Stage 1 of LassoFullNetworkModel.ipynb on the cluster: fit the three LASSOs for ONE airport and write
-#   outputs/lasso_full_network/loyo/<AP>.csv    held-out forecasts at every grid position (committed)
-#   outputs/lasso_full_network/paths/<AP>.rds   final models' coefficient paths (cluster only, gitignored)
+# Stage 1 of LassoFullNetworkModel.ipynb on the cluster: fit the LASSOs for ONE airport and write
+#   <out_dir>/loyo/<AP>.csv    held-out forecasts at every grid position (committed)
+#   <out_dir>/paths/<AP>.rds   final models' coefficient paths (cluster only, gitignored)
+# FULLNET_SOURCES picks the variant (see full_network_pipeline.R):
+#   unset or "target"  15 target airports as sources, out_dir outputs/lasso_full_network     (slurm/*_full_network.*)
+#   "all"              all 98 airports as sources,    out_dir outputs/lasso_full_network_98  (slurm/*_full_network_98.*)
 #
 # Usage, from the repository root:
-#   RENV_PROJECT=$PWD Rscript --no-init-file Notebooks/EVAN/fit_full_network.R <array index | airport code> [--force]
+#   [FULLNET_SOURCES=all] RENV_PROJECT=$PWD Rscript --no-init-file Notebooks/EVAN/fit_full_network.R <array index | airport code> [--force]
 # An airport whose outputs already exist is skipped unless --force is given.
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -23,6 +26,8 @@ if (airport_done(ap) && !"--force" %in% args) {
 }
 
 t0 <- Sys.time()
+cat(ap, ": network sources =", network_sources, "(", length(source_airports), "airports ), estimators",
+    paste(names(estimators), collapse = " "), ", writing to", normalizePath(out_dir, mustWork = FALSE), "\n")
 cat(ap, ": building the network block on", n_cores, "cores\n")
 net <- build_network()
 cat(ap, ": network block built in", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), "min; fitting\n")
