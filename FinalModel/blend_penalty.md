@@ -1,8 +1,8 @@
 # The shrinkage penalty
 
 The shrinkage layer in `blend_full_network.R` corrects the cached full-network
-forecasts by a LASSO that pulls each longer-lead forecast toward its day-16
-anchor. This note writes down the penalty we settled on.
+forecasts by a LASSO that pulls each longer-lead forecast toward its day-16 anchor. This note writes down the penalty.
+
 
 ## Setup
 
