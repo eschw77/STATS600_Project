@@ -359,28 +359,7 @@ Day & $\Delta$MSE & \% & Airports \\
 
 {\raggedright\scriptsize Share of network weight $\sum|\hat\phi|\,\mathrm{sd}(z)$ by NOAA source region, averaged over the airports in each target region.\par}
 \end{frame}
-% ----------------------------------------------------------------
 
-
-\begin{frame}{Choosing $\lambda$}
-\small
-\begin{columns}[T,onlytextwidth]
-\column{0.36\textwidth}
-\scriptsize
-\begin{itemize}\setlength{\itemsep}{3pt}
-  \item One $\lambda$ per (temperature, day), pooled over all 98 airports, chosen by LOYO. At $\lambda_{\max}$ the model
-        is seasonality.
-  \item \textbf{Longer leads want more penalty}: the final model's $\lambda$ rises from $\approx0.005\lambda_{\max}$ (day 16) to
-        $0.16\lambda_{\max}$ (day 20).
-  \item \textbf{5 per source (top):} flat near the minimum, so the exact $\lambda$ matters little.
-  \item \textbf{126 per source (bottom):} small $\lambda$ reaches 3$\times$ seasonality's error, so it needs a heavy
-        penalty.
-\end{itemize}
-\column{0.62\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{lambda_path.png}
-\end{columns}
-\end{frame}
 
 % ----------------------------------------------------------------
 \begin{frame}{How sparse are the final models?}
