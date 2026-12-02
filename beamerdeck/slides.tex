@@ -72,7 +72,7 @@
   
   \item \textbf{Basic Collinearity.} The mean, max, and min of each variable are highly correlated. We tried two approach: apply PCA to mean, max, and min and use the first PC as a feature, or use only the mean. Both approaches performed similarly. We used the mean for interpretability.
 
-  \item \textbf{Dealing with missing data.} Gaps of up to 3 days are filled by carrying the last value forward. Missing values at \emph{network} airports are set to their climatology (a departure of 0). A forecast whose own 15-day window still has a gap is not scored: 0.2\% of target-airport forecasts, 1.2\% over all 98 airports (details later).
+  \item \textbf{Dealing with missing data.} Gaps of up to 3 days are filled by carrying the last value forward. Missing values at \emph{network} airports are set to their climatology (a departure of 0). Longer gaps in an airport's own window are imputed: 0.2\% of target-airport forecasts, 1.1\% over all 98 airports (details later).
 \end{enumerate}
 \end{frame}
 % ---------------------------------------------------------------- 
@@ -175,20 +175,22 @@
 \end{itemize}
 \column{0.49\textwidth}
 \textbf{Same LOYO forecasts, 15 target airports}\\[0.4em]
-\footnotesize
-\begin{tabular}{@{}lr@{}}
+\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lr@{}}
 \toprule
 Model & MSE (\MSEu) \\
 \midrule
 Climatology only                & 56.6 \\
 Ridge, own window               & 43.2 \\
 LASSO, own window               & 42.9 \\
-Ridge $+$ network               & 37.5 \\
-LASSO $+$ network (126/source)  & 37.3 \\
-\textbf{LASSO $+$ network (5/source)} & \textbf{37.0} \\
+Ridge $+$ 15-airport network    & 37.5 \\
+LASSO $+$ 15-airport network (126/source)  & 37.3 \\
+LASSO $+$ 15-airport network (5/source)    & 37.0 \\
+LASSO $+$ 98-airport network (126/source)  & 37.3 \\
+\textbf{LASSO $+$ 98-airport network (5/source)} & \textbf{35.6} \\
 \bottomrule
-\end{tabular}\\[0.5em]
-\scriptsize Network $=$ the other 93 airports. Average over days 16--20 and the 3 temperatures.
+\end{tabular}}\\[0.5em]
+\scriptsize 15-airport network $=$ the other target airports; 98-airport $=$ the other 97. Average over days 16--20 and the 3 temperatures.
 \end{columns}
 \end{frame}
 % ----------------------------------------------------------------
@@ -210,15 +212,15 @@ LASSO $+$ network (126/source)  & 37.3 \\
 \end{itemize}
 \column{0.53\textwidth}
 \textbf{Network LASSO}\\[0.3em]
-\footnotesize
+\scriptsize
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item Fronts move west to east with the jet stream, so upstream airports should carry information about the
         target. We linked all airports; it shouldn't hurt.
-  \item The network was another reason to use departures.
   \item \textbf{Smaller network:} instead of all 126 features per airport, only the 5 we guessed matter most:
         mean-temperature departures (days 15, 14 and 5-day mean) and sea-level pressure departures (days 15, 14).
         Consistently about as good as the full covariate network.
   \item \textbf{Why sea-level pressure:} it indicates fronts, wind and coming temperature changes.
+  \item \textbf{All 98 airports as sources} beat the 15 targets alone (35.6 vs.\ 37.0\,\MSEu\ on the targets).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -231,59 +233,64 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
 \underbrace{T_a(o{+}h) - N_{a,T}(o{+}h)}_{\text{departure from climatology}}
 = \beta_0
 + \underbrace{\textstyle\sum_{j} \beta_j\, x_{a,j}(o)}_{\text{own window: 126}}
-+ \underbrace{\textstyle\sum_{s \ne a}\sum_{k=1}^{5} \phi_{s,k}\, z_{s,k}(o)}_{\text{network: 14--15 airports}\times 5}
++ \underbrace{\textstyle\sum_{s \ne a}\sum_{k=1}^{5} \phi_{s,k}\, z_{s,k}(o)}_{\text{network: 97 airports}\times 5}
 + \varepsilon
 \]
 \begin{itemize}
   \item $N_{a,v}(t)$: 2-harmonic annual cycle per airport \& variable (refit inside every fold)
   \item \textbf{Own window:} departures of all 21 daily variables, as values on days 15, 14, 13 and 5/10/15-day means
-  \item \textbf{Network:} at each target airport $s$ --- mean temp.\ on days 15, 14 and 5-day mean;
+  \item \textbf{Network:} at each of the other 97 airports $s$ --- mean temp.\ on days 15, 14 and 5-day mean;
         sea-level pressure on days 15, 14
   \item $\lambda$: one value per $(T,h)$, pooled over airports, chosen on the \emph{other} held-out years
-  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\to$ climatology (departure 0)
+  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\to$ climatology (departure 0);
+        gaps in the \emph{own} window are imputed (next slide)
 \end{itemize}
 \end{frame}
 
 % ----------------------------------------------------------------
-% Numbers: outputs/lasso_full_network/loyo (net5 rows) and outputs/lasso_full_network_98/loyo;
-% raw-data gaps from data/weather_clean_collin_none.rda.
-\begin{frame}{Missing data: which forecasts are scored}
-\footnotesize
+% Numbers: FinalModel/LassoImputationModel.ipynb (Sections 2, 4 and 7.2), outputs/lasso_full_network_98_imputed/.
+\begin{frame}{Missing data: every forecast gets made}
+\scriptsize
 \begin{columns}[T,onlytextwidth]
-\column{0.47\textwidth}
-\textbf{The rule}\\[0.3em]
-\begin{itemize}\setlength{\itemsep}{3pt}
-  \item \textbf{Own window:} gaps of $\le$\,3 days are filled by carrying the last value forward. A longer gap, or a
-        missing \emph{first} day of the window (nothing earlier to carry), means no forecast for that origin.
-  \item \textbf{Network:} a missing source value is set to 0, i.e.\ climatology (748 of 6.9M values).
-  \item \textbf{Response:} must be observed on day $15+h$.
-  \item Every model, and the climatology baseline, is scored on the \emph{same} origins, so all comparisons are paired.
-\end{itemize}
 \column{0.50\textwidth}
+\textbf{The rule, on the airport's own window}\\[0.3em]
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item Gaps of $\le$\,3 days: carry the last value forward; at the \emph{start} of the window, fill backward from the
+        first observed day.
+  \item A 5/10/15-day mean averages the days that \emph{are} observed.
+  \item A missing lag (day 15, 14 or 13) takes the mean of the window's observed days.
+  \item A variable missing for the whole window $\to$ 0, i.e.\ climatology.
+\end{enumerate}
+\vspace{0.3em}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Training uses only windows complete after step 1; steps 2--4 reach forecasts only.
+  \item \textbf{Network:} a missing source value $\to$ 0 (under 0.1\% of values).
+  \item 147 forecasts (0.08\%) are unscored because the response is missing, no prediction is made
+\end{itemize}
+\column{0.47\textwidth}
 \textbf{Forecasts scored, per model}\\[0.3em]
 \begin{tabular}{@{}lrr@{}}
 \toprule
- & Scored & Missing \\
+ & Scored & Imputed \\
 \midrule
-15 target airports & 26{,}940 / 27{,}000 & 0.2\% \\
-All 98 airports    & 174{,}357 / 176{,}400 & 1.2\% \\
+15 target airports & 27{,}000 / 27{,}000 & 0.2\% \\
+All 98 airports    & 176{,}253 / 176{,}400 & 1.1\% \\
 \bottomrule
 \end{tabular}\\[0.3em]
-{\scriptsize Airports $\times$ 3 temperatures $\times$ 5 days $\times$ 120 months.\par}
-\vspace{0.6em}
+{\scriptsize Airports $\times$ 3 temperatures $\times$ 5 days $\times$ 120 months; the 147 unscored lack an observed response.\par}
+\vspace{0.5em}
 \begin{itemize}\setlength{\itemsep}{3pt}
-  \item \textbf{Targets:} 4 months missing (BOS, DTW, EYW $\times$ 2).
-  \item \textbf{All 98:} mostly station outages, e.g.\ MYR 2010--14 (precipitation missing on 83\% of days), ORD
-        2008--10, TTN 2005--07.
-  \item Dropping MYR, ORD and TTN moves the 98- vs.\ 15-source difference by $\le$\,0.05\,\MSEu\ on every day.
+  \item Imputed origins come mostly from station outages: MYR 2010--14, ORD 2008--10, TTN 2005--07.
+  \item On the 1{,}896 imputed forecasts the final model keeps its skill: 0.38 vs.\ climatology (0.37 elsewhere).
+  \item Where the window was already complete, refitting with imputation changes MSE by $\le$\,0.08\,\MSEu.
 \end{itemize}
 \end{columns}
 \end{frame}
 
 % ================================================================
 % Results: accuracy -> network gain -> geography -> LASSO selection
-% Numbers: outputs/lasso_full_network (mse_15_vs_98.csv, paired_comparisons.csv) and
-% FinalModel/LassoFullNetworkModel.ipynb printed tables; figures copied from the notebooks.
+% Numbers: FinalModel/LassoImputationModel.ipynb, Section 7 (printed tables; outputs/lasso_full_network_98_imputed/
+% mse_complete_vs_imputed.csv). Figures written to images/ by its Section 7.7.
 % ================================================================
 
 % ----------------------------------------------------------------
@@ -298,11 +305,11 @@ LOYO MSE (\MSEu) of the final model on the 15 target airports, skill vs.\ climat
 \toprule
  & Day 16 & Day 17 & Day 18 & Day 19 & Day 20 & All days \\
 \midrule
-Max temp  & 26.3 (.65) & 44.9 (.42) & 55.8 (.25) & 56.6 (.12) & 62.5 (.06) & 49.2 \\
-Mean temp & 13.8 (.74) & 27.6 (.49) & 35.5 (.32) & 37.8 (.16) & 40.8 (.09) & 31.1 \\
-Min temp  & 15.1 (.71) & 27.4 (.47) & 33.2 (.31) & 38.6 (.15) & 39.1 (.11) & 30.7 \\
+Max temp  & 23.3 (.69) & 41.1 (.47) & 54.1 (.27) & 56.0 (.13) & 62.7 (.06) & 47.4 \\
+Mean temp & 11.6 (.78) & 24.4 (.55) & 34.4 (.34) & 37.6 (.16) & 40.6 (.10) & 29.7 \\
+Min temp  & 13.9 (.73) & 24.7 (.52) & 32.1 (.33) & 38.3 (.16) & 39.1 (.11) & 29.6 \\
 \midrule
-\textbf{All three} & \textbf{18.4 (.70)} & \textbf{33.3 (.46)} & \textbf{41.5 (.29)} & \textbf{44.3 (.14)} & \textbf{47.5 (.08)} & \textbf{37.0} \\
+\textbf{All three} & \textbf{16.3 (.73)} & \textbf{30.1 (.51)} & \textbf{40.2 (.31)} & \textbf{44.0 (.15)} & \textbf{47.5 (.09)} & \textbf{35.6} \\
 \bottomrule
 \end{tabular}
 
@@ -310,9 +317,10 @@ Min temp  & 15.1 (.71) & 27.4 (.47) & 33.2 (.31) & 38.6 (.15) & 39.1 (.11) & 30.
 \raggedright
 \footnotesize
 \begin{itemize}
-  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{clim}}$: about 70\% of climatology's error removed at day 16, only 6--11\% by day 20.
-  \item \textbf{Max temp is hardest}: MSE 49.2 vs.\ about 31 (RMSE 7.0 vs.\ 5.6\,\degF), with the lowest skill.
-  \item TBD 
+  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{clim}}$: about 73\% of climatology's error removed at day 16, only 6--11\% by day 20.
+  \item \textbf{Max temp is hardest}: MSE 47.4 vs.\ about 30 (RMSE 6.9 vs.\ 5.4\,\degF), with the lowest skill.
+  \item \textbf{vs.\ the 15-airport network}: 37.0 $\to$ 35.6\,\MSEu\ ($-4\%$), mostly at days 16--17 ($-2.1$ and
+        $-3.1$\,\MSEu, both beyond 2 SE; better at 14 of 15 targets).
 \end{itemize}
 \end{frame}
 
@@ -320,13 +328,14 @@ Min temp  & 15.1 (.71) & 27.4 (.47) & 33.2 (.31) & 38.6 (.15) & 39.1 (.11) & 30.
 \begin{frame}{Skill by forecast day: the network keeps skill longer}
 \small
 \begin{itemize}
-  \item Own window alone: skill falls from 0.61 to 0.28 by day 17 (15 targets). With the network: 0.46.
-  \item At day 20 the network still roughly doubles skill (0.08 vs.\ 0.04).
+  \item Own window alone: skill falls from 0.61 to 0.28 by day 17 (15 targets). With the 98-airport network: 0.51
+        (0.46 with the 15-airport network).
+  \item At day 20 the network still roughly doubles skill (0.09 vs.\ 0.04).
 \end{itemize}
 \centering
 \includegraphics[width=\linewidth,height=0.49\textheight,keepaspectratio]{skill_by_lead.png}
 
-{\raggedright\scriptsize ``(none)'' in notebook titles $=$ all 21 variables, the final model's setting.\par}
+{\raggedright\scriptsize Every model scored on the same forecasts (26{,}940 at the targets, 174{,}357 over all 98 airports).\par}
 \end{frame}
 
 % ----------------------------------------------------------------
@@ -340,18 +349,18 @@ Min temp  & 15.1 (.71) & 27.4 (.47) & 33.2 (.31) & 38.6 (.15) & 39.1 (.11) & 30.
 \toprule
 Day & $\Delta$MSE & \% & Airports \\
 \midrule
-16 & $-4.9$  & $-21$ & 15/15 \\
-17 & $-10.9$ & $-25$ & 14/15 \\
-18 & $-8.3$  & $-17$ & 14/15 \\
-19 & $-2.9$  & $-6$  & 13/15 \\
-20 & $-2.1$  & $-4$  & 11/15 \\
+16 & $-7.0$  & $-30$ & 15/15 \\
+17 & $-14.1$ & $-32$ & 14/15 \\
+18 & $-9.5$  & $-19$ & 15/15 \\
+19 & $-3.3$  & $-7$  & 13/15 \\
+20 & $-2.3$  & $-5$  & 11/15 \\
 \bottomrule
 \end{tabular}\\[0.5em]
 \scriptsize Paired over the same forecasts; ``Airports'' $=$ airports where the network lowers MSE.\\[0.5em]
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-  \item Largest gain at days 17--18.
-  \item Green: 126 features per source add nothing over 5.
+  \item Largest gain at day 17.
+  \item Green: 126 features per source are \emph{worse} than 5.
 \end{itemize}
 \column{0.62\textwidth}
 \centering
@@ -365,25 +374,25 @@ Day & $\Delta$MSE & \% & Airports \\
 \begin{frame}{Where the network's signal comes from}
 \footnotesize
 \begin{itemize}
-  \item Rows run west to east: western and northern sources dominate; LAN, DTW, IAD, BOS fall to $\le$\,3\% after day 17.
-  \item Farther ahead $\Rightarrow$ farther upstream: SEA grows from 8\% (day 16) to 25\% (day 19), DLH to 20\% (day 20).
+  \item Upstream sources dominate: the northern Plains and the Pacific Northwest; the East carries almost nothing.
+  \item Farther ahead $\Rightarrow$ more concentrated: MOT grows from 4\% (day 16) to 12\% (day 20), SEA from 3\% to 13\%.
 \end{itemize}
 \centering
-\includegraphics[width=\linewidth,height=0.43\textheight,keepaspectratio]{network_sources.png}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{network_sources.png}
 
-{\raggedright\scriptsize Share of $\sum_k|\hat\phi_{s,k}|\,\mathrm{sd}(z_{s,k})$ by source; equal split $\approx$ 7\%.
-From the ``means'' variant of the final 5-per-source model (MSE 37.1 vs.\ 37.0).\par}
+{\raggedright\scriptsize Share of $\sum_k|\hat\phi_{s,k}|\,\mathrm{sd}(z_{s,k})$ by source; equal split $\approx$ 1\%.
+The 15 target airports carry 16\% (day 16) to 27\% (day 20).\par}
 \end{frame}
 
 % ----------------------------------------------------------------
-\begin{frame}{The same pattern with all 98 airports as sources}
+\begin{frame}{The same pattern with 126 features per source}
 \small
-With every airport allowed as a source (126 features each; not our final model), the weight concentrates in the
-Pacific Northwest and northern Plains, and moves there as the lead grows.
+With all 126 features per source (not our final model), the weight sits in the same places
+(MOT, GEG, RAP, BZN, SEA), for all three temperatures.
 \vspace{0.3em}
 
 \centering
-\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{network_map_98.png}
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{network_map_98.png}
 \end{frame}
 
 % ----------------------------------------------------------------
@@ -395,11 +404,11 @@ Pacific Northwest and northern Plains, and moves there as the lead grows.
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item One $\lambda$ per (temperature, day), pooled over all 98 airports, chosen by LOYO. At $\lambda_{\max}$ the model
         is climatology.
-  \item \textbf{Longer leads want more penalty}: the final model's $\lambda$ rises from about $0.003\lambda_{\max}$ (day 16) to
-        $0.1$--$0.16\lambda_{\max}$ (day 20).
-  \item \textbf{5 per source (middle):} flat near the minimum, so the exact $\lambda$ matters little.
-  \item \textbf{126 per source (bottom):} small $\lambda$ reaches 3$\times$ climatology's error. It needs a heavy
-        penalty, which is why more features did not help.
+  \item \textbf{Longer leads want more penalty}: the final model's $\lambda$ rises from $\approx0.005\lambda_{\max}$ (day 16) to
+        $0.16\lambda_{\max}$ (day 20).
+  \item \textbf{5 per source (top):} flat near the minimum, so the exact $\lambda$ matters little.
+  \item \textbf{126 per source (bottom):} small $\lambda$ reaches 3$\times$ climatology's error, so it needs a heavy
+        penalty.
 \end{itemize}
 \column{0.62\textwidth}
 \centering
@@ -420,19 +429,19 @@ Median non-zero coefficients per final model, over the 98 airports' models (own 
  & Day 16 & Day 17 & Day 18 & Day 19 & Day 20 \\
 \midrule
 Own window only                      & 73 $|$ --- & 51 $|$ --- & 35 $|$ --- & 23 $|$ --- & 18 $|$ --- \\
-\textbf{$+$ network, 5 per source (final)} & \textbf{63 $|$ 47} & \textbf{50 $|$ 41} & \textbf{37 $|$ 32} & \textbf{17 $|$ 17} & \textbf{14 $|$ 14} \\
-$+$ network, 126 per source          & 22 $|$ 183 & 13 $|$ 123 & 7 $|$ 67 & 4 $|$ 33 & 4 $|$ 36 \\
+\textbf{$+$ network, 5 per source (final)} & \textbf{44 $|$ 105} & \textbf{31 $|$ 77} & \textbf{20 $|$ 47} & \textbf{11 $|$ 26} & \textbf{10 $|$ 20} \\
+$+$ network, 126 per source          & 10 $|$ 212 & 5 $|$ 140 & 2 $|$ 62 & 1 $|$ 40 & 1 $|$ 34 \\
 \bottomrule
 \end{tabular}\\[0.3em]
-{\scriptsize Available: 126 own-window columns; 70--75 network columns (5 per source), 1{,}764--1{,}890 (126 per source).\par}
+{\scriptsize Available: 126 own-window columns; 485 (5 per source) or 12{,}222 (126 per source) network columns.\par}
 
 \vspace{0.2em}
 \raggedright
 \footnotesize
 \begin{itemize}
-  \item Final model: about half its own window at day 16 (63 of 126), only 14 own terms by day 20.
-  \item The 5-per-source network barely displaces own-window terms; by days 19--20 it keeps as many network terms.
-  \item With 126 per source, the heavier $\lambda$ keeps hundreds of network terms but cuts the own window to 4--22.
+  \item Final model: about a third of its own window at day 16 (44 of 126), only 10 own terms by day 20.
+  \item With 97 sources the final model keeps more network than own terms at every day.
+  \item With 126 per source, the heavier $\lambda$ keeps hundreds of network terms but only 1--10 own.
 \end{itemize}
 \end{frame}
 
@@ -440,12 +449,12 @@ $+$ network, 126 per source          & 22 $|$ 183 & 13 $|$ 123 & 7 $|$ 67 & 4 $|
 \begin{frame}{What the LASSO keeps}
 \footnotesize
 \begin{itemize}
-  \item \textbf{Network}: $\ge$\,98\% of final models keep both temperature and pressure terms, at every day.
-  \item \textbf{Own window} (2nd panel $=$ final model): nearly every variable kept through day 18; by day 20 Max temp
-        keeps mainly tmax (78\%), max pressure and wind ($\approx$\,60\%).
+  \item \textbf{Network}: $\ge$\,99\% of final models keep both temperature and pressure terms, at every day.
+  \item \textbf{Own window} (middle panel $=$ final model): most variables kept at days 16--17; by day 20 Max temp
+        keeps mainly tmax (76\%), max pressure and N--S wind ($\approx$\,55\%).
 \end{itemize}
 \centering
-\includegraphics[width=\linewidth,height=0.48\textheight,keepaspectratio]{own_selection_maxtemp.png}
+\includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{own_selection_maxtemp.png}
 
 {\raggedright\scriptsize Share of the 98 airports' final Max temp models keeping at least one of a variable's six
 own-window coefficients.\par}
@@ -460,7 +469,7 @@ own-window coefficients.\par}
   \item \textbf{Cost:} Experimentation was limited at the end by the computational cost. The final model took about 15 minutes to fit on great lakes at a cost of about $2.00$ USD.
   \item \textbf{Covariate selection:} We believe that higher covariate counts given to the LASSO would have been beneficial, but we believe that the collinearity and size of to covariate set likely were to be more noise than signal in computation. It also likely lead to excess instability of fitting. Simplicity was the major rationale for using the 5 covariates per source.
   \item \textbf{eBIC:} Although not discussed in the presentation, we also feed all $\approx 40{,}000$ covariates into a forward stepwise selection with eBIC, which is a BIC adjust for high-dimensionality. This worked perhaps surprising well but was not as good as the LASSO. It shrunk even more aggressively than the LASSO.
-  \item \textbf{Validation:} Our LOYO scores cover only origins with a complete own window, but every validation origin needs a forecast. We will impute own-window gaps longer than 3 days with method TBD. Only 0.2\% of target-airport origins were affected in 2005--2014, so we expect the choice to have little effect on overall MSE.
+  \item \textbf{Validation:} Every validation origin needs a forecast, so own-window gaps are imputed. Earlier forecasts change by $\le$\,0.08\,\MSEu; the 1.1\% newly forecast origins keep the model's skill.
 \end{itemize}
 \end{frame}
 

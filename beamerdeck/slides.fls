@@ -500,10 +500,12 @@ INPUT ./images/seasonal_error_by_year.png
 INPUT ./images/seasonal_error_by_year.png
 INPUT ./images/seasonal_error_by_year.png
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcss0900.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr8.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssbx10.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssi9.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssi8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcss1000.tfm
 INPUT ./images/skill_by_lead.png
 INPUT ./images/skill_by_lead.png
@@ -521,7 +523,6 @@ INPUT ./images/network_map_98.png
 INPUT ./images/network_map_98.png
 INPUT ./images/network_map_98.png
 INPUT ./images/network_map_98.png
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssbx10.tfm
 INPUT ./images/lambda_path.png
 INPUT ./images/lambda_path.png
 INPUT ./images/lambda_path.png
