@@ -287,6 +287,10 @@ choose_lambda <- function(year_sse) {
     ungroup()
 }
 
+# weights/ vs loyo/. The weights come only from the all-years fit (test_year 0), which no held-out forecast uses. They
+# are read to interpret the final models and to forecast new data (ValidationRun/predict_new_data.R). Every reported
+# MSE comes from loyo/ instead: forecasts of each year by models fitted without it. Applying the weights to a 2005-2014
+# month is in-sample. The only thing taken from LOYO is the grid position i_final.
 # Non-zero final weights at the chosen position (plus the intercept), with each column's training sd
 extract_weights <- function(ap, final, choice) {
   i_final <- distinct(choice, model, target, h, i_final)
