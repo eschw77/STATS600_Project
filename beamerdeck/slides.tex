@@ -42,8 +42,8 @@
 \newcommand{\degF}{\ensuremath{^\circ}F}
 \newcommand{\MSEu}{\ensuremath{^\circ\mathrm{F}^2}}
 
-\title{I don't like the ending to the movie Whiplash}
-\subtitle{A LASSO on departures from climatology, with an upstream-airport network}
+\title{Weather Prediction}
+\subtitle{A LASSO on departures from seasonality, with an upstream-airport network}
 \author{Jack Grosskreuz, Ben May, Spencer May, and Evan Schwartz [Alphabetical order]}
 \institute{STATS 600 Capstone \textbullet{} University of Michigan}
 \date{}
@@ -72,7 +72,7 @@
   
   \item \textbf{Basic Collinearity.} The mean, max, and min of each variable are highly correlated. We tried two approach: apply PCA to mean, max, and min and use the first PC as a feature, or use only the mean. Both approaches performed similarly. We used the mean for interpretability.
 
-  \item \textbf{Dealing with missing data.} Gaps of up to 3 days are filled by carrying the last value forward. Missing values at \emph{network} airports are set to their climatology (a departure of 0). Longer gaps in an airport's own window are imputed: 0.2\% of target-airport forecasts, 1.1\% over all 98 airports (details later).
+  \item \textbf{Dealing with missing data.} Gaps of up to 3 days are filled by carrying the last value forward. Missing values at \emph{network} airports are set to their seasonal pattern (a departure of 0). Longer gaps in an airport's own window are imputed: 0.2\% of target-airport forecasts, 1.1\% over all 98 airports (details later).
 \end{enumerate}
 \end{frame}
 % ---------------------------------------------------------------- 
@@ -93,22 +93,15 @@
 % ---------------------------------------------------------------- 
 \begin{frame}{EDA and Basic Pattern Finding: ACF and PACF}
 \small
-  In very preliminary analysis, we observed that information value deteriorates quickly with time. We looked at the ACF and PACF of the temperature departures from the climatology baseline (2 degree harmonics). 
+  In very preliminary analysis, we observed that information value deteriorates quickly with time. We looked at the ACF and PACF of the temperature departures from the seasonality baseline (2 degree harmonics). 
 
 \vfill
 \centering
 \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{acf_pacf.png}
 \end{frame}
 
-% ---------------------------------------------------------------- 
-\begin{frame}{Our Initial Takeaways and Ideas}
-  \footnotesize
-\begin{enumerate}
-  \item \textbf{Short Lags and some average patterns.} Based on the ACF, PACF, and some cheap OLS models, we decided it was reasonable to provide a 3-day lag of each covariate, as well as a 5-day, 10-day, and 15-day average of each covariate. This gave us 126 features per airport.
-  \item \textbf{Individual linear models.} We took two paths: autoregressive models and linear models. We went further, faster with the linear models and they ultimately performed better. We fit a linear model for each airport and temperature target. 
-  \item \textbf{Climatology.} It is clear that there is a harmonic seasonal pattern in the data. We decided to use a 2-harmonic model. 
-\end{enumerate}
-\end{frame}
+%  \textbf{Short Lags and some average patterns.} Based on the ACF, PACF, and some cheap OLS models, we decided it was reasonable to provide a 3-day lag of each covariate, as well as a 5-day, 10-day, and 15-day average of each covariate. This gave us 126 features per airport.
+
 % ---------------------------------------------------------------- 
 \begin{frame}{The harmonic model}
   \small
@@ -151,7 +144,7 @@
 
 % ----------------------------------------------------------------
 \begin{frame}{On Robustness and Testing: years differ a lot}
-  The seasonal normal alone (no model) is much closer to the weather in some years than in others. The lower plot is the bias of the climatology, which is the same as the mean of the departures. The last two years are on the low side, which means less information beyond the climatology is needed to predict the weather. 
+  The seasonal normal alone (no model) is much closer to the weather in some years than in others. The lower plot is the bias of the seasonal pattern, which is the same as the mean of the departures. The last two years are on the low side, which means less information beyond the seasonality is needed to predict the weather. 
 
   \vspace{0.3em}
   \centering
@@ -168,7 +161,7 @@
 \begin{itemize}\setlength{\itemsep}{1pt}
   \item OLS on the window summaries: little difference between ways of handling collinearity (PCA, means only, all variables)
   \item OLS vs.\ ridge vs.\ LASSO on window summaries: shrinkage wins
-  \item Departures from climatology: principled, but no meaningful MSE improvement
+  \item Departures from seasonality: principled, but no meaningful MSE improvement
   \item Forward stepwise selection (eBIC on 40k covariates, next best model)
   \item Nearest-neighbour ``analog'' days: lost to LASSO
   \item LASSO on departures $+$ network: \hl{best}
@@ -180,7 +173,7 @@
 \toprule
 Model & MSE (\MSEu) \\
 \midrule
-Climatology only                & 56.6 \\
+Seasonality only                & 56.6 \\
 Ridge, own window               & 43.2 \\
 LASSO, own window               & 42.9 \\
 Ridge $+$ 15-airport network    & 37.5 \\
@@ -200,10 +193,10 @@ LASSO $+$ 98-airport network (126/source)  & 37.3 \\
 \setlength{\leftmargini}{1.2em}
 \begin{columns}[T,onlytextwidth]
 \column{0.43\textwidth}
-\textbf{Departures from climatology}\\[0.3em]
+\textbf{Departures from seasonality}\\[0.3em]
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
-  \item Predict the target's departure from its climatology, using covariates' departures from their own seasonal
+  \item Predict the target's departure from its seasonality, using covariates' departures from their own seasonal
         harmonics.
   \item Why: covariates share a common scale, and the departure should be more predictable than the raw
         temperature.
@@ -230,7 +223,7 @@ LASSO $+$ 98-airport network (126/source)  & 37.3 \\
 \footnotesize
 One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,5\}$ (1{,}470 models), origin $o=$ day 15:
 \[
-\underbrace{T_a(o{+}h) - N_{a,T}(o{+}h)}_{\text{departure from climatology}}
+\underbrace{T_a(o{+}h) - N_{a,T}(o{+}h)}_{\text{departure from seasonality}}
 = \beta_0
 + \underbrace{\textstyle\sum_{j} \beta_j\, x_{a,j}(o)}_{\text{own window: 126}}
 + \underbrace{\textstyle\sum_{s \ne a}\sum_{k=1}^{5} \phi_{s,k}\, z_{s,k}(o)}_{\text{network: 97 airports}\times 5}
@@ -242,7 +235,7 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
   \item \textbf{Network:} at each of the other 97 airports $s$ --- mean temp.\ on days 15, 14 and 5-day mean;
         sea-level pressure on days 15, 14
   \item $\lambda$: one value per $(T,h)$, pooled over airports, chosen on the \emph{other} held-out years
-  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\mapsto$ climatology (departure 0);
+  \item Forecast $=$ seasonality $+$ predicted departure; missing \emph{network} input $\mapsto$ seasonality (departure 0);
         gaps in the \emph{own} window are imputed (next slide)
 \end{itemize}
 \end{frame}
@@ -259,7 +252,7 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
         first observed day.
   \item A 5/10/15-day mean averages the days that \emph{are} observed.
   \item A missing lag (day 15, 14 or 13) takes the mean of the window's observed days.
-  \item A variable missing for the whole window $\mapsto$ 0, i.e.\ climatology.
+  \item A variable missing for the whole window $\mapsto$ 0, i.e.\ seasonality.
 \end{enumerate}
 \vspace{0.3em}
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -281,7 +274,7 @@ All 98 airports    & 176{,}253 / 176{,}400 & 1.1\% \\
 \vspace{0.5em}
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item Imputed origins come mostly from station outages: MYR 2010--14, ORD 2008--10, TTN 2005--07.
-  \item On the 1{,}896 imputed forecasts the final model keeps its skill: 0.38 vs.\ climatology (0.37 elsewhere). 
+  \item On the 1{,}896 imputed forecasts the final model keeps its skill: 0.38 vs.\ seasonality (0.37 elsewhere). 
   \item Where the window was already complete, refitting with imputation changes MSE by $\le$\,0.08\,\MSEu.
 \end{itemize}
 \end{columns}
@@ -296,7 +289,7 @@ All 98 airports    & 176{,}253 / 176{,}400 & 1.1\% \\
 % ----------------------------------------------------------------
 \begin{frame}{Accuracy on the target airports}
 \small
-LOYO MSE (\MSEu) of the final model on the 15 target airports, skill vs.\ climatology in brackets
+LOYO MSE (\MSEu) of the final model on the 15 target airports, skill vs.\ seasonality in brackets
 \vspace{0.4em}
 
 \centering
@@ -317,26 +310,14 @@ Min temp  & 13.9 (.73) & 24.7 (.52) & 32.1 (.33) & 38.3 (.16) & 39.1 (.11) & 29.
 \raggedright
 \footnotesize
 \begin{itemize}
-  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{clim}}$: about 73\% of climatology's error removed at day 16, only 6--11\% by day 20.
+  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{season}}$: about 73\% of seasonality's error removed at day 16, only 6--11\% by day 20.
   \item \textbf{Max temp is hardest}: MSE 47.4 vs.\ about 30 (RMSE 6.9 vs.\ 5.4\,\degF), with the lowest skill.
   \item \textbf{vs.\ the 15-airport network}: 37.0 down to 35.6\,\MSEu\ ($-4\%$), mostly at days 16--17 ($-2.1$ and
         $-3.1$\,\MSEu, both beyond 2 SE; better at 14 of 15 targets).
 \end{itemize}
 \end{frame}
 
-% ----------------------------------------------------------------
-\begin{frame}{Skill by forecast day: the network keeps skill longer}
-\small
-\begin{itemize}
-  \item Own window alone: skill falls from 0.61 to 0.28 by day 17 (15 targets). With the 98-airport network: 0.51
-        (0.46 with the 15-airport network).
-  \item At day 20 the network still roughly doubles skill (0.09 vs.\ 0.04).
-\end{itemize}
-\centering
-\includegraphics[width=\linewidth,height=0.49\textheight,keepaspectratio]{skill_by_lead.png}
 
-{\raggedright\scriptsize Every model scored on the same forecasts (26{,}940 at the targets, 174{,}357 over all 98 airports).\par}
-\end{frame}
 
 % ----------------------------------------------------------------
 \begin{frame}{What the network adds}
@@ -371,31 +352,16 @@ Day & $\Delta$MSE & \% & Airports \\
 \end{frame}
 
 % ----------------------------------------------------------------
-\begin{frame}{Where the network's signal comes from}
-\footnotesize
-\begin{itemize}
-  \item Upstream sources dominate: the northern Plains and the Pacific Northwest provide the most information, eastern sources don't ever break 2\% of the total weight.
-  \item Farther ahead $\Rightarrow$ more concentrated: MOT grows from 4\% (day 16) to 12\% (day 20), SEA from 3\% to 13\%.
-\end{itemize}
+
+\begin{frame}{Which regions each target draws on (mean temp)}
 \centering
-\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{network_sources.png}
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{heatmap_regions_noaa_tmean_slide_imputed.png}
 
-{\raggedright\scriptsize Share of $\sum_k|\hat\phi_{s,k}|\,\mathrm{sd}(z_{s,k})$ by source; equal split $\approx$ 1\%.
-The 15 target airports carry 16\% (day 16) to 27\% (day 20).\par}
+{\raggedright\scriptsize Share of network weight $\sum|\hat\phi|\,\mathrm{sd}(z)$ by NOAA source region, averaged over the airports in each target region.\par}
 \end{frame}
-
 % ----------------------------------------------------------------
-\begin{frame}{The same pattern with 126 features per source}
-\small
-With all 126 features per source (not our final model), the weight sits in the same places
-(MOT, GEG, RAP, BZN, SEA), for all three temperatures.
-\vspace{0.3em}
 
-\centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{network_map_98.png}
-\end{frame}
 
-% ----------------------------------------------------------------
 \begin{frame}{Choosing $\lambda$}
 \small
 \begin{columns}[T,onlytextwidth]
@@ -403,11 +369,11 @@ With all 126 features per source (not our final model), the weight sits in the s
 \scriptsize
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item One $\lambda$ per (temperature, day), pooled over all 98 airports, chosen by LOYO. At $\lambda_{\max}$ the model
-        is climatology.
+        is seasonality.
   \item \textbf{Longer leads want more penalty}: the final model's $\lambda$ rises from $\approx0.005\lambda_{\max}$ (day 16) to
         $0.16\lambda_{\max}$ (day 20).
   \item \textbf{5 per source (top):} flat near the minimum, so the exact $\lambda$ matters little.
-  \item \textbf{126 per source (bottom):} small $\lambda$ reaches 3$\times$ climatology's error, so it needs a heavy
+  \item \textbf{126 per source (bottom):} small $\lambda$ reaches 3$\times$ seasonality's error, so it needs a heavy
         penalty.
 \end{itemize}
 \column{0.62\textwidth}
@@ -445,6 +411,7 @@ $+$ network, 126 per source          & 10 $|$ 212 & 5 $|$ 140 & 2 $|$ 62 & 1 $|$
   \item Note: We tested a source 15 model using more temperature terms and adding humidity and wind, but it produced almost exactly the same results. Our guess is this is because the additional terms are non-trivially correlated with terms in the 5 per source model.
 \end{itemize}
 \end{frame}
+
   
 
 % ----------------------------------------------------------------

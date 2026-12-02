@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  2 DEC 2026 12:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  2 DEC 2026 18:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -877,101 +877,79 @@ Overfull \vbox (12.7164pt too high) detected at line 101
 
 ] [6
 
-] [7
-
 ]
-<images/mse_recent_vs_loyo.png, id=70, 939.51pt x 542.025pt>
+<images/mse_recent_vs_loyo.png, id=64, 939.51pt x 542.025pt>
 File: images/mse_recent_vs_loyo.png Graphic file (type png)
 <use images/mse_recent_vs_loyo.png>
-Package pdftex.def Info: images/mse_recent_vs_loyo.png  used on input line 150.
+Package pdftex.def Info: images/mse_recent_vs_loyo.png  used on input line 143.
 (pdftex.def)             Requested size: 253.95781pt x 146.51411pt.
 
-Overfull \vbox (14.399pt too high) detected at line 150
+Overfull \vbox (14.399pt too high) detected at line 143
+ []
+
+[7
+
+ <./images/mse_recent_vs_loyo.png>]
+<images/seasonal_error_by_year.png, id=71, 867.24pt x 505.89pt>
+File: images/seasonal_error_by_year.png Graphic file (type png)
+<use images/seasonal_error_by_year.png>
+Package pdftex.def Info: images/seasonal_error_by_year.png  used on input line 152.
+(pdftex.def)             Requested size: 251.16234pt x 146.51135pt.
+
+Overfull \vbox (30.03616pt too high) detected at line 152
  []
 
 [8
 
- <./images/mse_recent_vs_loyo.png>]
-<images/seasonal_error_by_year.png, id=76, 867.24pt x 505.89pt>
-File: images/seasonal_error_by_year.png Graphic file (type png)
-<use images/seasonal_error_by_year.png>
-Package pdftex.def Info: images/seasonal_error_by_year.png  used on input line 159.
-(pdftex.def)             Requested size: 251.16234pt x 146.51135pt.
-
-Overfull \vbox (30.03616pt too high) detected at line 159
+ <./images/seasonal_error_by_year.png>]
+Overfull \vbox (7.09993pt too high) detected at line 188
  []
 
 [9
 
- <./images/seasonal_error_by_year.png>]
-Overfull \vbox (7.09993pt too high) detected at line 195
- []
-
-[10
+] [10
 
 ] [11
 
-] [12
-
 ]
-Overfull \vbox (16.98058pt too high) detected at line 288
+Overfull \vbox (16.98058pt too high) detected at line 281
  []
 
-[13
+[12
 
-] [14
+] [13
 
 ]
-<images/skill_by_lead.png, id=121, 867.24pt x 433.62pt>
-File: images/skill_by_lead.png Graphic file (type png)
-<use images/skill_by_lead.png>
-Package pdftex.def Info: images/skill_by_lead.png  used on input line 339.
-(pdftex.def)             Requested size: 220.89847pt x 110.44923pt.
-
-Overfull \vbox (0.29988pt too high) detected at line 339
- []
-
-[15
-
- <./images/skill_by_lead.png>]
-<images/network_gain.png, id=128, 867.24pt x 397.485pt>
+<images/network_gain.png, id=116, 867.24pt x 397.485pt>
 File: images/network_gain.png Graphic file (type png)
 <use images/network_gain.png>
-Package pdftex.def Info: images/network_gain.png  used on input line 371.
+Package pdftex.def Info: images/network_gain.png  used on input line 352.
 (pdftex.def)             Requested size: 246.96747pt x 113.19342pt.
- [16
+ [14
 
  <./images/network_gain.png>]
-<images/network_sources.png, id=134, 939.51pt x 404.712pt>
-File: images/network_sources.png Graphic file (type png)
-<use images/network_sources.png>
-Package pdftex.def Info: images/network_sources.png  used on input line 385.
-(pdftex.def)             Requested size: 219.76704pt x 94.66887pt.
- [17
+<images/heatmap_regions_noaa_tmean_slide_imputed.png, id=122, 3212.0pt x 1525.7pt>
+File: images/heatmap_regions_noaa_tmean_slide_imputed.png Graphic file (type png)
+<use images/heatmap_regions_noaa_tmean_slide_imputed.png>
+Package pdftex.def Info: images/heatmap_regions_noaa_tmean_slide_imputed.png  used on input line 361.
+(pdftex.def)             Requested size: 351.16461pt x 166.80318pt.
+ [15
 
- <./images/network_sources.png>]
-<images/network_map_98.png, id=142, 1228.59pt x 520.344pt>
-File: images/network_map_98.png Graphic file (type png)
-<use images/network_map_98.png>
-Package pdftex.def Info: images/network_map_98.png  used on input line 396.
-(pdftex.def)             Requested size: 329.96153pt x 139.74841pt.
- [18
-
- <./images/network_map_98.png>]
-<images/lambda_path.png, id=148, 794.97pt x 578.16pt>
+ <./images/heatmap_regions_noaa_tmean_slide_imputed.png>]
+<images/lambda_path.png, id=131, 794.97pt x 578.16pt>
 File: images/lambda_path.png Graphic file (type png)
 <use images/lambda_path.png>
-Package pdftex.def Info: images/lambda_path.png  used on input line 417.
+Package pdftex.def Info: images/lambda_path.png  used on input line 383.
 (pdftex.def)             Requested size: 246.97188pt x 179.6159pt.
- [19
+ [16
 
  <./images/lambda_path.png>]
-Overfull \vbox (16.5194pt too high) detected at line 447
+Overfull \vbox (16.5194pt too high) detected at line 413
  []
 
-[20
+[17
 
-] [21
+] [18
 
 ]
 \tf@nav=\write6
@@ -992,18 +970,18 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 35372 strings out of 467525
- 850757 string characters out of 5418982
+ 35340 strings out of 467525
+ 850321 string characters out of 5418982
  1373514 words of memory out of 5000000
- 63577 multiletter control sequences out of 15000+600000
- 647453 words of font info for 109 fonts, out of 8000000 for 9000
+ 63552 multiletter control sequences out of 15000+600000
+ 647112 words of font info for 108 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,13n,123p,1964b,748s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb>
-Output written on slides.pdf (21 pages, 1673641 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb>
+Output written on slides.pdf (18 pages, 1459466 bytes).
 PDF statistics:
- 306 PDF objects out of 1000 (max. 8388607)
- 202 compressed objects within 3 object streams
- 43 named destinations out of 1000 (max. 500000)
- 88 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 282 PDF objects out of 1000 (max. 8388607)
+ 185 compressed objects within 2 object streams
+ 37 named destinations out of 1000 (max. 500000)
+ 78 words of extra memory for PDF output out of 10000 (max. 10000000)
 
