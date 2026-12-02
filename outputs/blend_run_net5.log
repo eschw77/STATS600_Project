@@ -1,0 +1,112 @@
+- One or more packages recorded in the lockfile are not installed.
+- Use `renv::status()` for more details.
+base: outputs/lasso_full_network_98_imputed  ->  out: outputs/blend_full_network_imputed_net5
+base model: net5
+loading 15 airports ...
+cells: 2700
+cell x year cells with a forecast: 27000 / 27000 (0 cells have a gap)
+building relative-structure feature map (within one month) ...
+fitting with 9 core(s)
+
+== grouping 'target': 3 groups, outer LOYO over 10 years ==
+  year 1/10 (2005)  [1s, ~10s left]
+  year 2/10 (2006)  [2s, ~8s left]
+  year 3/10 (2007)  [3s, ~7s left]
+  year 4/10 (2008)  [4s, ~6s left]
+  year 5/10 (2009)  [5s, ~5s left]
+  year 6/10 (2010)  [6s, ~4s left]
+  year 7/10 (2011)  [7s, ~3s left]
+  year 8/10 (2012)  [8s, ~2s left]
+  year 9/10 (2013)  [9s, ~1s left]
+  year 10/10 (2014)  [10s, ~0s left]
+
+== grouping 'target_day': 15 groups, outer LOYO over 10 years ==
+  year 1/10 (2005)  [1s, ~6s left]
+  year 2/10 (2006)  [1s, ~5s left]
+  year 3/10 (2007)  [2s, ~5s left]
+  year 4/10 (2008)  [3s, ~4s left]
+  year 5/10 (2009)  [3s, ~3s left]
+  year 6/10 (2010)  [4s, ~2s left]
+  year 7/10 (2011)  [4s, ~2s left]
+  year 8/10 (2012)  [5s, ~1s left]
+  year 9/10 (2013)  [5s, ~1s left]
+  year 10/10 (2014)  [6s, ~0s left]
+
+==== Day-16 shrinkage vs base forecast (grouping 'target'), 15 airports, days 16-20, 10-year LOYO ====
+By target:
+# A tibble: 3 × 5
+  target blend_mse own_mse     n pct_change
+  <chr>      <dbl>   <dbl> <dbl>      <dbl>
+1 tmax        47.2    47.4  9000    -0.429 
+2 tmean       29.7    29.6  9000     0.0277
+3 tmin        29.5    29.5  9000    -0.0272
+
+By target x day:
+# A tibble: 15 × 6
+   target   day blend_mse own_mse     n pct_change
+   <chr>  <dbl>     <dbl>   <dbl> <dbl>      <dbl>
+ 1 tmax      16      23.2    23.2  1800     0     
+ 2 tmax      17      41.3    41.1  1800     0.397 
+ 3 tmax      18      54.1    54.1  1800    -0.0882
+ 4 tmax      19      55.5    56.0  1800    -0.799 
+ 5 tmax      20      62.1    62.7  1800    -1.09  
+ 6 tmean     16      11.6    11.6  1800     0     
+ 7 tmean     17      24.6    24.3  1800     1.23  
+ 8 tmean     18      34.4    34.2  1800     0.766 
+ 9 tmean     19      37.4    37.5  1800    -0.250 
+10 tmean     20      40.2    40.6  1800    -1.05  
+11 tmin      16      13.9    13.9  1800     0     
+12 tmin      17      24.8    24.7  1800     0.492 
+13 tmin      18      32.2    32.0  1800     0.611 
+14 tmin      19      38.3    38.2  1800     0.219 
+15 tmin      20      38.3    38.7  1800    -1.14  
+
+Overall:
+# A tibble: 1 × 4
+  blend_mse own_mse     n pct_change
+      <dbl>   <dbl> <dbl>      <dbl>
+1      35.5    35.5 27000     -0.191
+
+==== Day-16 shrinkage vs base forecast (grouping 'target_day'), 15 airports, days 16-20, 10-year LOYO ====
+By target:
+# A tibble: 3 × 5
+  target blend_mse own_mse     n pct_change
+  <chr>      <dbl>   <dbl> <dbl>      <dbl>
+1 tmax        47.5    47.4  9000     0.0917
+2 tmean       29.7    29.6  9000     0.277 
+3 tmin        29.6    29.5  9000     0.409 
+
+By target x day:
+# A tibble: 15 × 6
+   target   day blend_mse own_mse     n pct_change
+   <chr>  <dbl>     <dbl>   <dbl> <dbl>      <dbl>
+ 1 tmax      16      23.2    23.2  1800     0     
+ 2 tmax      17      41.4    41.1  1800     0.817 
+ 3 tmax      18      54.0    54.1  1800    -0.133 
+ 4 tmax      19      55.7    56.0  1800    -0.439 
+ 5 tmax      20      62.9    62.7  1800     0.318 
+ 6 tmean     16      11.6    11.6  1800     0     
+ 7 tmean     17      24.7    24.3  1800     1.57  
+ 8 tmean     18      34.3    34.2  1800     0.244 
+ 9 tmean     19      37.5    37.5  1800     0.0201
+10 tmean     20      40.6    40.6  1800    -0.153 
+11 tmin      16      13.9    13.9  1800     0     
+12 tmin      17      25.0    24.7  1800     1.19  
+13 tmin      18      32.3    32.0  1800     0.762 
+14 tmin      19      38.4    38.2  1800     0.592 
+15 tmin      20      38.6    38.7  1800    -0.417 
+
+Overall:
+# A tibble: 1 × 4
+  blend_mse own_mse     n pct_change
+      <dbl>   <dbl> <dbl>      <dbl>
+1      35.6    35.5 27000      0.231
+
+==== Overall comparison across groupings ====
+# A tibble: 2 × 5
+  blend_mse own_mse     n pct_change grouping  
+      <dbl>   <dbl> <dbl>      <dbl> <chr>     
+1      35.5    35.5 27000     -0.191 target    
+2      35.6    35.5 27000      0.231 target_day
+
+wrote outputs to /Users/svmay/Projects/classes/stat600/final_project/STATS600_Project/outputs/blend_full_network_imputed_net5

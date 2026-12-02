@@ -58,19 +58,22 @@ lambda_grid <- 10^seq(3, -3, length.out = 55)   # inner-CV grid for the shrinkag
 
 lambda_cols <- sprintf("p%02d", 1:16)
 
-# ---- Load: the full-model forecast at its chosen lambda, plus the observed value, for each cell x year ----------
+# ---- Load: the base-model forecast at its chosen lambda, plus the observed value, for each cell x year ----------
+# Which base estimator to shrink: "full" (126 per source, default) or "net5" (5 per source). Override with BLEND_MODEL.
+base_model <- Sys.getenv("BLEND_MODEL", "full")
+message("base model: ", base_model)
 loyo_types <- cols(airport = "c", model = "c", target = "c", h = "i", test_year = "i", origin = "D", .default = "d")
 choice <- read_csv(file.path(base_dir, "lambda_choice.csv"),
                    col_types = cols(.default = "c", i_loyo = "i", i_final = "i")) |>
-  filter(model == "full") |>
+  filter(model == base_model) |>
   distinct(target, h, i_final)                        # base lambda position is pooled per (target,h), constant over years
 
-# the pNN column holding the full model's deployed forecast for a (target,h)
+# the pNN column holding the base model's deployed forecast for a (target,h)
 pick_col <- function(tg, hh) lambda_cols[choice$i_final[choice$target == tg & choice$h == as.integer(hh)]]
 
 load_airport <- function(ap) {
   d <- read_csv(file.path(base_dir, "loyo", paste0(ap, ".csv")), col_types = loyo_types) |>
-    filter(model == "full", target %in% targets, h %in% horizons, test_year %in% years)
+    filter(model == base_model, target %in% targets, h %in% horizons, test_year %in% years)
   d |>
     mutate(month = month(origin),
            fcol  = map2_chr(target, h, pick_col),
