@@ -68,11 +68,11 @@
 \small
 \begin{enumerate}
   \item \textbf{The data needed cleaning.} Readings of 621{,}207\,\degF, 1{,}000\,mph winds, cloud cover $-398$;
-        one-day spikes $>35$\,\degF\ from both neighbours (e.g.\ 136\,\degF\ in February) set to missing. Most of the data was fine. The two biggest problem airports were ORD, EWR, and MOT were the biggest problem airports. We dropped \texttt{gust\_max} due to missing values.
+        one-day spikes $>35$\,\degF\ from both neighbours (e.g.\ 136\,\degF\ in February) set to missing. Most of the data was fine. The two biggest problem airports were ORD, EWR, and MYR were the biggest problem airports. We dropped \texttt{gust\_max} due to missing values.
   
   \item \textbf{Basic Collinearity.} The mean, max, and min of each variable are highly correlated. We tried two approach: apply PCA to mean, max, and min and use the first PC as a feature, or use only the mean. Both approaches performed similarly. We used the mean for interpretability.
 
-  \item \textbf{Dealing with missing data.} We zeroed out missing values in the data. When testing models later on we found that results for training on zero imputed data and testing only complete data were negligible.
+  \item \textbf{Dealing with missing data.} Gaps of up to 3 days are filled by carrying the last value forward. Missing values at \emph{network} airports are set to their climatology (a departure of 0). A forecast whose own 15-day window still has a gap is not scored: 0.2\% of target-airport forecasts, 1.2\% over all 98 airports (details later).
 \end{enumerate}
 \end{frame}
 % ---------------------------------------------------------------- 
@@ -188,7 +188,7 @@ LASSO $+$ network (126/source)  & 37.3 \\
 \textbf{LASSO $+$ network (5/source)} & \textbf{37.0} \\
 \bottomrule
 \end{tabular}\\[0.5em]
-\scriptsize Network $=$ the other 14 target airports. Average over days 16--20 and the 3 temperatures.
+\scriptsize Network $=$ the other 93 airports. Average over days 16--20 and the 3 temperatures.
 \end{columns}
 \end{frame}
 % ----------------------------------------------------------------
@@ -240,8 +240,44 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
   \item \textbf{Network:} at each target airport $s$ --- mean temp.\ on days 15, 14 and 5-day mean;
         sea-level pressure on days 15, 14
   \item $\lambda$: one value per $(T,h)$, pooled over airports, chosen on the \emph{other} held-out years
-  \item Forecast $=$ climatology $+$ predicted departure; missing input $\to$ climatology
+  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\to$ climatology (departure 0)
 \end{itemize}
+\end{frame}
+
+% ----------------------------------------------------------------
+% Numbers: outputs/lasso_full_network/loyo (net5 rows) and outputs/lasso_full_network_98/loyo;
+% raw-data gaps from data/weather_clean_collin_none.rda.
+\begin{frame}{Missing data: which forecasts are scored}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\textbf{The rule}\\[0.3em]
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item \textbf{Own window:} gaps of $\le$\,3 days are filled by carrying the last value forward. A longer gap, or a
+        missing \emph{first} day of the window (nothing earlier to carry), means no forecast for that origin.
+  \item \textbf{Network:} a missing source value is set to 0, i.e.\ climatology (748 of 6.9M values).
+  \item \textbf{Response:} must be observed on day $15+h$.
+  \item Every model, and the climatology baseline, is scored on the \emph{same} origins, so all comparisons are paired.
+\end{itemize}
+\column{0.50\textwidth}
+\textbf{Forecasts scored, per model}\\[0.3em]
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Scored & Missing \\
+\midrule
+15 target airports & 26{,}940 / 27{,}000 & 0.2\% \\
+All 98 airports    & 174{,}357 / 176{,}400 & 1.2\% \\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\scriptsize Airports $\times$ 3 temperatures $\times$ 5 days $\times$ 120 months.\par}
+\vspace{0.6em}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item \textbf{Targets:} 4 months missing (BOS, DTW, EYW $\times$ 2).
+  \item \textbf{All 98:} mostly station outages, e.g.\ MYR 2010--14 (precipitation missing on 83\% of days), ORD
+        2008--10, TTN 2005--07.
+  \item Dropping MYR, ORD and TTN moves the 98- vs.\ 15-source difference by $\le$\,0.05\,\MSEu\ on every day.
+\end{itemize}
+\end{columns}
 \end{frame}
 
 % ================================================================
@@ -424,7 +460,7 @@ own-window coefficients.\par}
   \item \textbf{Cost:} Experimentation was limited at the end by the computational cost. The final model took about 15 minutes to fit on great lakes at a cost of about $2.00$ USD.
   \item \textbf{Covariate selection:} We believe that higher covariate counts given to the LASSO would have been beneficial, but we believe that the collinearity and size of to covariate set likely were to be more noise than signal in computation. It also likely lead to excess instability of fitting. Simplicity was the major rationale for using the 5 covariates per source.
   \item \textbf{eBIC:} Although not discussed in the presentation, we also feed all $\approx 40{,}000$ covariates into a forward stepwise selection with eBIC, which is a BIC adjust for high-dimensionality. This worked perhaps surprising well but was not as good as the LASSO. It shrunk even more aggressively than the LASSO.
-  \item \textbf{Validation:} We are going to impute missing values with method TBD for the validation data. As noted earlier, we found that the zero imputation method seemed negligible in terms of performance, so we expect or at least hope that using a different imputation method will not have a large effect on the performance of the model.
+  \item \textbf{Validation:} Our LOYO scores cover only origins with a complete own window, but every validation origin needs a forecast. We will impute own-window gaps longer than 3 days with method TBD. Only 0.2\% of target-airport origins were affected in 2005--2014, so we expect the choice to have little effect on overall MSE.
 \end{itemize}
 \end{frame}
 

@@ -3,10 +3,11 @@
 #   <out_dir>/lambda_choice.csv
 #   <out_dir>/weights/<AP>.csv   non-zero final weights at the chosen grid position
 #   <out_dir>/fit_summary.csv
-# with out_dir set by FULLNET_SOURCES as in fit_full_network.R (outputs/lasso_full_network or ..._98).
+# with out_dir set by FULLNET_SOURCES and FULLNET_IMPUTE as in fit_full_network.R (outputs/lasso_full_network, ..._98,
+# and either with the suffix _imputed).
 #
 # Usage, from the repository root:
-#   [FULLNET_SOURCES=all] RENV_PROJECT=$PWD Rscript --no-init-file FinalModel/collect_full_network.R
+#   [FULLNET_SOURCES=all] [FULLNET_IMPUTE=1] RENV_PROJECT=$PWD Rscript --no-init-file FinalModel/collect_full_network.R
 
 project <- normalizePath(Sys.getenv("RENV_PROJECT", getwd()))
 Sys.setenv(RENV_PROJECT = project)

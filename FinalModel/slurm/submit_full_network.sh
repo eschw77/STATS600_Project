@@ -8,6 +8,9 @@
 #   bash FinalModel/slurm/submit_full_network.sh YOUR_ACCOUNT          # all airports
 #   bash FinalModel/slurm/submit_full_network.sh YOUR_ACCOUNT 1-2      # a two-airport trial run
 # R_MODULE selects the R module (default: the site default "R"); e.g. R_MODULE=R/4.5.0 bash ...
+# FULLNET_IMPUTE=1 imputes missing own-window values (see full_network_pipeline.R) and writes to
+# outputs/lasso_full_network_imputed/ instead, with job names fullnet-*-imputed; e.g.
+#   FULLNET_IMPUTE=1 bash FinalModel/slurm/submit_full_network.sh YOUR_ACCOUNT
 
 set -eo pipefail
 account="${1:?usage: submit_full_network.sh <slurm account> [array spec]}"
@@ -26,15 +29,22 @@ module load "${R_MODULE:-R}"
 n=$(Rscript --no-init-file -e 'e <- new.env(); load("data/weather_clean_collin_none.rda", envir = e); cat(length(e$airports))')
 array="${2:-1-$n}"
 export R_MODULE
+export FULLNET_IMPUTE="${FULLNET_IMPUTE:-0}"   # read by full_network_pipeline.R inside every job (--export=ALL)
+case "$FULLNET_IMPUTE" in
+  0) suffix=""; out="outputs/lasso_full_network" ;;
+  1) suffix="-imputed"; out="outputs/lasso_full_network_imputed" ;;
+  *) echo "FULLNET_IMPUTE must be 0 or 1, not '$FULLNET_IMPUTE'" >&2; exit 1 ;;
+esac
 
-fit=$(sbatch --parsable --account="$account" --array="$array%40" --export=ALL FinalModel/slurm/fit_full_network.sbatch)
-echo "stage 1: job $fit, array $array of $n airports (at most 40 at once)"
+fit=$(sbatch --parsable --account="$account" --array="$array%40" --export=ALL \
+      --job-name="fullnet-fit$suffix" FinalModel/slurm/fit_full_network.sbatch)
+echo "stage 1: job $fit, array $array of $n airports (at most 40 at once), FULLNET_IMPUTE=$FULLNET_IMPUTE"
 if [[ -z "$2" ]]; then
   collect=$(sbatch --parsable --account="$account" --dependency=afterok:"$fit" --export=ALL \
-            FinalModel/slurm/collect_full_network.sbatch)
+            --job-name="fullnet-collect$suffix" FinalModel/slurm/collect_full_network.sbatch)
   echo "stage 2: job $collect, starts when every stage-1 task has succeeded"
 else
   echo "stage 2 not submitted for a partial array; when all airports are done, run:"
-  echo "  sbatch --account=$account FinalModel/slurm/collect_full_network.sbatch"
+  echo "  FULLNET_IMPUTE=$FULLNET_IMPUTE sbatch --account=$account --export=ALL --job-name=fullnet-collect$suffix FinalModel/slurm/collect_full_network.sbatch"
 fi
-echo "logs: $PWD/logs/   progress: squeue -u \$USER"
+echo "outputs: $PWD/$out/   logs: $PWD/logs/fullnet-*$suffix-*   progress: squeue -u \$USER"

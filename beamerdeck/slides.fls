@@ -2,7 +2,7 @@ PWD /Users/evanschw/git/STATS600_Project/beamerdeck
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT slides.tex
+INPUT /Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex
 OUTPUT slides.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/beamer/beamer.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/beamer/beamer.cls
@@ -453,6 +453,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/sansmathaccent/mathker
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/sansmathaccent/mathkerncmssi8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/sansmathaccent/mathkerncmssi8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssi10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmssbx10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmss9.tfm

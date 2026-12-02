@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796169192.86694 "slides.tex" "slides.pdf" "slides" 1796169195.00368 0
+["pdflatex"] 1796171394.17248 "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" "slides.pdf" "slides" 1796171399.0323 0
+  "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" 1796171393.84712 23447 3eb1b0981798391bdcee07e98398fd47 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcss0800.tfm" 1136768653 1536 16418351df4369b7cef8f784ccb87a85 ""
@@ -305,10 +306,10 @@
   "images/own_selection_maxtemp.png" 1796167981.14461 448256 792c3679e625cafc974494d0ec090b63 ""
   "images/seasonal_error_by_year.png" 1796166664.15503 228543 d1ed91cf03315410ce140f0abc1faf2e ""
   "images/skill_by_lead.png" 1796167981.10759 140553 fcac4b9ce9105db69d72043a47176db3 ""
-  "slides.aux" 1796169194.90389 3141 668493fae825f610e4235030fa385d8f "pdflatex"
-  "slides.nav" 1796169194.90459 2132 fd3c6a4646f7c99e92f38a847e2deaad "pdflatex"
-  "slides.out" 1796169193.44528 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "slides.tex" 1796169192.02063 21579 48019426e0668b41f47be56cd512b103 ""
+  "slides.aux" 1796171398.85004 3270 ee2425500d130fdf7e2ebe1bbaa610ad "pdflatex"
+  "slides.nav" 1796171398.8519 2225 384b42eb38cccdfce5e4adca2b1bb88f "pdflatex"
+  "slides.out" 1796171395.70948 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "slides.tex" 1796171393.84712 23447 3eb1b0981798391bdcee07e98398fd47 ""
   (generated)
   "slides.aux"
   "slides.log"

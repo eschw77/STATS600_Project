@@ -10,6 +10,20 @@
 # The "all" run skips `own`: it does not use the network, so its fits are those of the target run. The two runs write
 # to separate directories, so neither can overwrite the other.
 #
+# Missing own-window values, chosen by the environment variable FULLNET_IMPUTE when this file is sourced:
+#   0 (default)  gaps of up to max_fill days carried forward; an origin whose own window is still incomplete is
+#                neither trained on nor forecast (the committed outputs)
+#   1            every origin with an observed target is forecast. Four rules, in order, on the own window:
+#                  1. a gap of up to max_fill days at the START of the window is filled backward from its first
+#                     observed day (training rows too: such windows now count as complete);
+#                  2. a k-day mean averages the observed days among its k;
+#                  3. a lag that is still missing, or a mean with no observed day, takes the mean of the window's
+#                     observed days;
+#                  4. anything still missing (the whole window) is set to 0, the variable's climatology, as the
+#                     network block already does.
+#                Rules 2-4 only reach test rows: training still uses windows complete after rule 1, whose features
+#                they leave unchanged. The network block is unchanged. out_dir gets the suffix "_imputed".
+#
 # Outputs, under out_dir:
 #   loyo/<AP>.csv        held-out 15th-of-month forecasts of every fold at all n_lambda grid positions (p01..p16)
 #   paths/<AP>.rds       final (all-years) models' full coefficient paths and the per-fit summary. Cluster only
@@ -37,6 +51,7 @@ lambda_min_ratio <- 1e-3                         # ... from lambda_max down to 1
 min_train_rows   <- 1000                         # skip a fit with fewer complete training origins than this
 net5_keep        <- c("tmean_l0", "tmean_l1", "tmean_avg5", "slp_mean_l0", "slp_mean_l1")   # the Section 5 block
 network_sources  <- match.arg(Sys.getenv("FULLNET_SOURCES", "target"), c("target", "all"))
+impute_own       <- match.arg(Sys.getenv("FULLNET_IMPUTE", "0"), c("0", "1")) == "1"
 estimator_sets   <- list(target = c(own  = "LASSO own window",
                                     net5 = "LASSO + network, 5 per source",
                                     full = "LASSO + network, 126 per source"),
@@ -50,7 +65,10 @@ n_cores          <- local({
   else if (.Platform$OS.type == "windows") 1
   else max(1, min(8, parallel::detectCores() - 1))
 })
-out_dir          <- out_dirs[[network_sources]]
+out_dir_of       <- function(sources = network_sources, impute = impute_own) {
+  paste0(out_dirs[[sources]], if (impute) "_imputed" else "")
+}
+out_dir          <- out_dir_of()
 csv_ext          <- ".csv"                       # ".csv.gz" writes gzip-compressed CSVs (~1/3 the size); readr reads both
 pred_digits      <- 3                            # stored forecasts are rounded to 0.001 °F
 
@@ -58,7 +76,7 @@ ratio_grid  <- lambda_min_ratio^seq(0, 1, length.out = n_lambda)   # lambda / la
 lambda_cols <- sprintf("p%02d", seq_len(n_lambda))                 # forecast columns of loyo/<AP>.csv
 
 # fill_window, harmonics, season_basis, window_features, fit_normals, normal_at, departures, span_ok, pad,
-# path_predict: unchanged from LassoDepartureModel.ipynb. They read the settings above.
+# path_predict: from LassoDepartureModel.ipynb, unchanged when FULLNET_IMPUTE=0. They read the settings above.
 source("lasso_departure_helpers.R")
 
 out_path <- function(kind, ap = NULL, root = out_dir) {
@@ -93,7 +111,7 @@ net_vars <- vars                             # every source gets the own-window 
 net_features <- function(s, excl) {
   d <- filter(data_sets[[fit_ds]]$daily, airport == s) |> select(date, all_of(net_vars))
   stopifnot("days must be consecutive" = all(diff(d$date) == 1))
-  f <- window_features(departures(d, fit_normals(d, net_vars, excl)), net_vars)
+  f <- window_features(departures(d, fit_normals(d, net_vars, excl)), net_vars)   # network gaps: 0 below, either way
   bind_cols(origin = d$date[window_days:nrow(d)], rename_with(f, \(x) paste0("net_", s, "_", x)))
 }
 
@@ -148,7 +166,7 @@ airport_inputs <- function(ap, net) {
            eval       = mday(origin) == window_days,        # the task's format: origin on the 15th
            first_year = year(origin - (window_days - 1)),
            last_year  = year(origin + max(horizons)))
-  raw_feats <- map(set_names(datasets), \(ds) window_features(raw[[ds]], data_sets[[ds]]$vars))
+  raw_feats <- map(set_names(datasets), \(ds) window_features(raw[[ds]], data_sets[[ds]]$vars, leading = impute_own))
   my_net    <- net$cols[!str_starts(net$cols, paste0("net_", ap, "_"))]   # a target airport excludes itself
   list(ap       = ap,
        d        = raw[[fit_ds]],
@@ -165,11 +183,12 @@ airport_inputs <- function(ap, net) {
 fit_fold <- function(inp, test_year, net) {
   excl  <- if (test_year == 0L) integer(0) else test_year
   coefs <- fit_normals(inp$d, vars, excl)
-  Xdep  <- as.matrix(window_features(departures(inp$d, coefs), vars))
+  Xdep  <- as.matrix(window_features(departures(inp$d, coefs), vars, leading = impute_own, fill_mean = impute_own))
   N     <- net$M[[as.character(test_year)]][inp$net_row, inp$my_net, drop = FALSE]
   N[is.na(N)] <- 0                                         # origins outside the network table: climatology
   tr0   <- inp$complete & span_ok(inp$base, excl)
-  te0   <- inp$complete & inp$base$eval & inp$base$year == test_year
+  te0   <- (impute_own | inp$complete) & inp$base$eval & inp$base$year == test_year
+  if (impute_own) Xdep[is.na(Xdep)] <- 0                  # rule 4, test rows only (training rows are complete)
   # Columns constant over the training rows carry only rounding noise after deseasonalising: zero them (see
   # LassoDepartureModel.ipynb, MIA vis_max)
   Xdep[, apply(inp$Xraw[tr0, , drop = FALSE], 2, \(x) max(x) - min(x) < 1e-8)] <- 0
