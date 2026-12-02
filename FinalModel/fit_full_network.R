@@ -4,9 +4,10 @@
 # FULLNET_SOURCES picks the variant (see full_network_pipeline.R):
 #   unset or "target"  15 target airports as sources, out_dir outputs/lasso_full_network     (slurm/*_full_network.*)
 #   "all"              all 98 airports as sources,    out_dir outputs/lasso_full_network_98  (slurm/*_full_network_98.*)
+# FULLNET_IMPUTE=1 imputes missing own-window values (rules in full_network_pipeline.R) and appends "_imputed" to out_dir.
 #
 # Usage, from the repository root:
-#   [FULLNET_SOURCES=all] RENV_PROJECT=$PWD Rscript --no-init-file FinalModel/fit_full_network.R <array index | airport code> [--force]
+#   [FULLNET_SOURCES=all] [FULLNET_IMPUTE=1] RENV_PROJECT=$PWD Rscript --no-init-file FinalModel/fit_full_network.R <array index | airport code> [--force]
 # An airport whose outputs already exist is skipped unless --force is given.
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -26,7 +27,8 @@ if (airport_done(ap) && !"--force" %in% args) {
 }
 
 t0 <- Sys.time()
-cat(ap, ": network sources =", network_sources, "(", length(source_airports), "airports ), estimators",
+cat(ap, ": network sources =", network_sources, "(", length(source_airports), "airports ), impute own window =", impute_own,
+    ", estimators",
     paste(names(estimators), collapse = " "), ", writing to", normalizePath(out_dir, mustWork = FALSE), "\n")
 cat(ap, ": building the network block on", n_cores, "cores\n")
 net <- build_network()

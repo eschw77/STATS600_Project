@@ -18,3 +18,7 @@ outputs/stacked_departure/folds/
 
 # 98-airport-network LASSO coefficient paths (cluster only, like outputs/lasso_full_network/paths/).
 outputs/lasso_full_network_98/paths/
+
+# Imputed-input runs (FULLNET_IMPUTE=1): coefficient paths, cluster only like the runs above.
+outputs/lasso_full_network_imputed/paths/
+outputs/lasso_full_network_98_imputed/paths/

@@ -1,0 +1,121 @@
+airports,set,model,h,n,MSE,skill
+All 98 airports,"complete-window run, committed set",seasonal only,1,34871,68.47467185010467,0
+All 98 airports,"complete-window run, committed set",seasonal only,2,34872,66.85576174131108,0
+All 98 airports,"complete-window run, committed set",seasonal only,3,34871,65.50077639465458,0
+All 98 airports,"complete-window run, committed set",seasonal only,4,34871,60.93195044721974,0
+All 98 airports,"complete-window run, committed set",seasonal only,5,34872,60.33018689444252,0
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",1,34871,17.55690035622724,0.7436000804113324
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",2,34872,32.91326638956755,0.5076973841548499
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",3,34871,46.225679378968195,0.2942728021962713
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",4,34871,51.782420244472476,0.1501598116520616
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",5,34872,54.98493698419935,0.08859992294728924
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",1,34871,17.651910438415875,0.7422125588705704
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",2,34872,33.919896110518465,0.49264064566691046
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",3,34871,47.816823340053325,0.2699808159227318
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",4,34871,53.570209796191676,0.12081905465023524
+All 98 airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",5,34872,56.876038879473505,0.0572540579231523
+All 98 airports,"imputed run, committed set",seasonal only,1,34871,68.47467185010467,0
+All 98 airports,"imputed run, committed set",seasonal only,2,34872,66.85576174131108,0
+All 98 airports,"imputed run, committed set",seasonal only,3,34871,65.50077639465458,0
+All 98 airports,"imputed run, committed set",seasonal only,4,34871,60.93195044721974,0
+All 98 airports,"imputed run, committed set",seasonal only,5,34872,60.33018689444252,0
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",1,34871,17.551947218433654,0.7436724157385382
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",2,34872,32.91324492326221,0.5076977052386994
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",3,34871,46.21178570531387,0.2944849168370294
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",4,34871,51.78099926692667,0.15018313238175063
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",5,34872,54.98264074033609,0.08863798422277114
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",1,34871,17.661885975710472,0.7420668767223384
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",2,34872,33.921193961430376,0.49262123296592386
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",3,34871,47.777196989102684,0.2705857912090076
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",4,34871,53.574407462705395,0.12075016359254032
+All 98 airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",5,34872,56.92553487938748,0.056433639448391526
+All 98 airports,"imputed run, newly forecast only",seasonal only,1,378,74.02624643650795,0
+All 98 airports,"imputed run, newly forecast only",seasonal only,2,381,53.782814837270344,0
+All 98 airports,"imputed run, newly forecast only",seasonal only,3,381,57.30754996587926,0
+All 98 airports,"imputed run, newly forecast only",seasonal only,4,378,43.71282355555555,0
+All 98 airports,"imputed run, newly forecast only",seasonal only,5,378,40.30388136507936,0
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",1,378,23.04135656084656,0.688740714678691
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",2,381,31.520686076115485,0.41392643409447727
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",3,381,36.50089406036745,0.3630700652514377
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",4,378,37.87725511375661,0.1334978609739632
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",5,378,38.58566731481481,0.042631478459870364
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",1,378,22.4413149021164,0.6968465107660937
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",2,381,29.98591188976378,0.44246295065642083
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",3,381,37.20724214698163,0.3507444975551266
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",4,378,37.554934952380954,0.1408714446310797
+All 98 airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",5,378,37.52213874603175,0.06901922407547101
+All 98 airports,"imputed run, all origins",seasonal only,1,35249,68.53420531754092,0
+All 98 airports,"imputed run, all origins",seasonal only,2,35253,66.7144746800556,0
+All 98 airports,"imputed run, all origins",seasonal only,3,35252,65.41222484383866,0
+All 98 airports,"imputed run, all origins",seasonal only,4,35249,60.74729755025675,0
+All 98 airports,"imputed run, all origins",seasonal only,5,35250,60.11543672451064,0
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",1,35249,17.610814043916143,0.743036138489976
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",2,35253,32.898194717016985,0.506880705052573
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",3,35252,46.10683138451719,0.29513433468147643
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",4,35249,51.631899567931,0.15005437854720205
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",5,35250,54.8068093657305,0.08830722436747551
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",1,35249,17.713139178189454,0.7415430864614421
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",2,35253,33.8786630429467,0.4921842193104343
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",3,35252,47.66295800138999,0.2713447965548067
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",4,35249,53.40261930959744,0.12090543179444302
+All 98 airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",5,35250,56.717464418723395,0.05652412243728744
+15 target airports,"complete-window run, committed set",seasonal only,1,5388,60.43489093856718,0
+15 target airports,"complete-window run, committed set",seasonal only,2,5388,61.12088796065331,0
+15 target airports,"complete-window run, committed set",seasonal only,3,5388,58.075396374164825,0
+15 target airports,"complete-window run, committed set",seasonal only,4,5388,51.61530412416481,0
+15 target airports,"complete-window run, committed set",seasonal only,5,5388,51.816559596139555,0
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",1,5388,16.32939341796585,0.7298018882078421
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",2,5388,30.14102511822568,0.506862119908516
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",3,5388,40.28009145230141,0.30641727879415315
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",4,5388,43.97519124480326,0.14802030151721346
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 5 per source",5,5388,47.34266851150705,0.08634095199492597
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",1,5388,16.925013987750553,0.7199463137121396
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",2,5388,31.775152799183374,0.48012612611847705
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",3,5388,42.342112604491454,0.2709113454569966
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",4,5388,46.00675617520417,0.10866056190367146
+15 target airports,"complete-window run, committed set","LASSO + 98-airport network, 126 per source",5,5388,49.348418246844844,0.04763228914716666
+15 target airports,"imputed run, committed set",seasonal only,1,5388,60.43489093856718,0
+15 target airports,"imputed run, committed set",seasonal only,2,5388,61.12088796065331,0
+15 target airports,"imputed run, committed set",seasonal only,3,5388,58.075396374164825,0
+15 target airports,"imputed run, committed set",seasonal only,4,5388,51.61530412416481,0
+15 target airports,"imputed run, committed set",seasonal only,5,5388,51.816559596139555,0
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",1,5388,16.324231799368967,0.72988729613225
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",2,5388,30.13051736525612,0.507034037452913
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",3,5388,40.271607479584276,0.3065633642838238
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",4,5388,43.97577372754269,0.1480090164390896
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 5 per source",5,5388,47.33990257795101,0.08639433133113816
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",1,5388,16.921339828507797,0.7200071090438709
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",2,5388,31.770109083333338,0.4802086464485692
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",3,5388,42.26383495898292,0.27225920789781766
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",4,5388,46.012637184484035,0.10854662264903259
+15 target airports,"imputed run, committed set","LASSO + 98-airport network, 126 per source",5,5388,49.371231038604314,0.047192028505833594
+15 target airports,"imputed run, newly forecast only",seasonal only,1,12,13.868673250000004,0
+15 target airports,"imputed run, newly forecast only",seasonal only,2,12,14.540729000000002,0
+15 target airports,"imputed run, newly forecast only",seasonal only,3,12,33.343159166666666,0
+15 target airports,"imputed run, newly forecast only",seasonal only,4,12,50.15637816666667,0
+15 target airports,"imputed run, newly forecast only",seasonal only,5,12,126.71975375,0
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",1,12,6.417914749999999,0.537236573801319
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",2,12,7.847488916666668,0.46030980175294745
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",3,12,16.713731749999997,0.4987358076522994
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",4,12,37.42078391666665,0.2539177411829936
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 5 per source",5,12,112.43955166666669,0.11269120765106688
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",1,12,3.774332916666667,0.727851911381165
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",2,12,7.166889333333332,0.5071162296379136
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",3,12,20.76579758333333,0.37720965552379304
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",4,12,36.03037475,0.281639223823674
+15 target airports,"imputed run, newly forecast only","LASSO + 98-airport network, 126 per source",5,12,114.71125574999998,0.09476421508592159
+15 target airports,"imputed run, all origins",seasonal only,1,5400,60.33141045481482,0
+15 target airports,"imputed run, all origins",seasonal only,2,5400,61.01737649629631,0
+15 target airports,"imputed run, all origins",seasonal only,3,5400,58.020435847037035,0
+15 target airports,"imputed run, all origins",seasonal only,4,5400,51.61206206648148,0
+15 target airports,"imputed run, all origins",seasonal only,5,5400,51.98301113870371,0
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",1,5400,16.302217761481483,0.7297888837906248
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",2,5400,30.08099952425926,0.5070092938839292
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",3,5400,40.21925664462963,0.3068087811221857
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",4,5400,43.96120708351852,0.14823773119368677
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 5 per source",5,5400,47.48456846481482,0.08653678529483244
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",1,5400,16.89212425759259,0.7200111164275873
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",2,5400,31.71543526166667,0.48022289579113964
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",3,5400,42.21606154259258,0.2723932365160189
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",4,5400,45.99045437907407,0.10892042406998226
+15 target airports,"imputed run, all origins","LASSO + 98-airport network, 126 per source",5,5400,49.51643109351853,0.047449733887168
