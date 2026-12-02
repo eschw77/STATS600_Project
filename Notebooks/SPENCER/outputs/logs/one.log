@@ -1,0 +1,7 @@
+[k=1] cache path: lasso_widened__h1__e4d6bcb651b017c1.joblib  exists=True
+[lasso-cache] loaded lasso_widened fit from cache (target=tmean, n_harmonics=1, exclude_years=(2013, 2014)): lasso_widened__h1__e4d6bcb651b017c1.joblib
+[k=1] loaded_from_cache=True MSE=34.313 took=0.8s
+[k=2] cache path: lasso_widened__h2__bfb308c0c482eaaf.joblib  exists=True
+[lasso-cache] loaded lasso_widened fit from cache (target=tmean, n_harmonics=2, exclude_years=(2013, 2014)): lasso_widened__h2__bfb308c0c482eaaf.joblib
+[k=2] loaded_from_cache=True MSE=33.189 took=0.4s
+[k=4] cache path: lasso_widened__h4__cda675b4f5ce8db3.joblib  exists=True

@@ -22,3 +22,7 @@ outputs/lasso_full_network_98/paths/
 # Imputed-input runs (FULLNET_IMPUTE=1): coefficient paths, cluster only like the runs above.
 outputs/lasso_full_network_imputed/paths/
 outputs/lasso_full_network_98_imputed/paths/
+
+Notebooks/SPENCER/__pycache__/
+Notebooks/SPENCER/.venv/
+Notebooks/SPENCER/outputs/lasso_cache/

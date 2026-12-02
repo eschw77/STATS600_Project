@@ -41,9 +41,13 @@ suppressPackageStartupMessages({
   library(glmnet)
 })
 
-base_dir  <- "outputs/lasso_full_network_98"
-out_dir   <- "outputs/blend_full_network"
+# Source of the cached base forecasts and where to write; override with BLEND_BASE / BLEND_OUT.
+# Default is the complete-case full-network cache; set BLEND_BASE=outputs/lasso_full_network_98_imputed to use the
+# imputed cache (and point BLEND_OUT at a separate directory so the two runs do not overwrite each other).
+base_dir  <- Sys.getenv("BLEND_BASE", "outputs/lasso_full_network_98")
+out_dir   <- Sys.getenv("BLEND_OUT",  "outputs/blend_full_network")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+message("base: ", base_dir, "  ->  out: ", out_dir)
 
 target_airports <- c("ABQ","ATL","BOS","DEN","DFW","DLH","DTW","EYW","IAD","LAN","LAX","SEA","SFO","SLC","TVC")
 targets   <- c("tmax","tmean","tmin")
