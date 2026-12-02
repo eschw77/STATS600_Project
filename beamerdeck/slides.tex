@@ -469,7 +469,7 @@ own-window coefficients.\par}
   \item \textbf{Cost:} Experimentation was limited at the end by the computational cost. The final model took about 15 minutes to fit on great lakes at a cost of about $2.00$ USD.
   \item \textbf{Covariate selection:} We believe that higher covariate counts given to the LASSO would have been beneficial, but we believe that the collinearity and size of to covariate set likely were to be more noise than signal in computation. It also likely lead to excess instability of fitting. Simplicity was the major rationale for using the 5 covariates per source.
   \item \textbf{eBIC:} Although not discussed in the presentation, we also feed all $\approx 40{,}000$ covariates into a forward stepwise selection with eBIC, which is a BIC adjust for high-dimensionality. This worked perhaps surprising well but was not as good as the LASSO. It shrunk even more aggressively than the LASSO.
-  \item \textbf{Validation:} Every validation origin needs a forecast, so own-window gaps are imputed. Earlier forecasts change by $\le$\,0.08\,\MSEu; the 1.1\% newly forecast origins keep the model's skill.
+  \item \textbf{Validation:} Earlier forecasts change by $\le$\,0.08\,\MSEu when we refit the final model with imputation. Thus, we believe it is reasonable to assume our final model will be robust to the validation data. However, that depends on how many missing values there are in the validation set. 
 \end{itemize}
 \end{frame}
 
