@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796253335.79204 "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" "slides.pdf" "slides" 1796253337.40274 0
-  "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" 1796253333.90198 20827 57265ec362c3cd4916be71496c8577ec ""
+["pdflatex"] 1796254712.97652 "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" "slides.pdf" "slides" 1796254714.67751 0
+  "/Users/evanschw/git/STATS600_Project/beamerdeck/slides.tex" 1796254712.79621 21003 15340d5c8ae999865356c5576c9912da ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcss0800.tfm" 1136768653 1536 16418351df4369b7cef8f784ccb87a85 ""
@@ -297,10 +297,10 @@
   "images/mse_recent_vs_loyo.png" 1796177213.94769 139059 7b3633b9113beaf1af395fdd63969470 ""
   "images/network_gain.png" 1796177214.2834 60330 624cb9e65e5604bd5a99675a3c6bb410 ""
   "images/seasonal_error_by_year.png" 1796177214.07089 177562 304821186031ee1ab0807f481869869a ""
-  "slides.aux" 1796253337.33494 2625 8a097b126bbff294b7b17f65f55cb0e3 "pdflatex"
-  "slides.nav" 1796253337.33549 1760 fe54d4138ba0be3d51ab98762e00407d "pdflatex"
-  "slides.out" 1796253336.29478 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "slides.tex" 1796253333.90198 20827 57265ec362c3cd4916be71496c8577ec ""
+  "slides.aux" 1796254714.60883 2625 8a097b126bbff294b7b17f65f55cb0e3 "pdflatex"
+  "slides.nav" 1796254714.60942 1760 fe54d4138ba0be3d51ab98762e00407d "pdflatex"
+  "slides.out" 1796254713.53751 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "slides.tex" 1796254712.79621 21003 15340d5c8ae999865356c5576c9912da ""
   (generated)
   "slides.aux"
   "slides.log"

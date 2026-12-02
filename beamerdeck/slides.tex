@@ -287,9 +287,10 @@ All 98 airports    & 176{,}253 / 176{,}400 & 1.1\% \\
 % ================================================================
 
 % ----------------------------------------------------------------
+% SE in brackets: SD of the 10 held-out years' MSEs / sqrt(10), from the LOYO forecasts (net5, imputed) at the pooled lambda.
 \begin{frame}{Accuracy on the target airports}
 \small
-LOYO MSE (\MSEu) of the final model on the 15 target airports, skill vs.\ seasonality in brackets
+LOYO MSE (\MSEu) of the final model, 15 target airports (SE, clustered by held-out year)
 \vspace{0.4em}
 
 \centering
@@ -298,11 +299,12 @@ LOYO MSE (\MSEu) of the final model on the 15 target airports, skill vs.\ season
 \toprule
  & Day 16 & Day 17 & Day 18 & Day 19 & Day 20 & All days \\
 \midrule
-Max temp  & 23.3 (.69) & 41.1 (.47) & 54.1 (.27) & 56.0 (.13) & 62.7 (.06) & 47.4 \\
-Mean temp & 11.6 (.78) & 24.4 (.55) & 34.4 (.34) & 37.6 (.16) & 40.6 (.10) & 29.7 \\
-Min temp  & 13.9 (.73) & 24.7 (.52) & 32.1 (.33) & 38.3 (.16) & 39.1 (.11) & 29.6 \\
+Max temp  & 23.3 (1.4) & 41.1 (1.5) & 54.1 (2.0) & 56.0 (3.2) & 62.7 (3.0) & 47.4 (1.4) \\
+Mean temp & 11.6 (0.5) & 24.4 (1.2) & 34.4 (1.6) & 37.6 (2.5) & 40.6 (2.7) & 29.7 (1.3) \\
+Min temp  & 13.9 (0.7) & 24.7 (1.0) & 32.1 (1.6) & 38.3 (1.8) & 39.1 (2.4) & 29.6 (1.1) \\
 \midrule
-\textbf{All three} & \textbf{16.3 (.73)} & \textbf{30.1 (.51)} & \textbf{40.2 (.31)} & \textbf{44.0 (.15)} & \textbf{47.5 (.09)} & \textbf{35.6} \\
+\textbf{All three} & \textbf{16.3 (0.6)} & \textbf{30.1 (1.1)} & \textbf{40.2 (1.6)} & \textbf{44.0 (2.3)} & \textbf{47.5 (2.7)} & \textbf{35.6 (1.3)} \\
+Skill (all three) & .73 & .51 & .31 & .15 & .09 & .37 \\
 \bottomrule
 \end{tabular}
 
@@ -310,10 +312,10 @@ Min temp  & 13.9 (.73) & 24.7 (.52) & 32.1 (.33) & 38.3 (.16) & 39.1 (.11) & 29.
 \raggedright
 \footnotesize
 \begin{itemize}
-  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{season}}$: about 73\% of seasonality's error removed at day 16, only 6--11\% by day 20.
-  \item \textbf{Max temp is hardest}: MSE 47.4 vs.\ about 30 (RMSE 6.9 vs.\ 5.4\,\degF), with the lowest skill.
+  \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{season}}$: 73\% of seasonality's error removed at day 16, 9\% by day 20.
+  \item \textbf{Max temp is hardest}: MSE 47.4 vs.\ about 30 (RMSE 6.9 vs.\ 5.4\,\degF).
   \item \textbf{vs.\ the 15-airport network}: 37.0 down to 35.6\,\MSEu\ ($-4\%$), mostly at days 16--17 ($-2.1$ and
-        $-3.1$\,\MSEu, both beyond 2 SE; better at 14 of 15 targets).
+        $-3.1$\,\MSEu, both beyond 2 paired SE, by year; better at 14 of 15 targets).
 \end{itemize}
 \end{frame}
 
