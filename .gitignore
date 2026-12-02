@@ -26,3 +26,6 @@ outputs/lasso_full_network_98_imputed/paths/
 Notebooks/SPENCER/__pycache__/
 Notebooks/SPENCER/.venv/
 Notebooks/SPENCER/outputs/lasso_cache/
+
+# Source 15 test (Source15Test/): coefficient paths, cluster only like the runs above.
+outputs/source15_test_98_imputed/paths/
