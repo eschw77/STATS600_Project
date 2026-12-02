@@ -534,10 +534,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/sansmathaccent/mathkerncmssi12.tfm
-INPUT ./images/own_selection_maxtemp.png
-INPUT ./images/own_selection_maxtemp.png
-INPUT ./images/own_selection_maxtemp.png
-INPUT ./images/own_selection_maxtemp.png
 OUTPUT slides.nav
 OUTPUT slides.toc
 OUTPUT slides.snm

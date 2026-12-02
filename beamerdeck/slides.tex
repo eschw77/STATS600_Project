@@ -242,7 +242,7 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
   \item \textbf{Network:} at each of the other 97 airports $s$ --- mean temp.\ on days 15, 14 and 5-day mean;
         sea-level pressure on days 15, 14
   \item $\lambda$: one value per $(T,h)$, pooled over airports, chosen on the \emph{other} held-out years
-  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\to$ climatology (departure 0);
+  \item Forecast $=$ climatology $+$ predicted departure; missing \emph{network} input $\mapsto$ climatology (departure 0);
         gaps in the \emph{own} window are imputed (next slide)
 \end{itemize}
 \end{frame}
@@ -259,13 +259,13 @@ One LASSO per airport $a$ $\times$ temperature $T$ $\times$ lead $h\in\{1,\dots,
         first observed day.
   \item A 5/10/15-day mean averages the days that \emph{are} observed.
   \item A missing lag (day 15, 14 or 13) takes the mean of the window's observed days.
-  \item A variable missing for the whole window $\to$ 0, i.e.\ climatology.
+  \item A variable missing for the whole window $\mapsto$ 0, i.e.\ climatology.
 \end{enumerate}
 \vspace{0.3em}
 \begin{itemize}\setlength{\itemsep}{2pt}
   \item Training uses only windows complete after step 1; steps 2--4 reach forecasts only.
-  \item \textbf{Network:} a missing source value $\to$ 0 (under 0.1\% of values).
-  \item 147 forecasts (0.08\%) are unscored because the response is missing, no prediction is made
+  \item \textbf{Network:} a missing source value $\mapsto$ 0 (under 0.1\% of values). Treated as valid value, still used in training and forecasting.
+  \item 147 forecasts (0.08\%) are unscored because the response is missing, no prediction is made.
 \end{itemize}
 \column{0.47\textwidth}
 \textbf{Forecasts scored, per model}\\[0.3em]
@@ -281,7 +281,7 @@ All 98 airports    & 176{,}253 / 176{,}400 & 1.1\% \\
 \vspace{0.5em}
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item Imputed origins come mostly from station outages: MYR 2010--14, ORD 2008--10, TTN 2005--07.
-  \item On the 1{,}896 imputed forecasts the final model keeps its skill: 0.38 vs.\ climatology (0.37 elsewhere).
+  \item On the 1{,}896 imputed forecasts the final model keeps its skill: 0.38 vs.\ climatology (0.37 elsewhere). 
   \item Where the window was already complete, refitting with imputation changes MSE by $\le$\,0.08\,\MSEu.
 \end{itemize}
 \end{columns}
@@ -319,7 +319,7 @@ Min temp  & 13.9 (.73) & 24.7 (.52) & 32.1 (.33) & 38.3 (.16) & 39.1 (.11) & 29.
 \begin{itemize}
   \item Skill $= 1 - \text{MSE}/\text{MSE}_{\text{clim}}$: about 73\% of climatology's error removed at day 16, only 6--11\% by day 20.
   \item \textbf{Max temp is hardest}: MSE 47.4 vs.\ about 30 (RMSE 6.9 vs.\ 5.4\,\degF), with the lowest skill.
-  \item \textbf{vs.\ the 15-airport network}: 37.0 $\to$ 35.6\,\MSEu\ ($-4\%$), mostly at days 16--17 ($-2.1$ and
+  \item \textbf{vs.\ the 15-airport network}: 37.0 down to 35.6\,\MSEu\ ($-4\%$), mostly at days 16--17 ($-2.1$ and
         $-3.1$\,\MSEu, both beyond 2 SE; better at 14 of 15 targets).
 \end{itemize}
 \end{frame}
@@ -374,7 +374,7 @@ Day & $\Delta$MSE & \% & Airports \\
 \begin{frame}{Where the network's signal comes from}
 \footnotesize
 \begin{itemize}
-  \item Upstream sources dominate: the northern Plains and the Pacific Northwest; the East carries almost nothing.
+  \item Upstream sources dominate: the northern Plains and the Pacific Northwest provide the most information, eastern sources don't ever break 2\% of the total weight.
   \item Farther ahead $\Rightarrow$ more concentrated: MOT grows from 4\% (day 16) to 12\% (day 20), SEA from 3\% to 13\%.
 \end{itemize}
 \centering
@@ -442,24 +442,10 @@ $+$ network, 126 per source          & 10 $|$ 212 & 5 $|$ 140 & 2 $|$ 62 & 1 $|$
   \item Final model: about a third of its own window at day 16 (44 of 126), only 10 own terms by day 20.
   \item With 97 sources the final model keeps more network than own terms at every day.
   \item With 126 per source, the heavier $\lambda$ keeps hundreds of network terms but only 1--10 own.
+  \item Note: We tested a source 15 model using more temperature terms and adding humidity and wind, but it produced almost exactly the same results. Our guess is this is because the additional terms are non-trivially correlated with terms in the 5 per source model.
 \end{itemize}
 \end{frame}
-
-% ----------------------------------------------------------------
-\begin{frame}{What the LASSO keeps}
-\footnotesize
-\begin{itemize}
-  \item \textbf{Network}: $\ge$\,99\% of final models keep both temperature and pressure terms, at every day.
-  \item \textbf{Own window} (middle panel $=$ final model): most variables kept at days 16--17; by day 20 Max temp
-        keeps mainly tmax (76\%), max pressure and N--S wind ($\approx$\,55\%).
-\end{itemize}
-\centering
-\includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{own_selection_maxtemp.png}
-
-{\raggedright\scriptsize Share of the 98 airports' final Max temp models keeping at least one of a variable's six
-own-window coefficients.\par}
-\end{frame}
-
+  
 
 % ----------------------------------------------------------------
 
