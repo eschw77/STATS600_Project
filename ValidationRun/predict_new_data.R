@@ -118,7 +118,8 @@ predict_main <- function(args) {
   cat("Forecasts:", nrow(preds), "(", nrow(features$network), "origins x", length(aps), "airports x 3 temperatures x 5 days );",
       "not scored, actual missing:", sum(is.na(preds$actual)), "\n")
   if (all(is.na(preds$actual))) {
-    cat("No actual temperatures for days 16-20 in this data: no MSE. Forecasts are in", file.path(dir, "predictions.csv"), "\n")
+    cat("Forecast-only run: days 16-20 are blank in this data, so there is no MSE. Forecasts are in",
+        file.path(dir, "predictions.csv"), "\n")
     return(invisible(preds))
   }
   tab <- mse_table(preds, e$target_airports) |> mutate(in_sample = in_sample)

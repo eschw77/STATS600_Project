@@ -1,0 +1,30 @@
+===== prepare_data.R =====
+Read 365 days, 3000-01-01 to 3000-12-31 
+Values removed by cleaning:
+[38;5;246m# A tibble: 2 × 3[39m
+  reason                      applied_to     n
+  [3m[38;5;246m<chr>[39m[23m                       [3m[38;5;246m<chr>[39m[23m      [3m[38;5;246m<int>[39m[23m
+[38;5;250m1[39m A4: out of bounds           both           4
+[38;5;250m2[39m A5: mean outside [min, max] both           1
+Origins: 12 x 98 airports
+Own-window features: 126 columns; 12 of 1176 rows have a missing value
+Network features: 490 columns; 0 % missing
+Days 16-20 are blank in this data: a forecast-only run, nothing to score
+Wrote /Users/evanschw/git/STATS600_Project/ValidationRun/results/val_run 
+
+===== impute_data.R =====
+Own windows by the last rule they needed:
+[38;5;246m# A tibble: 4 × 4[39m
+  airports need          n    pct
+  [3m[38;5;246m<chr>[39m[23m    [3m[38;5;246m<fct>[39m[23m     [3m[38;5;246m<int>[39m[23m  [3m[38;5;246m<dbl>[39m[23m
+[38;5;250m1[39m all      complete   [4m1[24m164  99.0 
+[38;5;250m2[39m all      rules 2-3     9   0.77
+[38;5;250m3[39m all      rule 4        3   0.26
+[38;5;250m4[39m targets  complete    180 100   
+Network values set to 0: 0 of 5880 (0.00%)
+Wrote /Users/evanschw/git/STATS600_Project/ValidationRun/results/val_run/features_imputed.rds 
+
+===== predict_new_data.R =====
+Forecasts: 17640 ( 12 origins x 98 airports x 3 temperatures x 5 days ); not scored, actual missing: 17640 
+Forecast-only run: days 16-20 are blank in this data, so there is no MSE. Forecasts are in /Users/evanschw/git/STATS600_Project/ValidationRun/results/val_run/predictions.csv 
+

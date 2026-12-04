@@ -87,6 +87,16 @@ load_raw <- function(path) {
   name   <- if ("weather" %in% frames) "weather" else frames
   if (length(name) != 1) stop("expected one data frame in ", path, ", found ", length(frames))
   raw  <- e[[name]]
+  # Row names may be month-day only ("1-1", like weather.test.rda). The year only enters the model through yday() in
+  # the climatology, so give them a placeholder year: a non-leap one unless 2-29 is present, so yday() is unchanged.
+  # 3000 (not a leap year: divisible by 100 but not 400) is obviously not a real year and is far from the training
+  # years, so the overlap check in predict_new_data.R passes. 3004 is a leap year.
+  rn <- rownames(raw)
+  if (all(grepl("^\\d{1,2}-\\d{1,2}$", rn))) {
+    year <- if ("2-29" %in% rn) 3004L else 3000L
+    message("Row names have no year; using ", year, " as a placeholder (only day of year is used)")
+    rownames(raw) <- paste0(year, "-", rn)
+  }
   date <- suppressWarnings(ymd(rownames(raw)))
   if (anyNA(date)) stop("row names must be dates like 2005-1-1; first bad one: ", rownames(raw)[is.na(date)][1])
   if (anyDuplicated(date)) stop("duplicated date: ", date[duplicated(date)][1])
@@ -254,7 +264,9 @@ main <- function(args) {
   cat("Origins:", nrow(p$features$network), "x", n_distinct(p$features$own$airport), "airports\n")
   cat("Own-window features:", ncol(own), "columns;", sum(!complete.cases(own)), "of", nrow(own), "rows have a missing value\n")
   cat("Network features:", ncol(net), "columns;", round(100 * mean(is.na(net)), 2), "% missing\n")
-  cat("Actual temperatures missing on days 16-20:", sum(is.na(p$actuals[targets])), "of", 3 * nrow(p$actuals), "\n")
+  n_miss <- sum(is.na(p$actuals[targets]))
+  if (n_miss == 3 * nrow(p$actuals)) cat("Days 16-20 are blank in this data: a forecast-only run, nothing to score\n")
+  else cat("Actual temperatures missing on days 16-20:", n_miss, "of", 3 * nrow(p$actuals), "\n")
   cat("Wrote", out_dir, "\n")
 }
 
